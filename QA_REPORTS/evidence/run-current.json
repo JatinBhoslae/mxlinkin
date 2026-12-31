@@ -1,0 +1,18 @@
+{
+  "build": "Initial run reported EACCES fetching fonts and was stopped. An isolated network-enabled build reached webpack and timed out after 150 seconds. No verified production artifact.",
+  "buildStatus": "BLOCKED",
+  "registry": {
+    "critical": 8,
+    "high": 26,
+    "moderate": 43,
+    "low": 2,
+    "total": 79
+  },
+  "playwrightListed": 75,
+  "initialFixtureResidue": {
+    "users": 132,
+    "posts": 96,
+    "knownFixtureUsers": 0,
+    "knownFixtureJobs": 0
+  }
+}

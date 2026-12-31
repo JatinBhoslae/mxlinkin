@@ -1,0 +1,77 @@
+import { NextResponse } from 'next/server'
+import { z } from 'zod'
+import { auth } from '@/lib/api-auth'
+import { prisma } from '@/lib/db'
+
+const label = z.string().trim().min(1).max(120)
+const date = z.iso.date()
+const experience = z.object({
+  title: label,
+  company: label,
+  startDate: date,
+  endDate: z.union([date, z.literal('')]),
+  current: z.boolean(),
+}).refine(row => row.current || !row.endDate || row.endDate >= row.startDate)
+
+const input = z.object({
+  email: z.email().max(254),
+  name: label,
+  headline: z.string().trim().max(220).optional(),
+  location: z.string().trim().max(120).optional(),
+  skills: z.array(label).max(50).default([]),
+  experience: z.array(experience).max(25).default([]),
+})
+
+export async function PUT(request: Request) {
+  const session = await auth()
+  if (!session?.user?.id) {
+    return NextResponse.json({ error: 'Sign in to save your profile.' }, { status: 401 })
+  }
+  const parsed = input.safeParse(await request.json().catch(() => null))
+  if (!parsed.success) {
+    return NextResponse.json({ error: 'Check your profile details and experience dates.' }, { status: 400 })
+  }
+  const { email, name, headline, location, skills, experience: entries } = parsed.data
+  if (email.toLowerCase() !== session.user.email?.toLowerCase()) {
+    return NextResponse.json({ error: 'Sign in with the account you just created.' }, { status: 403 })
+  }
+  const userId = session.user.id
+  try {
+    await prisma.$transaction(async tx => {
+      // Updating the same account first serializes concurrent saves for that account.
+      await tx.user.update({ where: { id: userId }, data: { name } })
+      const profile = await tx.profile.upsert({
+        where: { userId },
+        create: { userId, headline, location },
+        update: { headline, location },
+        select: { id: true },
+      })
+      const profileId = profile.id
+      const [savedSkills, savedEntries] = await Promise.all([
+        tx.skill.findMany({ where: { profileId }, select: { name: true } }),
+        tx.experience.findMany({ where: { profileId } }),
+      ])
+      const names = new Set(savedSkills.map(skill => skill.name.toLowerCase()))
+      for (const name of skills) {
+        const key = name.toLowerCase()
+        if (names.has(key)) continue
+        await tx.skill.create({ data: { profileId, name } })
+        names.add(key)
+      }
+      for (const entry of entries) {
+        const startDate = new Date(entry.startDate)
+        const endDate = !entry.current && entry.endDate ? new Date(entry.endDate) : null
+        const exists = savedEntries.some(row => row.title === entry.title && row.company === entry.company &&
+          row.startDate.getTime() === startDate.getTime() && row.endDate?.getTime() === endDate?.getTime() &&
+          row.isCurrent === entry.current)
+        if (exists) continue
+        savedEntries.push(await tx.experience.create({
+          data: { profileId, title: entry.title, company: entry.company, startDate, endDate, isCurrent: entry.current },
+        }))
+      }
+    })
+    return NextResponse.json({ saved: true })
+  } catch {
+    return NextResponse.json({ error: 'Profile could not be saved. Please try again.' }, { status: 500 })
+  }
+}

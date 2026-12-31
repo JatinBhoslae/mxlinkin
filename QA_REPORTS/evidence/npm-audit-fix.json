@@ -1,0 +1,62 @@
+{
+  "severity": {
+    "info": 0,
+    "low": 0,
+    "moderate": 5,
+    "high": 4,
+    "critical": 0,
+    "total": 9
+  },
+  "findings": [
+    {
+      "name": "@auth/core",
+      "severity": "high",
+      "fixAvailable": false
+    },
+    {
+      "name": "@auth/prisma-adapter",
+      "severity": "high",
+      "fixAvailable": false
+    },
+    {
+      "name": "@sentry/bundler-plugins",
+      "severity": "moderate",
+      "fixAvailable": true
+    },
+    {
+      "name": "@sentry/nextjs",
+      "severity": "moderate",
+      "fixAvailable": true
+    },
+    {
+      "name": "@sentry/webpack-plugin",
+      "severity": "moderate",
+      "fixAvailable": true
+    },
+    {
+      "name": "glob",
+      "severity": "moderate",
+      "fixAvailable": true
+    },
+    {
+      "name": "minimatch",
+      "severity": "moderate",
+      "fixAvailable": true
+    },
+    {
+      "name": "next-auth",
+      "severity": "high",
+      "fixAvailable": {
+        "name": "next-auth",
+        "version": "1.12.1",
+        "isSemVerMajor": true
+      }
+    },
+    {
+      "name": "nodemailer",
+      "severity": "high",
+      "fixAvailable": false
+    }
+  ],
+  "scope": "production lockfile"
+}

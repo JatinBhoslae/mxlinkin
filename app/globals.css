@@ -1,0 +1,172 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f4f1ea;
+  --foreground: #111827;
+  --linkedin-blue: #0A66C2;
+  --linkedin-blue-dark: #004182;
+  --linkedin-blue-light: #378FE9;
+  --surface: rgba(255, 255, 255, 0.78);
+  --surface-strong: #ffffff;
+  --surface-muted: #faf7f1;
+  --surface-inverse: #0f172a;
+  --border-subtle: #e5e1d8;
+  --border-strong: #d7d2c8;
+  --text-muted: #64748b;
+  --shadow-soft: 0 20px 45px rgba(15, 23, 42, 0.07);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-linkedin-blue: var(--linkedin-blue);
+  --color-linkedin-blue-dark: var(--linkedin-blue-dark);
+  --color-linkedin-blue-light: var(--linkedin-blue-light);
+  --color-blue-50: #E8F3FF;
+  --color-blue-100: #DCEEFF;
+  --color-blue-200: #B8DBFF;
+  --color-blue-300: #88C2FF;
+  --color-blue-400: #53A6EE;
+  --color-blue-500: var(--linkedin-blue-light);
+  --color-blue-600: var(--linkedin-blue);
+  --color-blue-700: var(--linkedin-blue-dark);
+  --color-blue-800: #003566;
+  --color-blue-900: #002244;
+  --color-shell-surface: var(--surface);
+  --color-shell-surface-strong: var(--surface-strong);
+  --color-shell-surface-muted: var(--surface-muted);
+  --color-shell-border: var(--border-subtle);
+  --color-shell-border-strong: var(--border-strong);
+  --color-shell-text-muted: var(--text-muted);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  background-image:
+    radial-gradient(circle at top left, rgba(10, 102, 194, 0.08), transparent 28%),
+    radial-gradient(circle at top right, rgba(15, 23, 42, 0.05), transparent 22%),
+    linear-gradient(180deg, #f7f3ec 0%, #f4f1ea 100%);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(10, 102, 194, 0.16);
+  color: #0f172a;
+}
+
+a,
+button,
+input,
+textarea,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.platform-shell {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1380px;
+  padding-inline: 1rem;
+}
+
+.platform-surface {
+  border: 1px solid var(--border-subtle);
+  background: var(--surface);
+  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.03);
+  backdrop-filter: blur(18px);
+}
+
+.platform-panel {
+  border: 1px solid var(--border-strong);
+  background: var(--surface-strong);
+  box-shadow: var(--shadow-soft);
+}
+
+.platform-panel-muted {
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-muted);
+}
+
+.platform-chip {
+  border: 1px solid rgba(10, 102, 194, 0.12);
+  background: #eef4fb;
+  color: #0a66c2;
+}
+
+.platform-input {
+  border: 1px solid #cfd6df;
+  background: rgba(255, 255, 255, 0.95);
+  color: #0f172a;
+  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.platform-input:focus {
+  border-color: rgba(10, 102, 194, 0.9);
+  box-shadow: 0 0 0 4px rgba(10, 102, 194, 0.1);
+  outline: none;
+}
+
+.platform-button-primary {
+  background: #0f172a;
+  color: #ffffff;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.platform-button-primary:hover {
+  background: #1f2937;
+}
+
+.platform-button-secondary {
+  border: 1px solid #cfd6df;
+  background: rgba(255, 255, 255, 0.94);
+  color: #334155;
+  transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease;
+}
+
+.platform-button-secondary:hover {
+  border-color: #94a3b8;
+  background: #ffffff;
+  color: #0f172a;
+}
+
+@media (width >= 40rem) {
+  .platform-shell {
+    padding-inline: 1.5rem;
+  }
+}
+
+@media (width >= 64rem) {
+  .platform-shell {
+    padding-inline: 2rem;
+  }
+}
+
+/* Hide scrollbar utility for Chrome, Safari, Edge, Firefox, and IE while keeping scroll functionality */
+@utility no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

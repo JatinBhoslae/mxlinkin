@@ -1,0 +1,32 @@
+[
+  {
+    "id": "API-R1",
+    "module": "API",
+    "feature": "GET /api/resume/generated without session",
+    "expected": "HTTP 401",
+    "severity": "?",
+    "evidence": "Isolated Next.js retry after route warm-up",
+    "actual": "HTTP 401",
+    "status": "PASS"
+  },
+  {
+    "id": "API-R2",
+    "module": "API",
+    "feature": "GET /api/resume/profile-preview without session",
+    "expected": "HTTP 401",
+    "severity": "?",
+    "evidence": "Isolated Next.js retry after route warm-up",
+    "actual": "HTTP 401",
+    "status": "PASS"
+  },
+  {
+    "id": "API-R3",
+    "module": "API",
+    "feature": "GET /api/streams/my-streams without session",
+    "expected": "HTTP 401",
+    "severity": "?",
+    "evidence": "Isolated Next.js retry after route warm-up",
+    "actual": "HTTP 401",
+    "status": "PASS"
+  }
+]

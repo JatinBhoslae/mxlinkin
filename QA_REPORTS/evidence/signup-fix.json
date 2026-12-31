@@ -1,0 +1,9 @@
+[
+  {
+    "status": "PASS",
+    "http": 201,
+    "profile": true,
+    "verificationRecords": 1,
+    "emailSent": false
+  }
+]

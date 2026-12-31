@@ -1,0 +1,92 @@
+[
+  {
+    "id": "HANDLER-01",
+    "module": "API",
+    "feature": "Anonymous resume access",
+    "expected": "HTTP 401",
+    "evidence": "test-route-handlers.cjs (real isolated PostgreSQL, injected identity)",
+    "actual": "HTTP 401",
+    "status": "PASS",
+    "severity": "—"
+  },
+  {
+    "id": "HANDLER-02",
+    "module": "API",
+    "feature": "Owner reads resume",
+    "expected": "HTTP 200",
+    "evidence": "test-route-handlers.cjs (real isolated PostgreSQL, injected identity)",
+    "actual": "HTTP 200",
+    "status": "PASS",
+    "severity": "—"
+  },
+  {
+    "id": "HANDLER-03",
+    "module": "API",
+    "feature": "Empty resume update",
+    "expected": "HTTP 400",
+    "evidence": "test-route-handlers.cjs (real isolated PostgreSQL, injected identity)",
+    "actual": "HTTP 400",
+    "status": "PASS",
+    "severity": "—"
+  },
+  {
+    "id": "HANDLER-04",
+    "module": "API",
+    "feature": "Other user reads resume",
+    "expected": "HTTP 404",
+    "evidence": "test-route-handlers.cjs (real isolated PostgreSQL, injected identity)",
+    "actual": "HTTP 404",
+    "status": "PASS",
+    "severity": "—"
+  },
+  {
+    "id": "HANDLER-05",
+    "module": "API",
+    "feature": "Other user deletes resume",
+    "expected": "HTTP 404",
+    "evidence": "test-route-handlers.cjs (real isolated PostgreSQL, injected identity)",
+    "actual": "HTTP 404",
+    "status": "PASS",
+    "severity": "—"
+  },
+  {
+    "id": "HANDLER-06",
+    "module": "API",
+    "feature": "Other user lists isolated broadcast recording",
+    "expected": "HTTP 200 with zero private recordings",
+    "evidence": "test-route-handlers.cjs (real isolated PostgreSQL, injected identity)",
+    "actual": "HTTP 200, 0 records",
+    "status": "PASS",
+    "severity": "—"
+  },
+  {
+    "id": "HANDLER-07",
+    "module": "API",
+    "feature": "Owner lists isolated broadcast recording",
+    "expected": "HTTP 200 with their recording",
+    "evidence": "test-route-handlers.cjs (real isolated PostgreSQL, injected identity)",
+    "actual": "HTTP 200, 1 records",
+    "status": "PASS",
+    "severity": "—"
+  },
+  {
+    "id": "HANDLER-08",
+    "module": "API",
+    "feature": "Recordings filter with malformed UUID",
+    "expected": "HTTP 400",
+    "evidence": "test-route-handlers.cjs (real isolated PostgreSQL, injected identity)",
+    "actual": "HTTP 500",
+    "status": "FAIL",
+    "severity": "Medium"
+  },
+  {
+    "id": "HANDLER-09",
+    "module": "API",
+    "feature": "Owner deletes synthetic resume",
+    "expected": "HTTP 200 then HTTP 404",
+    "evidence": "test-route-handlers.cjs (real isolated PostgreSQL, injected identity)",
+    "actual": "HTTP 200 then 404",
+    "status": "PASS",
+    "severity": "—"
+  }
+]

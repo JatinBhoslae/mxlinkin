@@ -1,0 +1,42 @@
+[
+  {
+    "id": "DB-IS-01",
+    "module": "Database",
+    "feature": "User email uniqueness",
+    "expected": "Duplicate email rejected with Prisma P2002",
+    "evidence": "test-isolated-db.cjs",
+    "actual": "Verified on isolated PostgreSQL with synthetic records",
+    "status": "PASS",
+    "severity": "—"
+  },
+  {
+    "id": "DB-IS-02",
+    "module": "Database",
+    "feature": "Account owner foreign key",
+    "expected": "Account with missing owner rejected with Prisma P2003",
+    "evidence": "test-isolated-db.cjs",
+    "actual": "Verified on isolated PostgreSQL with synthetic records",
+    "status": "PASS",
+    "severity": "—"
+  },
+  {
+    "id": "DB-IS-03",
+    "module": "Database",
+    "feature": "Transaction rollback",
+    "expected": "Throwing after an insert leaves no inserted user",
+    "evidence": "test-isolated-db.cjs",
+    "actual": "Verified on isolated PostgreSQL with synthetic records",
+    "status": "PASS",
+    "severity": "—"
+  },
+  {
+    "id": "DB-IS-04",
+    "module": "Database",
+    "feature": "Account cascade",
+    "expected": "Deleting a synthetic user removes that user’s linked OAuth account",
+    "evidence": "test-isolated-db.cjs",
+    "actual": "Verified on isolated PostgreSQL with synthetic records",
+    "status": "PASS",
+    "severity": "—"
+  }
+]

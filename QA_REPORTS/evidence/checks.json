@@ -1,0 +1,212 @@
+[
+  {
+    "id": "DEP-01",
+    "module": "Deployment",
+    "feature": "Windows package build",
+    "expected": "Next production build starts",
+    "actual": "cmd reported NEXT_DISABLE_ESLINT is not recognized",
+    "status": "FAIL",
+    "severity": "High",
+    "evidence": "package.json:11"
+  },
+  {
+    "id": "DEP-02",
+    "module": "Deployment",
+    "feature": "Direct Next production build with webpack",
+    "expected": "Production artifact created",
+    "actual": "Compiler logged ETIMEDOUT during build; the attempt was stopped without a verified artifact",
+    "status": "BLOCKED",
+    "severity": "?",
+    "evidence": "evidence/toolchain-summary.json"
+  },
+  {
+    "id": "DEP-03",
+    "module": "Deployment",
+    "feature": "Production startup and live hosting validation",
+    "expected": "Production build starts and serves pages",
+    "actual": "Requires a successful verified build and staging configuration",
+    "status": "BLOCKED",
+    "severity": "?",
+    "evidence": ""
+  },
+  {
+    "id": "DEP-04",
+    "module": "Deployment",
+    "feature": "Default Playwright web-server configuration",
+    "expected": "Playwright probes the configured dev server",
+    "actual": "Development uses port 3069. Playwright readiness probes port 3000.",
+    "status": "FAIL",
+    "severity": "Medium",
+    "evidence": "playwright.config.ts:74; package.json:9"
+  },
+  {
+    "id": "DEP-05",
+    "module": "Deployment",
+    "feature": "cPanel deployment readiness",
+    "expected": "Target Node, DB and WebSocket setup verified",
+    "actual": "No cPanel staging runtime supplied",
+    "status": "BLOCKED",
+    "severity": "?",
+    "evidence": ""
+  },
+  {
+    "id": "DB-01",
+    "module": "Database",
+    "feature": "Prisma schema validation",
+    "expected": "prisma validate accepts the checked-in schema",
+    "actual": "Valid Prisma schema",
+    "status": "PASS",
+    "severity": "?",
+    "evidence": "prisma/schema.prisma"
+  },
+  {
+    "id": "DB-02",
+    "module": "Database",
+    "feature": "Configured PostgreSQL catalog connectivity",
+    "expected": "Read-only catalog transaction executes",
+    "actual": "Catalog query returned read_only=on",
+    "status": "PASS",
+    "severity": "?",
+    "evidence": "evidence/database.json"
+  },
+  {
+    "id": "DB-03",
+    "module": "Database",
+    "feature": "Migration replay",
+    "expected": "Fresh install reproduces the complete schema",
+    "actual": "Historical migrations contain DROP COLUMN operations. Replay not performed.",
+    "status": "BLOCKED",
+    "severity": "?",
+    "evidence": "prisma/migrations"
+  },
+  {
+    "id": "DB-05",
+    "module": "Database",
+    "feature": "Complete constraints, orphan detection, query plans and pool sizing",
+    "expected": "Verify all application invariants and representative workloads",
+    "actual": "Catalog inventory only. Synthetic test coverage is listed separately.",
+    "status": "NOT TESTED",
+    "severity": "?",
+    "evidence": ""
+  },
+  {
+    "id": "SEC-01",
+    "module": "Security",
+    "feature": "Read-only dependency advisory audit",
+    "expected": "Registry returns an advisory inventory",
+    "actual": "npm audit registry request failed in this environment",
+    "status": "BLOCKED",
+    "severity": "?",
+    "evidence": "npm audit --json --fetch-retries=0"
+  },
+  {
+    "id": "SEC-02",
+    "module": "Security",
+    "feature": "Tracked environment files",
+    "expected": "Repository tracks configuration samples only",
+    "actual": "Only .env.example and .env.example.backup appeared in the tracked environment file list. Values were not exported.",
+    "status": "PASS",
+    "severity": "?",
+    "evidence": "git ls-files .env*"
+  },
+  {
+    "id": "SEC-03",
+    "module": "Security",
+    "feature": "Comprehensive authenticated role and ownership checks",
+    "expected": "Cross-user read and mutation permissions are verified",
+    "actual": "Requires account fixtures and an isolated application runtime",
+    "status": "BLOCKED",
+    "severity": "?",
+    "evidence": ""
+  },
+  {
+    "id": "SEC-04",
+    "module": "Security",
+    "feature": "Security controls source checklist",
+    "expected": "Review validation, auth, session, logging, redirects, and headers",
+    "actual": "Partial static review. Comprehensive control coverage pending.",
+    "status": "NOT TESTED",
+    "severity": "?",
+    "evidence": "BUG_REPORT.md"
+  },
+  {
+    "id": "AUTH-01",
+    "module": "API",
+    "feature": "Registration, OTP, email verification, and password recovery",
+    "expected": "Synthetic accounts complete the full auth lifecycle",
+    "actual": "No isolated mail or SMS application sink verified",
+    "status": "BLOCKED",
+    "severity": "?",
+    "evidence": ""
+  },
+  {
+    "id": "AUTH-02",
+    "module": "API",
+    "feature": "Login/logout, session expiration and privileged roles",
+    "expected": "Separate synthetic users exercise authenticated journeys",
+    "actual": "Full app login workflows not executed",
+    "status": "BLOCKED",
+    "severity": "?",
+    "evidence": ""
+  },
+  {
+    "id": "EXT-01",
+    "module": "API",
+    "feature": "External provider service journeys",
+    "expected": "Payment, mail, OAuth, AI, Agora and vendor workflows verified against test services",
+    "actual": "External services were excluded from probing. Provider-specific mocks not completed.",
+    "status": "BLOCKED",
+    "severity": "?",
+    "evidence": ""
+  },
+  {
+    "id": "EDGE-01",
+    "module": "Frontend",
+    "feature": "Authenticated forms, multi-role navigation and error states",
+    "expected": "Verify inputs, permitted mutations, slow network and recovery",
+    "actual": "Anonymous smoke suite only. Authenticated navigation and interaction coverage pending.",
+    "status": "NOT TESTED",
+    "severity": "?",
+    "evidence": ""
+  },
+  {
+    "id": "PERF-CPU",
+    "module": "Performance",
+    "feature": "Server CPU, RSS, query latency and extended load",
+    "expected": "Server-side metrics collected under representative workload",
+    "actual": "No server-side instrumentation or sustained authenticated workload measured",
+    "status": "NOT TESTED",
+    "severity": "?",
+    "evidence": ""
+  },
+  {
+    "id": "DEP-06",
+    "module": "Deployment",
+    "feature": "Repository ESLint",
+    "expected": "ESLint exits successfully",
+    "actual": "Exit 1. 878 errors, 808 warnings, 1686 total.",
+    "status": "FAIL",
+    "severity": "Medium",
+    "evidence": "evidence/toolchain-summary.json"
+  },
+  {
+    "id": "DB-06",
+    "module": "Database",
+    "feature": "Generated Prisma client matches schema models",
+    "expected": "All 174 schema models are present in the installed client",
+    "actual": "Installed Prisma 6.0.0 client exposes 173 models and omits ResumeDraft",
+    "status": "FAIL",
+    "severity": "Medium",
+    "evidence": "evidence/toolchain-summary.json"
+  },
+  {
+    "id": "DEP-07",
+    "module": "Deployment",
+    "feature": "Full TypeScript type check",
+    "expected": "tsc --noEmit --incremental false completes with no diagnostics",
+    "actual": "Exit 2. 34 TypeScript diagnostics captured.",
+    "status": "FAIL",
+    "severity": "High",
+    "evidence": "evidence/toolchain-summary.json"
+  }
+]

@@ -1,0 +1,177 @@
+'use client'
+
+import { useState } from 'react'
+import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Badge } from '@/components/ui/badge'
+import { Checkbox } from '@/components/ui/checkbox'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { AlertCircle, CheckCircle, Clock } from 'lucide-react'
+
+interface ModerationItem {
+  id: string
+  contentType: string
+  contentId: string
+  priority: 'low' | 'medium' | 'high' | 'critical'
+  status: string
+  slaDeadline: string
+  reason?: string
+  description?: string
+  reporterId?: string
+}
+
+export function ModerationQueue() {
+  const [items, setItems] = useState<ModerationItem[]>([])
+  const [selectedItems, setSelectedItems] = useState<Set<string>>(new Set())
+  const [loading, setLoading] = useState(false)
+  const [statusFilter, setStatusFilter] = useState<string>('pending')
+
+  const loadQueue = async () => {
+    setLoading(true)
+    try {
+      const res = await fetch(`/api/admin/moderate?status=${statusFilter}`)
+      const data = await res.json()
+      setItems(data)
+    } catch (error) {
+      console.error('Failed to load queue:', error)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const handleBulkAction = async (action: string) => {
+    if (selectedItems.size === 0) return
+
+    setLoading(true)
+    try {
+      const res = await fetch('/api/admin/moderate/bulk', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          queueIds: Array.from(selectedItems),
+          action,
+        }),
+      })
+
+      if (res.ok) {
+        setSelectedItems(new Set())
+        loadQueue()
+      }
+    } catch (error) {
+      console.error('Bulk action failed:', error)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const toggleItem = (itemId: string) => {
+    const newSelected = new Set(selectedItems)
+    if (newSelected.has(itemId)) {
+      newSelected.delete(itemId)
+    } else {
+      newSelected.add(itemId)
+    }
+    setSelectedItems(newSelected)
+  }
+
+  const getPriorityColor = (priority: string) => {
+    switch (priority) {
+      case 'critical': return 'destructive'
+      case 'high': return 'default'
+      case 'medium': return 'secondary'
+      default: return 'outline'
+    }
+  }
+
+  return (
+    <div className="space-y-4">
+      <div className="flex justify-between items-center">
+        <h2 className="text-2xl font-bold">Moderation Queue</h2>
+        <div className="flex gap-2">
+          <Select value={statusFilter} onValueChange={setStatusFilter}>
+            <SelectTrigger className="w-40">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="pending">Pending</SelectItem>
+              <SelectItem value="in_review">In Review</SelectItem>
+              <SelectItem value="resolved">Resolved</SelectItem>
+              <SelectItem value="escalated">Escalated</SelectItem>
+            </SelectContent>
+          </Select>
+          <Button onClick={loadQueue} disabled={loading}>
+            {loading ? 'Loading...' : 'Refresh'}
+          </Button>
+        </div>
+      </div>
+
+      {selectedItems.size > 0 && (
+        <Card>
+          <CardContent className="flex gap-2 items-center p-4">
+            <span className="text-sm font-medium">{selectedItems.size} selected</span>
+            <Button size="sm" variant="outline" onClick={() => handleBulkAction('DISMISS')}>
+              Dismiss
+            </Button>
+            <Button size="sm" variant="outline" onClick={() => handleBulkAction('WARN')}>
+              Warn
+            </Button>
+            <Button size="sm" variant="outline" onClick={() => handleBulkAction('REMOVE_CONTENT')}>
+              Remove Content
+            </Button>
+            <Button size="sm" variant="destructive" onClick={() => handleBulkAction('SUSPEND_USER')}>
+              Suspend User
+            </Button>
+          </CardContent>
+        </Card>
+      )}
+
+      <div className="space-y-2">
+        {items.map((item) => {
+          const isOverdue = new Date(item.slaDeadline) < new Date()
+          
+          return (
+            <Card key={item.id}>
+              <CardHeader className="pb-3">
+                <div className="flex items-start justify-between">
+                  <div className="flex items-start gap-3">
+                    <Checkbox
+                      checked={selectedItems.has(item.id)}
+                      onCheckedChange={() => toggleItem(item.id)}
+                    />
+                    <div>
+                      <CardTitle className="text-base">
+                        {item.contentType} Report
+                      </CardTitle>
+                      <CardDescription className="mt-1">
+                        {item.description || item.reason}
+                      </CardDescription>
+                    </div>
+                  </div>
+                  <div className="flex gap-2">
+                    <Badge variant={getPriorityColor(item.priority)}>
+                      {item.priority}
+                    </Badge>
+                    {isOverdue && (
+                      <Badge variant="destructive">
+                        <AlertCircle className="w-3 h-3 mr-1" />
+                        SLA Breached
+                      </Badge>
+                    )}
+                  </div>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                  <Clock className="w-4 h-4" />
+                  <span>
+                    Due: {new Date(item.slaDeadline).toLocaleString()}
+                  </span>
+                </div>
+              </CardContent>
+            </Card>
+          )
+        })}
+      </div>
+    </div>
+  )
+}

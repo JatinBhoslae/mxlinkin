@@ -1,0 +1,56 @@
+[
+  {
+    "id": "CUR-API-WARM-1",
+    "module": "API",
+    "feature": "GET /api/resume/generated without session",
+    "expected": "HTTP 401",
+    "actual": "HTTP 401",
+    "status": "PASS",
+    "severity": ""
+  },
+  {
+    "id": "CUR-API-WARM-2",
+    "module": "API",
+    "feature": "GET /api/resume/profile-preview without session",
+    "expected": "HTTP 401",
+    "actual": "HTTP 401",
+    "status": "PASS",
+    "severity": ""
+  },
+  {
+    "id": "CUR-API-WARM-3",
+    "module": "API",
+    "feature": "GET /api/recordings without session",
+    "expected": "HTTP 401",
+    "actual": "HTTP 401",
+    "status": "PASS",
+    "severity": ""
+  },
+  {
+    "id": "CUR-API-WARM-4",
+    "module": "API",
+    "feature": "GET /api/feed without session",
+    "expected": "HTTP 401",
+    "actual": "HTTP 401",
+    "status": "PASS",
+    "severity": ""
+  },
+  {
+    "id": "CUR-API-WARM-5",
+    "module": "API",
+    "feature": "GET /api/search/people without session",
+    "expected": "HTTP 200",
+    "actual": "HTTP 200",
+    "status": "PASS",
+    "severity": ""
+  },
+  {
+    "id": "CUR-API-WARM-6",
+    "module": "API",
+    "feature": "GET /api/posts without session",
+    "expected": "HTTP 200",
+    "actual": "HTTP 200",
+    "status": "PASS",
+    "severity": ""
+  }
+]

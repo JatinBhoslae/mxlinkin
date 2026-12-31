@@ -1,0 +1,17 @@
+{
+  "severity": {
+    "info": 0,
+    "low": 0,
+    "moderate": 5,
+    "high": 0,
+    "critical": 0,
+    "total": 5
+  },
+  "findings": [
+    "@sentry/bundler-plugins",
+    "@sentry/nextjs",
+    "@sentry/webpack-plugin",
+    "glob",
+    "minimatch"
+  ]
+}

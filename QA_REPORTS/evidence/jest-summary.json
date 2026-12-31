@@ -1,0 +1,758 @@
+{
+  "numTotalTests": 158,
+  "numPassedTests": 137,
+  "numFailedTests": 21,
+  "testResults": [
+    {
+      "name": "__tests__/hooks/useSocket.test.ts",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "Socket.io Hooks - Unit Tests useSocket Hook should initialize socket connection with session",
+          "status": "passed"
+        },
+        {
+          "fullName": "Socket.io Hooks - Unit Tests useSocket Hook should not connect without session",
+          "status": "passed"
+        },
+        {
+          "fullName": "Socket.io Hooks - Unit Tests useSocket Hook should return socket connection state",
+          "status": "passed"
+        },
+        {
+          "fullName": "Socket.io Hooks - Unit Tests useSocket Hook should emit events to socket",
+          "status": "passed"
+        },
+        {
+          "fullName": "Socket.io Hooks - Unit Tests useSocket Hook should register event listeners",
+          "status": "passed"
+        },
+        {
+          "fullName": "Socket.io Hooks - Unit Tests useSocket Hook should remove event listeners",
+          "status": "passed"
+        },
+        {
+          "fullName": "Socket.io Hooks - Unit Tests useSocket Hook should disconnect on unmount",
+          "status": "passed"
+        },
+        {
+          "fullName": "Socket.io Hooks - Unit Tests useMessaging Hook should send message",
+          "status": "passed"
+        },
+        {
+          "fullName": "Socket.io Hooks - Unit Tests useMessaging Hook should subscribe to messages",
+          "status": "passed"
+        },
+        {
+          "fullName": "Socket.io Hooks - Unit Tests useMessaging Hook should mark message as read",
+          "status": "passed"
+        },
+        {
+          "fullName": "Socket.io Hooks - Unit Tests useMessaging Hook should send typing indicator",
+          "status": "passed"
+        },
+        {
+          "fullName": "Socket.io Hooks - Unit Tests useMessaging Hook should stop typing indicator",
+          "status": "passed"
+        },
+        {
+          "fullName": "Socket.io Hooks - Unit Tests useNotifications Hook should subscribe to notifications",
+          "status": "passed"
+        },
+        {
+          "fullName": "Socket.io Hooks - Unit Tests useNotifications Hook should send notification",
+          "status": "passed"
+        },
+        {
+          "fullName": "Socket.io Hooks - Unit Tests useNotifications Hook should mark notification as read",
+          "status": "passed"
+        },
+        {
+          "fullName": "Socket.io Hooks - Unit Tests useFeed Hook should subscribe to feed updates",
+          "status": "passed"
+        },
+        {
+          "fullName": "Socket.io Hooks - Unit Tests useFeed Hook should create post",
+          "status": "passed"
+        },
+        {
+          "fullName": "Socket.io Hooks - Unit Tests useFeed Hook should add reaction",
+          "status": "passed"
+        },
+        {
+          "fullName": "Socket.io Hooks - Unit Tests usePresence Hook should subscribe to presence changes",
+          "status": "passed"
+        },
+        {
+          "fullName": "Socket.io Hooks - Unit Tests usePresence Hook should set presence status",
+          "status": "passed"
+        },
+        {
+          "fullName": "Socket.io Hooks - Unit Tests usePresence Hook should set away status",
+          "status": "passed"
+        },
+        {
+          "fullName": "Socket.io Hooks - Unit Tests usePresence Hook should set offline status",
+          "status": "passed"
+        },
+        {
+          "fullName": "Socket.io Hooks - Unit Tests Error Handling should handle emit when socket is not connected",
+          "status": "passed"
+        },
+        {
+          "fullName": "Socket.io Hooks - Unit Tests Error Handling should handle null socket gracefully",
+          "status": "passed"
+        },
+        {
+          "fullName": "Socket.io Hooks - Unit Tests Connection Lifecycle should handle connection and disconnect events",
+          "status": "passed"
+        },
+        {
+          "fullName": "Socket.io Hooks - Unit Tests Connection Lifecycle should handle connection errors",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "__tests__/api/jobs-route.test.ts",
+      "status": "failed",
+      "assertionResults": [
+        {
+          "fullName": "GET /api/jobs returns a list of open jobs",
+          "status": "passed"
+        },
+        {
+          "fullName": "GET /api/jobs returns filtered jobs when query param provided",
+          "status": "passed"
+        },
+        {
+          "fullName": "GET /api/jobs marks user application status on returned jobs",
+          "status": "failed"
+        },
+        {
+          "fullName": "GET /api/jobs returns 500 on database error",
+          "status": "passed"
+        },
+        {
+          "fullName": "GET /api/jobs returns jobs without application status for unauthenticated users",
+          "status": "passed"
+        },
+        {
+          "fullName": "POST /api/jobs/[id]/save saves a job for the authenticated user",
+          "status": "failed"
+        },
+        {
+          "fullName": "POST /api/jobs/[id]/save unsaves a job for the authenticated user",
+          "status": "failed"
+        },
+        {
+          "fullName": "POST /api/jobs/[id]/save returns 401 for unauthenticated users",
+          "status": "passed"
+        },
+        {
+          "fullName": "POST /api/jobs/[id]/save returns 404 when job does not exist",
+          "status": "failed"
+        },
+        {
+          "fullName": "GET /api/jobs (search by keyword) returns jobs matching search query",
+          "status": "passed"
+        },
+        {
+          "fullName": "GET /api/jobs (search by keyword) applies location filter",
+          "status": "passed"
+        },
+        {
+          "fullName": "GET /api/jobs (search by keyword) applies employmentType filter",
+          "status": "passed"
+        },
+        {
+          "fullName": "GET /api/jobs (search by keyword) respects pagination params",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "__tests__/api/contract-conformance-smoke.test.ts",
+      "status": "failed",
+      "assertionResults": [
+        {
+          "fullName": "API contract conformance smoke returns billing subscription in Flutter-compatible shape",
+          "status": "failed"
+        },
+        {
+          "fullName": "API contract conformance smoke maps billing invoices to required invoice contract fields",
+          "status": "failed"
+        },
+        {
+          "fullName": "API contract conformance smoke accepts planName alias in change-plan route",
+          "status": "failed"
+        },
+        {
+          "fullName": "API contract conformance smoke returns oauth accounts and integrations in Flutter-compatible list shapes",
+          "status": "passed"
+        },
+        {
+          "fullName": "API contract conformance smoke allows oauth connect with provider-only payload",
+          "status": "passed"
+        },
+        {
+          "fullName": "API contract conformance smoke maps skill endorsements and call status to expected enum-safe values",
+          "status": "passed"
+        },
+        {
+          "fullName": "API contract conformance smoke returns raw article object from publish and supports community leave/list shape",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "__tests__/api/peer-reviews.test.ts",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "Peer Review API Endpoints GET /api/learning/courses/[courseId]/peer-reviews/assignments should fetch all assignments for peer review",
+          "status": "passed"
+        },
+        {
+          "fullName": "Peer Review API Endpoints GET /api/learning/courses/[courseId]/peer-reviews/assignments should include submission status",
+          "status": "passed"
+        },
+        {
+          "fullName": "Peer Review API Endpoints POST /api/learning/courses/[courseId]/peer-reviews/assignments/[assignmentId]/submit should submit assignment",
+          "status": "passed"
+        },
+        {
+          "fullName": "Peer Review API Endpoints POST /api/learning/courses/[courseId]/peer-reviews/assignments/[assignmentId]/submit should validate submission content",
+          "status": "passed"
+        },
+        {
+          "fullName": "Peer Review API Endpoints POST /api/learning/courses/[courseId]/peer-reviews/assignments/[assignmentId]/submit should reject late submissions",
+          "status": "passed"
+        },
+        {
+          "fullName": "Peer Review API Endpoints GET /api/learning/courses/[courseId]/peer-reviews/assignments/[assignmentId]/my-submission should fetch user submission",
+          "status": "passed"
+        },
+        {
+          "fullName": "Peer Review API Endpoints GET /api/learning/courses/[courseId]/peer-reviews/assignments/[assignmentId]/my-submission should return 404 if no submission exists",
+          "status": "passed"
+        },
+        {
+          "fullName": "Peer Review API Endpoints POST /api/learning/courses/[courseId]/peer-reviews/submissions/[submissionId]/review should create peer review",
+          "status": "passed"
+        },
+        {
+          "fullName": "Peer Review API Endpoints POST /api/learning/courses/[courseId]/peer-reviews/submissions/[submissionId]/review should validate rubric scores",
+          "status": "passed"
+        },
+        {
+          "fullName": "Peer Review API Endpoints POST /api/learning/courses/[courseId]/peer-reviews/submissions/[submissionId]/review should require feedback",
+          "status": "passed"
+        },
+        {
+          "fullName": "Peer Review API Endpoints GET /api/learning/courses/[courseId]/peer-reviews/assignments/[assignmentId]/received-reviews should fetch reviews for submission",
+          "status": "passed"
+        },
+        {
+          "fullName": "Peer Review API Endpoints GET /api/learning/courses/[courseId]/peer-reviews/assignments/[assignmentId]/received-reviews should handle incomplete reviews",
+          "status": "passed"
+        },
+        {
+          "fullName": "Peer Review API Endpoints GET /api/learning/courses/[courseId]/peer-reviews/assignments/[assignmentId]/assigned-reviews should fetch assigned reviews",
+          "status": "passed"
+        },
+        {
+          "fullName": "Peer Review API Endpoints Error Handling should return 401 for unauthenticated requests",
+          "status": "passed"
+        },
+        {
+          "fullName": "Peer Review API Endpoints Error Handling should return 403 for unauthorized submissions",
+          "status": "passed"
+        },
+        {
+          "fullName": "Peer Review API Endpoints Error Handling should return 422 for validation errors",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "__tests__/api/profile-route.test.ts",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "GET /api/profile/[userId] returns full profile data for an existing user",
+          "status": "passed"
+        },
+        {
+          "fullName": "GET /api/profile/[userId] returns 404 when user does not exist",
+          "status": "passed"
+        },
+        {
+          "fullName": "GET /api/profile/[userId] returns user info with null profile when profile not yet created",
+          "status": "passed"
+        },
+        {
+          "fullName": "GET /api/profile/[userId] returns experiences sorted by most recent",
+          "status": "passed"
+        },
+        {
+          "fullName": "GET /api/profile/open-to-work returns open-to-work status for authenticated user",
+          "status": "passed"
+        },
+        {
+          "fullName": "GET /api/profile/open-to-work returns 401 for unauthenticated requests",
+          "status": "passed"
+        },
+        {
+          "fullName": "GET /api/profile/open-to-work returns false open-to-work when profile has it disabled",
+          "status": "passed"
+        },
+        {
+          "fullName": "POST /api/profile/open-to-work updates open-to-work status for authenticated user",
+          "status": "passed"
+        },
+        {
+          "fullName": "POST /api/profile/open-to-work returns 401 when not authenticated",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "__tests__/components/NotificationsPanel.test.tsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "NotificationsPanel should render notifications panel",
+          "status": "passed"
+        },
+        {
+          "fullName": "NotificationsPanel should subscribe to notifications on mount",
+          "status": "passed"
+        },
+        {
+          "fullName": "NotificationsPanel should display notifications",
+          "status": "passed"
+        },
+        {
+          "fullName": "NotificationsPanel should display unread count",
+          "status": "passed"
+        },
+        {
+          "fullName": "NotificationsPanel should mark notification as read when clicked",
+          "status": "passed"
+        },
+        {
+          "fullName": "NotificationsPanel should display correct icon for notification type",
+          "status": "passed"
+        },
+        {
+          "fullName": "NotificationsPanel should display read indicator for unread notifications",
+          "status": "passed"
+        },
+        {
+          "fullName": "NotificationsPanel should not display clear button when no notifications",
+          "status": "passed"
+        },
+        {
+          "fullName": "NotificationsPanel should display clear button when notifications exist",
+          "status": "passed"
+        },
+        {
+          "fullName": "NotificationsPanel should update unread count after marking as read",
+          "status": "passed"
+        },
+        {
+          "fullName": "NotificationsPanel should display timestamp for each notification",
+          "status": "passed"
+        },
+        {
+          "fullName": "NotificationsPanel should unsubscribe on unmount",
+          "status": "passed"
+        },
+        {
+          "fullName": "NotificationsPanel should handle multiple notifications correctly",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "__tests__/components/MessagingComponent.test.tsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "MessagingComponent should render messaging component",
+          "status": "passed"
+        },
+        {
+          "fullName": "MessagingComponent should subscribe to messages on mount",
+          "status": "passed"
+        },
+        {
+          "fullName": "MessagingComponent should display messages",
+          "status": "passed"
+        },
+        {
+          "fullName": "MessagingComponent should send message on button click",
+          "status": "passed"
+        },
+        {
+          "fullName": "MessagingComponent should send message on Enter key",
+          "status": "passed"
+        },
+        {
+          "fullName": "MessagingComponent should not send empty message",
+          "status": "passed"
+        },
+        {
+          "fullName": "MessagingComponent should send typing indicator while typing",
+          "status": "passed"
+        },
+        {
+          "fullName": "MessagingComponent should clear input after sending message",
+          "status": "passed"
+        },
+        {
+          "fullName": "MessagingComponent should display sender name for messages",
+          "status": "passed"
+        },
+        {
+          "fullName": "MessagingComponent should mark received messages as read",
+          "status": "passed"
+        },
+        {
+          "fullName": "MessagingComponent should not mark own messages as read",
+          "status": "passed"
+        },
+        {
+          "fullName": "MessagingComponent should display read status indicator",
+          "status": "passed"
+        },
+        {
+          "fullName": "MessagingComponent should unsubscribe on unmount",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "__tests__/components/PeerReviewsUI.test.tsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "PeerReviewsUI Component Rendering should render peer reviews component",
+          "status": "passed"
+        },
+        {
+          "fullName": "PeerReviewsUI Component Rendering should display assignments tab",
+          "status": "passed"
+        },
+        {
+          "fullName": "PeerReviewsUI Component Assignment Display should display assignments when loaded",
+          "status": "passed"
+        },
+        {
+          "fullName": "PeerReviewsUI Component Assignment Display should display tabs when assignment is selected",
+          "status": "passed"
+        },
+        {
+          "fullName": "PeerReviewsUI Component Submission Management should show tabs after selecting assignment",
+          "status": "passed"
+        },
+        {
+          "fullName": "PeerReviewsUI Component Submission Management should open submission form",
+          "status": "passed"
+        },
+        {
+          "fullName": "PeerReviewsUI Component Peer Review Process should display peer review count",
+          "status": "passed"
+        },
+        {
+          "fullName": "PeerReviewsUI Component Peer Review Process should display review tabs when assignment selected",
+          "status": "passed"
+        },
+        {
+          "fullName": "PeerReviewsUI Component Error Handling should handle fetch errors gracefully",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "__tests__/api/discussions.test.ts",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "Course Discussion API Endpoints GET /api/learning/courses/[courseId]/discussions should fetch all discussions for a course",
+          "status": "passed"
+        },
+        {
+          "fullName": "Course Discussion API Endpoints GET /api/learning/courses/[courseId]/discussions should handle empty discussions",
+          "status": "passed"
+        },
+        {
+          "fullName": "Course Discussion API Endpoints GET /api/learning/courses/[courseId]/discussions should paginate discussions",
+          "status": "passed"
+        },
+        {
+          "fullName": "Course Discussion API Endpoints POST /api/learning/courses/[courseId]/discussions should create new discussion",
+          "status": "passed"
+        },
+        {
+          "fullName": "Course Discussion API Endpoints POST /api/learning/courses/[courseId]/discussions should validate required fields",
+          "status": "passed"
+        },
+        {
+          "fullName": "Course Discussion API Endpoints POST /api/learning/courses/[courseId]/discussions should require authentication",
+          "status": "passed"
+        },
+        {
+          "fullName": "Course Discussion API Endpoints GET /api/learning/courses/[courseId]/discussions/[discussionId]/replies should fetch all replies for a discussion",
+          "status": "passed"
+        },
+        {
+          "fullName": "Course Discussion API Endpoints GET /api/learning/courses/[courseId]/discussions/[discussionId]/replies should handle no replies",
+          "status": "passed"
+        },
+        {
+          "fullName": "Course Discussion API Endpoints POST /api/learning/courses/[courseId]/discussions/[discussionId]/replies should create new reply",
+          "status": "passed"
+        },
+        {
+          "fullName": "Course Discussion API Endpoints POST /api/learning/courses/[courseId]/discussions/[discussionId]/vote should upvote discussion",
+          "status": "passed"
+        },
+        {
+          "fullName": "Course Discussion API Endpoints POST /api/learning/courses/[courseId]/discussions/[discussionId]/vote should downvote discussion",
+          "status": "passed"
+        },
+        {
+          "fullName": "Course Discussion API Endpoints POST /api/learning/courses/[courseId]/discussions/[discussionId]/vote should toggle vote off",
+          "status": "passed"
+        },
+        {
+          "fullName": "Course Discussion API Endpoints Error Handling should return 404 for non-existent course",
+          "status": "passed"
+        },
+        {
+          "fullName": "Course Discussion API Endpoints Error Handling should return 403 for unauthorized access",
+          "status": "passed"
+        },
+        {
+          "fullName": "Course Discussion API Endpoints Error Handling should return 500 for server errors",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "__tests__/components/CompanyReviewsUI.test.tsx",
+      "status": "failed",
+      "assertionResults": [
+        {
+          "fullName": "CompanyReviewsUI Component Rendering should render company reviews component",
+          "status": "failed"
+        },
+        {
+          "fullName": "CompanyReviewsUI Component Rendering should display ratings overview",
+          "status": "failed"
+        },
+        {
+          "fullName": "CompanyReviewsUI Component Review Display should display reviews when loaded",
+          "status": "passed"
+        },
+        {
+          "fullName": "CompanyReviewsUI Component Review Display should show helpful count for reviews",
+          "status": "passed"
+        },
+        {
+          "fullName": "CompanyReviewsUI Component Review Form should display write review button",
+          "status": "passed"
+        },
+        {
+          "fullName": "CompanyReviewsUI Component Review Form should open review form on button click",
+          "status": "failed"
+        },
+        {
+          "fullName": "CompanyReviewsUI Component Review Form should allow form submission",
+          "status": "failed"
+        },
+        {
+          "fullName": "CompanyReviewsUI Component Error Handling should handle API errors gracefully",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "__tests__/components/DiscussionForumUI.test.tsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "DiscussionForumUI Component Rendering should render the discussion forum component",
+          "status": "passed"
+        },
+        {
+          "fullName": "DiscussionForumUI Component Rendering should display loading state initially",
+          "status": "passed"
+        },
+        {
+          "fullName": "DiscussionForumUI Component Rendering should display empty state when no discussions exist",
+          "status": "passed"
+        },
+        {
+          "fullName": "DiscussionForumUI Component Thread Creation should display new discussion button",
+          "status": "passed"
+        },
+        {
+          "fullName": "DiscussionForumUI Component Thread Creation should open new discussion form when button clicked",
+          "status": "passed"
+        },
+        {
+          "fullName": "DiscussionForumUI Component Discussion Display should display discussions when data is loaded",
+          "status": "passed"
+        },
+        {
+          "fullName": "DiscussionForumUI Component Discussion Display should display discussion metadata",
+          "status": "passed"
+        },
+        {
+          "fullName": "DiscussionForumUI Component Interactions should allow selecting a discussion",
+          "status": "passed"
+        },
+        {
+          "fullName": "DiscussionForumUI Component Error Handling should handle fetch errors gracefully",
+          "status": "passed"
+        },
+        {
+          "fullName": "DiscussionForumUI Component Error Handling should display error message on API failure",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "__tests__/api/video-upload-route.test.ts",
+      "status": "failed",
+      "assertionResults": [
+        {
+          "fullName": "POST /api/videos/upload returns 401 when unauthenticated",
+          "status": "passed"
+        },
+        {
+          "fullName": "POST /api/videos/upload returns 503 when video processing is disabled",
+          "status": "failed"
+        },
+        {
+          "fullName": "POST /api/videos/upload returns 400 when no file is provided",
+          "status": "failed"
+        },
+        {
+          "fullName": "POST /api/videos/upload returns 400 for unsupported formats",
+          "status": "failed"
+        },
+        {
+          "fullName": "POST /api/videos/upload stores the file and creates a pending record for supported videos",
+          "status": "failed"
+        }
+      ]
+    },
+    {
+      "name": "__tests__/api/video-process-route.test.ts",
+      "status": "failed",
+      "assertionResults": [
+        {
+          "fullName": "POST /api/videos/[videoId]/process uploads a local raw file to Cloudinary and marks the video ready",
+          "status": "failed"
+        }
+      ]
+    },
+    {
+      "name": "__tests__/api/sales-routes-regression.test.ts",
+      "status": "failed",
+      "assertionResults": [
+        {
+          "fullName": "Sales route regression guards sanitizes invalid pagination params for saved searches",
+          "status": "failed"
+        },
+        {
+          "fullName": "Sales route regression guards uses isCurrent experience filter when searching by company",
+          "status": "passed"
+        },
+        {
+          "fullName": "Sales route regression guards rejects share when caller is not in the target team",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "__tests__/api/ice-config-route.test.ts",
+      "status": "failed",
+      "assertionResults": [
+        {
+          "fullName": "GET /api/calls/ice-config returns 401 when unauthenticated",
+          "status": "passed"
+        },
+        {
+          "fullName": "GET /api/calls/ice-config returns STUN-only config when TURN is disabled",
+          "status": "failed"
+        },
+        {
+          "fullName": "GET /api/calls/ice-config includes TURN when enabled and credentials are configured",
+          "status": "failed"
+        }
+      ]
+    },
+    {
+      "name": "__tests__/components/PostCard.test.tsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "PostCard comment actions removes an existing like with DELETE and updates the button state",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "__tests__/api/contacts-import-route.test.ts",
+      "status": "failed",
+      "assertionResults": [
+        {
+          "fullName": "GET /api/contacts/import returns 401 when unauthenticated",
+          "status": "passed"
+        },
+        {
+          "fullName": "GET /api/contacts/import returns enabled contacts import metadata when feature is on",
+          "status": "failed"
+        },
+        {
+          "fullName": "GET /api/contacts/import hides providers when the feature is disabled",
+          "status": "failed"
+        }
+      ]
+    },
+    {
+      "name": "__tests__/api/courses-route.test.ts",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "GET /api/courses applies category, level, search, and pagination to the course query",
+          "status": "passed"
+        },
+        {
+          "fullName": "GET /api/courses normalizes invalid pagination values",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "__tests__/api/profile-image-sync-route.test.ts",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "PUT /api/profile avatar synchronization updates both the profile photo and shared user image",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "__tests__/api/sales-leads-route.test.ts",
+      "status": "failed",
+      "assertionResults": []
+    }
+  ]
+}

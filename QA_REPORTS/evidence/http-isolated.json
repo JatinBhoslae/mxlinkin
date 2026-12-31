@@ -1,0 +1,82 @@
+[
+  {
+    "id": "API-1",
+    "module": "API",
+    "feature": "GET /api/resume/generated",
+    "expected": "HTTP 401",
+    "actual": "TimeoutError",
+    "status": "BLOCKED",
+    "severity": "—",
+    "evidence": ""
+  },
+  {
+    "id": "API-2",
+    "module": "API",
+    "feature": "GET /api/resume/profile-preview",
+    "expected": "HTTP 401",
+    "actual": "TimeoutError",
+    "status": "BLOCKED",
+    "severity": "—",
+    "evidence": ""
+  },
+  {
+    "id": "API-3",
+    "module": "API",
+    "feature": "GET /api/recordings",
+    "expected": "HTTP 401",
+    "actual": "TimeoutError",
+    "status": "BLOCKED",
+    "severity": "—",
+    "evidence": ""
+  },
+  {
+    "id": "API-4",
+    "module": "API",
+    "feature": "GET /api/streams/my-streams",
+    "expected": "HTTP 401",
+    "actual": "TimeoutError",
+    "status": "BLOCKED",
+    "severity": "—",
+    "evidence": ""
+  },
+  {
+    "id": "API-5",
+    "module": "API",
+    "feature": "GET /api/auth/session",
+    "expected": "HTTP 200",
+    "actual": "TimeoutError",
+    "status": "BLOCKED",
+    "severity": "—",
+    "evidence": ""
+  },
+  {
+    "id": "PERF-10",
+    "module": "Performance",
+    "feature": "GET /api/auth/session, 10 concurrent requests",
+    "expected": "Collect latency, throughput, and error rate",
+    "actual": "Mean 15010.1ms, p95 15014.0ms, 0.7 req/s, 100.0% errors",
+    "status": "FAIL",
+    "severity": "Medium",
+    "evidence": ""
+  },
+  {
+    "id": "PERF-50",
+    "module": "Performance",
+    "feature": "GET /api/auth/session, 50 concurrent requests",
+    "expected": "Collect latency, throughput, and error rate",
+    "actual": "Mean 15530.7ms, p95 15805.9ms, 3.1 req/s, 100.0% errors",
+    "status": "FAIL",
+    "severity": "Medium",
+    "evidence": ""
+  },
+  {
+    "id": "PERF-100",
+    "module": "Performance",
+    "feature": "GET /api/auth/session, 100 concurrent requests",
+    "expected": "Collect latency, throughput, and error rate",
+    "actual": "Mean 12263.8ms, p95 12696.2ms, 7.8 req/s, 100.0% errors",
+    "status": "FAIL",
+    "severity": "Medium",
+    "evidence": ""
+  }
+]

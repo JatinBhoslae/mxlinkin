@@ -1,0 +1,82 @@
+[
+  {
+    "id": "API-1",
+    "module": "API",
+    "feature": "GET /api/resume/generated",
+    "expected": "HTTP 401",
+    "actual": "TimeoutError",
+    "status": "BLOCKED",
+    "severity": "—",
+    "evidence": ""
+  },
+  {
+    "id": "API-2",
+    "module": "API",
+    "feature": "GET /api/resume/profile-preview",
+    "expected": "HTTP 401",
+    "actual": "TimeoutError",
+    "status": "BLOCKED",
+    "severity": "—",
+    "evidence": ""
+  },
+  {
+    "id": "API-3",
+    "module": "API",
+    "feature": "GET /api/recordings without session",
+    "expected": "HTTP 401",
+    "actual": "HTTP 401",
+    "status": "PASS",
+    "severity": "—",
+    "evidence": ""
+  },
+  {
+    "id": "API-4",
+    "module": "API",
+    "feature": "GET /api/streams/my-streams",
+    "expected": "HTTP 401",
+    "actual": "TimeoutError",
+    "status": "BLOCKED",
+    "severity": "—",
+    "evidence": ""
+  },
+  {
+    "id": "API-5",
+    "module": "API",
+    "feature": "GET /api/auth/session without session",
+    "expected": "HTTP 200",
+    "actual": "HTTP 200",
+    "status": "PASS",
+    "severity": "—",
+    "evidence": ""
+  },
+  {
+    "id": "PERF-10",
+    "module": "Performance",
+    "feature": "GET /api/auth/session, 10 concurrent requests",
+    "expected": "Collect latency, throughput, and error rate",
+    "actual": "Mean 816.6ms, p95 826.9ms, 11.8 req/s, 0.0% errors",
+    "status": "PASS",
+    "severity": "—",
+    "evidence": ""
+  },
+  {
+    "id": "PERF-50",
+    "module": "Performance",
+    "feature": "GET /api/auth/session, 50 concurrent requests",
+    "expected": "Collect latency, throughput, and error rate",
+    "actual": "Mean 4613.3ms, p95 4857.2ms, 10.1 req/s, 0.0% errors",
+    "status": "PASS",
+    "severity": "—",
+    "evidence": ""
+  },
+  {
+    "id": "PERF-100",
+    "module": "Performance",
+    "feature": "GET /api/auth/session, 100 concurrent requests",
+    "expected": "Collect latency, throughput, and error rate",
+    "actual": "Mean 14261.0ms, p95 14460.6ms, 6.8 req/s, 0.0% errors",
+    "status": "PASS",
+    "severity": "—",
+    "evidence": ""
+  }
+]

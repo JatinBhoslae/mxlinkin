@@ -1,0 +1,160 @@
+'use client'
+
+import { useState } from 'react'
+import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Alert, AlertDescription } from '@/components/ui/alert'
+import { Download, Trash2, AlertTriangle, CheckCircle } from 'lucide-react'
+
+export function ComplianceSettings() {
+  const [loading, setLoading] = useState(false)
+  const [deletionScheduled, setDeletionScheduled] = useState(false)
+  const [deletionDate, setDeletionDate] = useState<Date | null>(null)
+
+  const handleDataExport = async () => {
+    setLoading(true)
+    try {
+      const res = await fetch('/api/gdpr/export')
+      const blob = await res.blob()
+      const url = window.URL.createObjectURL(blob)
+      const a = document.createElement('a')
+      a.href = url
+      a.download = `linkedin-data-${new Date().toISOString().split('T')[0]}.zip`
+      document.body.appendChild(a)
+      a.click()
+      window.URL.revokeObjectURL(url)
+      document.body.removeChild(a)
+    } catch (error) {
+      console.error('Export failed:', error)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const handleDeleteRequest = async () => {
+    if (!window.confirm('Are you sure you want to delete your account? This action cannot be undone after the grace period.')) {
+      return
+    }
+
+    setLoading(true)
+    try {
+      const res = await fetch('/api/gdpr/delete-account', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          confirmation: 'DELETE_MY_ACCOUNT',
+          scheduleDays: 30,
+        }),
+      })
+
+      if (res.ok) {
+        const data = await res.json()
+        setDeletionScheduled(true)
+        setDeletionDate(new Date(data.scheduledFor))
+      }
+    } catch (error) {
+      console.error('Deletion request failed:', error)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const handleCancelDeletion = async () => {
+    setLoading(true)
+    try {
+      const res = await fetch('/api/gdpr/delete-account', {
+        method: 'DELETE',
+      })
+
+      if (res.ok) {
+        setDeletionScheduled(false)
+        setDeletionDate(null)
+      }
+    } catch (error) {
+      console.error('Cancel deletion failed:', error)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  return (
+    <div className="space-y-6">
+      <div>
+        <h2 className="text-2xl font-bold">Privacy & Data</h2>
+        <p className="text-muted-foreground">Manage your data and privacy settings</p>
+      </div>
+
+      <Card>
+        <CardHeader>
+          <div className="flex items-center gap-2">
+            <Download className="w-5 h-5" />
+            <CardTitle>Export Your Data</CardTitle>
+          </div>
+          <CardDescription>
+            Download a copy of all your LinkedIn data in ZIP format
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <p className="text-sm text-muted-foreground mb-4">
+            Your export will include your profile, posts, connections, messages, job applications, and more.
+          </p>
+          <Button onClick={handleDataExport} disabled={loading}>
+            <Download className="w-4 h-4 mr-2" />
+            {loading ? 'Preparing Export...' : 'Download My Data'}
+          </Button>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <div className="flex items-center gap-2">
+            <Trash2 className="w-5 h-5" />
+            <CardTitle>Delete Account</CardTitle>
+          </div>
+          <CardDescription>
+            Permanently delete your account and all associated data
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          {deletionScheduled && deletionDate ? (
+            <Alert>
+              <CheckCircle className="h-4 w-4" />
+              <AlertDescription>
+                Your account is scheduled for deletion on{' '}
+                <strong>{deletionDate.toLocaleDateString()}</strong>. You can cancel this
+                request at any time before that date.
+              </AlertDescription>
+            </Alert>
+          ) : (
+            <Alert variant="destructive">
+              <AlertTriangle className="h-4 w-4" />
+              <AlertDescription>
+                This action will permanently delete your account and all associated data.
+                You will have 30 days to cancel this request.
+              </AlertDescription>
+            </Alert>
+          )}
+
+          {deletionScheduled ? (
+            <Button
+              variant="outline"
+              onClick={handleCancelDeletion}
+              disabled={loading}
+            >
+              Cancel Deletion Request
+            </Button>
+          ) : (
+            <Button
+              variant="destructive"
+              onClick={handleDeleteRequest}
+              disabled={loading}
+            >
+              <Trash2 className="w-4 h-4 mr-2" />
+              Request Account Deletion
+            </Button>
+          )}
+        </CardContent>
+      </Card>
+    </div>
+  )
+}

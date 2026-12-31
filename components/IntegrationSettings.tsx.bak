@@ -1,0 +1,169 @@
+'use client'
+
+import { useState } from 'react'
+import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { Badge } from '@/components/ui/badge'
+import { Calendar, Mail, Settings, Trash2, Download } from 'lucide-react'
+
+export function IntegrationSettings() {
+  const [loading, setLoading] = useState(false)
+  const [calendarConnected, setCalendarConnected] = useState(false)
+
+  const handleGoogleCalendar = async () => {
+    // TODO: OAuth flow
+    window.location.href = '/api/auth/google-calendar'
+  }
+
+  const handleOutlookCalendar = async () => {
+    // TODO: OAuth flow
+    window.location.href = '/api/auth/outlook-calendar'
+  }
+
+  const disconnectCalendar = async (provider: 'google' | 'outlook') => {
+    setLoading(true)
+    try {
+      await fetch(`/api/integrations/calendar?provider=${provider}`, {
+        method: 'DELETE',
+      })
+      setCalendarConnected(false)
+    } catch (error) {
+      console.error('Failed to disconnect:', error)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  return (
+    <div className="space-y-6">
+      <div>
+        <h2 className="text-2xl font-bold">Integrations</h2>
+        <p className="text-muted-foreground">Connect external services and tools</p>
+      </div>
+
+      <Card>
+        <CardHeader>
+          <div className="flex items-center gap-2">
+            <Calendar className="w-5 h-5" />
+            <CardTitle>Calendar Integration</CardTitle>
+          </div>
+          <CardDescription>
+            Sync your LinkedIn events with Google Calendar or Outlook
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="flex items-center justify-between">
+            <div>
+              <h4 className="font-medium">Google Calendar</h4>
+              <p className="text-sm text-muted-foreground">
+                Automatically add LinkedIn events to your Google Calendar
+              </p>
+            </div>
+            {calendarConnected ? (
+              <div className="flex items-center gap-2">
+                <Badge variant="outline">Connected</Badge>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => disconnectCalendar('google')}
+                  disabled={loading}
+                >
+                  Disconnect
+                </Button>
+              </div>
+            ) : (
+              <Button onClick={handleGoogleCalendar} disabled={loading}>
+                Connect
+              </Button>
+            )}
+          </div>
+
+          <div className="flex items-center justify-between">
+            <div>
+              <h4 className="font-medium">Outlook Calendar</h4>
+              <p className="text-sm text-muted-foreground">
+                Automatically add LinkedIn events to your Outlook Calendar
+              </p>
+            </div>
+            <Button onClick={handleOutlookCalendar} disabled={loading}>
+              Connect
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <div className="flex items-center gap-2">
+            <Settings className="w-5 h-5" />
+            <CardTitle>ATS Integration</CardTitle>
+          </div>
+          <CardDescription>
+            Connect your Applicant Tracking System for job posting sync
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="space-y-2">
+            <Label htmlFor="ats-provider">ATS Provider</Label>
+            <select
+              id="ats-provider"
+              className="w-full p-2 border rounded-md"
+            >
+              <option value="">Select a provider</option>
+              <option value="greenhouse">Greenhouse</option>
+              <option value="lever">Lever</option>
+              <option value="workday">Workday</option>
+              <option value="bamboohr">BambooHR</option>
+            </select>
+          </div>
+
+          <div className="space-y-2">
+            <Label htmlFor="api-key">API Key</Label>
+            <Input
+              id="api-key"
+              type="password"
+              placeholder="Enter your ATS API key"
+            />
+          </div>
+
+          <Button disabled={loading}>Save ATS Settings</Button>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <div className="flex items-center gap-2">
+            <Mail className="w-5 h-5" />
+            <CardTitle>CRM Integration</CardTitle>
+          </div>
+          <CardDescription>
+            Connect Salesforce or HubSpot to sync leads
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="flex items-center justify-between">
+            <div>
+              <h4 className="font-medium">Salesforce</h4>
+              <p className="text-sm text-muted-foreground">
+                Sync leads and contacts with Salesforce CRM
+              </p>
+            </div>
+            <Button disabled={loading}>Connect</Button>
+          </div>
+
+          <div className="flex items-center justify-between">
+            <div>
+              <h4 className="font-medium">HubSpot</h4>
+              <p className="text-sm text-muted-foreground">
+                Sync leads and contacts with HubSpot CRM
+              </p>
+            </div>
+            <Button disabled={loading}>Connect</Button>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  )
+}

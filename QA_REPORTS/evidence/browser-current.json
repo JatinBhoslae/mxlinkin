@@ -1,0 +1,522 @@
+[
+  {
+    "id": "FE-375-1",
+    "module": "Frontend",
+    "feature": "/search/people at 375px",
+    "expected": "Page or sign-in gate renders without viewport overflow or uncaught errors",
+    "actual": "TimeoutError",
+    "status": "BLOCKED",
+    "severity": "â€”",
+    "evidence": ""
+  },
+  {
+    "id": "FE-375-2",
+    "module": "Frontend",
+    "feature": "/feed at 375px",
+    "expected": "Page or sign-in gate renders without viewport overflow or uncaught errors",
+    "actual": "TimeoutError",
+    "status": "BLOCKED",
+    "severity": "â€”",
+    "evidence": ""
+  },
+  {
+    "id": "FE-375-3",
+    "module": "Frontend",
+    "feature": "/ at 375px",
+    "expected": "Page or sign-in gate renders without viewport overflow or uncaught errors",
+    "actual": "TimeoutError",
+    "status": "BLOCKED",
+    "severity": "â€”",
+    "evidence": ""
+  },
+  {
+    "id": "FE-375-4",
+    "module": "Frontend",
+    "feature": "/about at 375px",
+    "expected": "Page or sign-in gate renders without viewport overflow or uncaught errors",
+    "actual": "HTTP 200, route /about, overflow 0px, uncaught errors 0",
+    "status": "PASS",
+    "severity": "â€”",
+    "evidence": ""
+  },
+  {
+    "id": "FE-375-5",
+    "module": "Frontend",
+    "feature": "/auth/signin at 375px",
+    "expected": "Page or sign-in gate renders without viewport overflow or uncaught errors",
+    "actual": "HTTP 200, route /auth/signin, overflow 0px, uncaught errors 0",
+    "status": "PASS",
+    "severity": "â€”",
+    "evidence": ""
+  },
+  {
+    "id": "FE-375-6",
+    "module": "Frontend",
+    "feature": "/profile at 375px",
+    "expected": "Anonymous access redirects to sign-in",
+    "actual": "HTTP 200, route /auth/signin, overflow 0px, uncaught errors 0",
+    "status": "PASS",
+    "severity": "â€”",
+    "evidence": ""
+  },
+  {
+    "id": "FE-375-7",
+    "module": "Frontend",
+    "feature": "/settings at 375px",
+    "expected": "Anonymous access redirects to sign-in",
+    "actual": "HTTP 200, route /auth/signin, overflow 0px, uncaught errors 0",
+    "status": "PASS",
+    "severity": "â€”",
+    "evidence": ""
+  },
+  {
+    "id": "FE-375-8",
+    "module": "Frontend",
+    "feature": "/resume-builder at 375px",
+    "expected": "Page or sign-in gate renders without viewport overflow or uncaught errors",
+    "actual": "HTTP 200, route /resume-builder, overflow 0px, uncaught errors 0",
+    "status": "PASS",
+    "severity": "â€”",
+    "evidence": ""
+  },
+  {
+    "id": "FE-375-9",
+    "module": "Frontend",
+    "feature": "/streams at 375px",
+    "expected": "Page or sign-in gate renders without viewport overflow or uncaught errors",
+    "actual": "HTTP 200, route /streams, overflow 0px, uncaught errors 0",
+    "status": "PASS",
+    "severity": "â€”",
+    "evidence": ""
+  },
+  {
+    "id": "FE-375-10",
+    "module": "Frontend",
+    "feature": "/recordings at 375px",
+    "expected": "Page or sign-in gate renders without viewport overflow or uncaught errors",
+    "actual": "HTTP 200, route /recordings, overflow 0px, uncaught errors 0",
+    "status": "PASS",
+    "severity": "â€”",
+    "evidence": ""
+  },
+  {
+    "id": "FE-375-11",
+    "module": "Frontend",
+    "feature": "/messaging at 375px",
+    "expected": "Page or sign-in gate renders without viewport overflow or uncaught errors",
+    "actual": "HTTP 200, route /auth/signin, overflow 0px, uncaught errors 0",
+    "status": "PASS",
+    "severity": "â€”",
+    "evidence": ""
+  },
+  {
+    "id": "FE-375-12",
+    "module": "Frontend",
+    "feature": "/jobs at 375px",
+    "expected": "Page or sign-in gate renders without viewport overflow or uncaught errors",
+    "actual": "HTTP 200, route /jobs, overflow 0px, uncaught errors 0",
+    "status": "PASS",
+    "severity": "â€”",
+    "evidence": ""
+  },
+  {
+    "id": "FE-375-13",
+    "module": "Frontend",
+    "feature": "/admin at 375px",
+    "expected": "Anonymous access redirects to sign-in",
+    "actual": "HTTP 200, route /admin, overflow 0px, uncaught errors 0",
+    "status": "FAIL",
+    "severity": "Medium",
+    "evidence": ""
+  },
+  {
+    "id": "FE-768-1",
+    "module": "Frontend",
+    "feature": "/search/people at 768px",
+    "expected": "Page or sign-in gate renders without viewport overflow or uncaught errors",
+    "actual": "TimeoutError",
+    "status": "BLOCKED",
+    "severity": "â€”",
+    "evidence": ""
+  },
+  {
+    "id": "FE-768-2",
+    "module": "Frontend",
+    "feature": "/feed at 768px",
+    "expected": "Page or sign-in gate renders without viewport overflow or uncaught errors",
+    "actual": "TimeoutError",
+    "status": "BLOCKED",
+    "severity": "â€”",
+    "evidence": ""
+  },
+  {
+    "id": "FE-768-3",
+    "module": "Frontend",
+    "feature": "/ at 768px",
+    "expected": "Page or sign-in gate renders without viewport overflow or uncaught errors",
+    "actual": "TimeoutError",
+    "status": "BLOCKED",
+    "severity": "â€”",
+    "evidence": ""
+  },
+  {
+    "id": "FE-768-4",
+    "module": "Frontend",
+    "feature": "/about at 768px",
+    "expected": "Page or sign-in gate renders without viewport overflow or uncaught errors",
+    "actual": "TimeoutError",
+    "status": "BLOCKED",
+    "severity": "â€”",
+    "evidence": ""
+  },
+  {
+    "id": "FE-768-5",
+    "module": "Frontend",
+    "feature": "/auth/signin at 768px",
+    "expected": "Page or sign-in gate renders without viewport overflow or uncaught errors",
+    "actual": "TimeoutError",
+    "status": "BLOCKED",
+    "severity": "â€”",
+    "evidence": ""
+  },
+  {
+    "id": "FE-768-6",
+    "module": "Frontend",
+    "feature": "/profile at 768px",
+    "expected": "Anonymous access redirects to sign-in",
+    "actual": "HTTP 200, route /auth/signin, overflow 0px, uncaught errors 0",
+    "status": "PASS",
+    "severity": "â€”",
+    "evidence": ""
+  },
+  {
+    "id": "FE-768-7",
+    "module": "Frontend",
+    "feature": "/settings at 768px",
+    "expected": "Anonymous access redirects to sign-in",
+    "actual": "HTTP 200, route /auth/signin, overflow 0px, uncaught errors 0",
+    "status": "PASS",
+    "severity": "â€”",
+    "evidence": ""
+  },
+  {
+    "id": "FE-768-8",
+    "module": "Frontend",
+    "feature": "/resume-builder at 768px",
+    "expected": "Page or sign-in gate renders without viewport overflow or uncaught errors",
+    "actual": "HTTP 200, route /resume-builder, overflow 0px, uncaught errors 0",
+    "status": "PASS",
+    "severity": "â€”",
+    "evidence": ""
+  },
+  {
+    "id": "FE-768-9",
+    "module": "Frontend",
+    "feature": "/streams at 768px",
+    "expected": "Page or sign-in gate renders without viewport overflow or uncaught errors",
+    "actual": "HTTP 200, route /streams, overflow 0px, uncaught errors 0",
+    "status": "PASS",
+    "severity": "â€”",
+    "evidence": ""
+  },
+  {
+    "id": "FE-768-10",
+    "module": "Frontend",
+    "feature": "/recordings at 768px",
+    "expected": "Page or sign-in gate renders without viewport overflow or uncaught errors",
+    "actual": "HTTP 200, route /recordings, overflow 0px, uncaught errors 0",
+    "status": "PASS",
+    "severity": "â€”",
+    "evidence": ""
+  },
+  {
+    "id": "FE-768-11",
+    "module": "Frontend",
+    "feature": "/messaging at 768px",
+    "expected": "Page or sign-in gate renders without viewport overflow or uncaught errors",
+    "actual": "HTTP 200, route /auth/signin, overflow 0px, uncaught errors 0",
+    "status": "PASS",
+    "severity": "â€”",
+    "evidence": ""
+  },
+  {
+    "id": "FE-768-12",
+    "module": "Frontend",
+    "feature": "/jobs at 768px",
+    "expected": "Page or sign-in gate renders without viewport overflow or uncaught errors",
+    "actual": "HTTP 200, route /jobs, overflow 0px, uncaught errors 0",
+    "status": "PASS",
+    "severity": "â€”",
+    "evidence": ""
+  },
+  {
+    "id": "FE-768-13",
+    "module": "Frontend",
+    "feature": "/admin at 768px",
+    "expected": "Anonymous access redirects to sign-in",
+    "actual": "HTTP 200, route /admin, overflow 0px, uncaught errors 0",
+    "status": "FAIL",
+    "severity": "Medium",
+    "evidence": ""
+  },
+  {
+    "id": "FE-1024-1",
+    "module": "Frontend",
+    "feature": "/search/people at 1024px",
+    "expected": "Page or sign-in gate renders without viewport overflow or uncaught errors",
+    "actual": "HTTP 200, route /search/people, overflow 0px, uncaught errors 0",
+    "status": "PASS",
+    "severity": "â€”",
+    "evidence": ""
+  },
+  {
+    "id": "FE-1024-2",
+    "module": "Frontend",
+    "feature": "/feed at 1024px",
+    "expected": "Page or sign-in gate renders without viewport overflow or uncaught errors",
+    "actual": "HTTP 200, route /feed, overflow 0px, uncaught errors 0",
+    "status": "PASS",
+    "severity": "â€”",
+    "evidence": ""
+  },
+  {
+    "id": "FE-1024-3",
+    "module": "Frontend",
+    "feature": "/ at 1024px",
+    "expected": "Page or sign-in gate renders without viewport overflow or uncaught errors",
+    "actual": "TimeoutError",
+    "status": "BLOCKED",
+    "severity": "â€”",
+    "evidence": ""
+  },
+  {
+    "id": "FE-1024-4",
+    "module": "Frontend",
+    "feature": "/about at 1024px",
+    "expected": "Page or sign-in gate renders without viewport overflow or uncaught errors",
+    "actual": "TimeoutError",
+    "status": "BLOCKED",
+    "severity": "â€”",
+    "evidence": ""
+  },
+  {
+    "id": "FE-1024-5",
+    "module": "Frontend",
+    "feature": "/auth/signin at 1024px",
+    "expected": "Page or sign-in gate renders without viewport overflow or uncaught errors",
+    "actual": "HTTP 200, route /auth/signin, overflow 0px, uncaught errors 0",
+    "status": "PASS",
+    "severity": "â€”",
+    "evidence": ""
+  },
+  {
+    "id": "FE-1024-6",
+    "module": "Frontend",
+    "feature": "/profile at 1024px",
+    "expected": "Anonymous access redirects to sign-in",
+    "actual": "HTTP 200, route /auth/signin, overflow 0px, uncaught errors 0",
+    "status": "PASS",
+    "severity": "â€”",
+    "evidence": ""
+  },
+  {
+    "id": "FE-1024-7",
+    "module": "Frontend",
+    "feature": "/settings at 1024px",
+    "expected": "Anonymous access redirects to sign-in",
+    "actual": "HTTP 200, route /auth/signin, overflow 0px, uncaught errors 0",
+    "status": "PASS",
+    "severity": "â€”",
+    "evidence": ""
+  },
+  {
+    "id": "FE-1024-8",
+    "module": "Frontend",
+    "feature": "/resume-builder at 1024px",
+    "expected": "Page or sign-in gate renders without viewport overflow or uncaught errors",
+    "actual": "HTTP 200, route /resume-builder, overflow 0px, uncaught errors 0",
+    "status": "PASS",
+    "severity": "â€”",
+    "evidence": ""
+  },
+  {
+    "id": "FE-1024-9",
+    "module": "Frontend",
+    "feature": "/streams at 1024px",
+    "expected": "Page or sign-in gate renders without viewport overflow or uncaught errors",
+    "actual": "HTTP 200, route /streams, overflow 0px, uncaught errors 0",
+    "status": "PASS",
+    "severity": "â€”",
+    "evidence": ""
+  },
+  {
+    "id": "FE-1024-10",
+    "module": "Frontend",
+    "feature": "/recordings at 1024px",
+    "expected": "Page or sign-in gate renders without viewport overflow or uncaught errors",
+    "actual": "HTTP 200, route /recordings, overflow 0px, uncaught errors 0",
+    "status": "PASS",
+    "severity": "â€”",
+    "evidence": ""
+  },
+  {
+    "id": "FE-1024-11",
+    "module": "Frontend",
+    "feature": "/messaging at 1024px",
+    "expected": "Page or sign-in gate renders without viewport overflow or uncaught errors",
+    "actual": "HTTP 200, route /auth/signin, overflow 0px, uncaught errors 0",
+    "status": "PASS",
+    "severity": "â€”",
+    "evidence": ""
+  },
+  {
+    "id": "FE-1024-12",
+    "module": "Frontend",
+    "feature": "/jobs at 1024px",
+    "expected": "Page or sign-in gate renders without viewport overflow or uncaught errors",
+    "actual": "HTTP 200, route /jobs, overflow 0px, uncaught errors 0",
+    "status": "PASS",
+    "severity": "â€”",
+    "evidence": ""
+  },
+  {
+    "id": "FE-1024-13",
+    "module": "Frontend",
+    "feature": "/admin at 1024px",
+    "expected": "Anonymous access redirects to sign-in",
+    "actual": "HTTP 200, route /admin, overflow 0px, uncaught errors 0",
+    "status": "FAIL",
+    "severity": "Medium",
+    "evidence": ""
+  },
+  {
+    "id": "FE-1440-1",
+    "module": "Frontend",
+    "feature": "/search/people at 1440px",
+    "expected": "Page or sign-in gate renders without viewport overflow or uncaught errors",
+    "actual": "HTTP 200, route /search/people, overflow 0px, uncaught errors 0",
+    "status": "PASS",
+    "severity": "â€”",
+    "evidence": ""
+  },
+  {
+    "id": "FE-1440-2",
+    "module": "Frontend",
+    "feature": "/feed at 1440px",
+    "expected": "Page or sign-in gate renders without viewport overflow or uncaught errors",
+    "actual": "HTTP 200, route /feed, overflow 0px, uncaught errors 0",
+    "status": "PASS",
+    "severity": "â€”",
+    "evidence": ""
+  },
+  {
+    "id": "FE-1440-3",
+    "module": "Frontend",
+    "feature": "/ at 1440px",
+    "expected": "Page or sign-in gate renders without viewport overflow or uncaught errors",
+    "actual": "HTTP 200, route /, overflow 0px, uncaught errors 0",
+    "status": "PASS",
+    "severity": "â€”",
+    "evidence": ""
+  },
+  {
+    "id": "FE-1440-4",
+    "module": "Frontend",
+    "feature": "/about at 1440px",
+    "expected": "Page or sign-in gate renders without viewport overflow or uncaught errors",
+    "actual": "HTTP 200, route /about, overflow 0px, uncaught errors 0",
+    "status": "PASS",
+    "severity": "â€”",
+    "evidence": ""
+  },
+  {
+    "id": "FE-1440-5",
+    "module": "Frontend",
+    "feature": "/auth/signin at 1440px",
+    "expected": "Page or sign-in gate renders without viewport overflow or uncaught errors",
+    "actual": "HTTP 200, route /auth/signin, overflow 0px, uncaught errors 0",
+    "status": "PASS",
+    "severity": "â€”",
+    "evidence": ""
+  },
+  {
+    "id": "FE-1440-6",
+    "module": "Frontend",
+    "feature": "/profile at 1440px",
+    "expected": "Anonymous access redirects to sign-in",
+    "actual": "HTTP 200, route /auth/signin, overflow 0px, uncaught errors 0",
+    "status": "PASS",
+    "severity": "â€”",
+    "evidence": ""
+  },
+  {
+    "id": "FE-1440-7",
+    "module": "Frontend",
+    "feature": "/settings at 1440px",
+    "expected": "Anonymous access redirects to sign-in",
+    "actual": "HTTP 200, route /auth/signin, overflow 0px, uncaught errors 0",
+    "status": "PASS",
+    "severity": "â€”",
+    "evidence": ""
+  },
+  {
+    "id": "FE-1440-8",
+    "module": "Frontend",
+    "feature": "/resume-builder at 1440px",
+    "expected": "Page or sign-in gate renders without viewport overflow or uncaught errors",
+    "actual": "HTTP 200, route /resume-builder, overflow 0px, uncaught errors 0",
+    "status": "PASS",
+    "severity": "â€”",
+    "evidence": ""
+  },
+  {
+    "id": "FE-1440-9",
+    "module": "Frontend",
+    "feature": "/streams at 1440px",
+    "expected": "Page or sign-in gate renders without viewport overflow or uncaught errors",
+    "actual": "HTTP 200, route /streams, overflow 0px, uncaught errors 0",
+    "status": "PASS",
+    "severity": "â€”",
+    "evidence": ""
+  },
+  {
+    "id": "FE-1440-10",
+    "module": "Frontend",
+    "feature": "/recordings at 1440px",
+    "expected": "Page or sign-in gate renders without viewport overflow or uncaught errors",
+    "actual": "HTTP 200, route /recordings, overflow 0px, uncaught errors 0",
+    "status": "PASS",
+    "severity": "â€”",
+    "evidence": ""
+  },
+  {
+    "id": "FE-1440-11",
+    "module": "Frontend",
+    "feature": "/messaging at 1440px",
+    "expected": "Page or sign-in gate renders without viewport overflow or uncaught errors",
+    "actual": "HTTP 200, route /auth/signin, overflow 0px, uncaught errors 0",
+    "status": "PASS",
+    "severity": "â€”",
+    "evidence": ""
+  },
+  {
+    "id": "FE-1440-12",
+    "module": "Frontend",
+    "feature": "/jobs at 1440px",
+    "expected": "Page or sign-in gate renders without viewport overflow or uncaught errors",
+    "actual": "HTTP 200, route /jobs, overflow 0px, uncaught errors 0",
+    "status": "PASS",
+    "severity": "â€”",
+    "evidence": ""
+  },
+  {
+    "id": "FE-1440-13",
+    "module": "Frontend",
+    "feature": "/admin at 1440px",
+    "expected": "Anonymous access redirects to sign-in",
+    "actual": "HTTP 200, route /admin, overflow 0px, uncaught errors 0",
+    "status": "FAIL",
+    "severity": "Medium",
+    "evidence": ""
+  }
+]

@@ -1,0 +1,34 @@
+[
+  {
+    "id": "CUR-ADMIN-375",
+    "module": "Frontend",
+    "feature": "/admin hydrated redirect at 375px",
+    "expected": "Anonymous session is redirected to sign-in",
+    "actual": "Redirected to sign-in after hydration",
+    "status": "PASS"
+  },
+  {
+    "id": "CUR-ADMIN-768",
+    "module": "Frontend",
+    "feature": "/admin hydrated redirect at 768px",
+    "expected": "Anonymous session is redirected to sign-in",
+    "actual": "Redirected to sign-in after hydration",
+    "status": "PASS"
+  },
+  {
+    "id": "CUR-ADMIN-1024",
+    "module": "Frontend",
+    "feature": "/admin hydrated redirect at 1024px",
+    "expected": "Anonymous session is redirected to sign-in",
+    "actual": "Redirected to sign-in after hydration",
+    "status": "PASS"
+  },
+  {
+    "id": "CUR-ADMIN-1440",
+    "module": "Frontend",
+    "feature": "/admin hydrated redirect at 1440px",
+    "expected": "Anonymous session is redirected to sign-in",
+    "actual": "Redirected to sign-in after hydration",
+    "status": "PASS"
+  }
+]

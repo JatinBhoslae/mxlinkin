@@ -1,0 +1,28 @@
+{
+  "models": 173,
+  "tables": 177,
+  "missing": [],
+  "constraints": [
+    {
+      "type": "c",
+      "count": 1,
+      "unvalidated": 0
+    },
+    {
+      "type": "f",
+      "count": 240,
+      "unvalidated": 0
+    },
+    {
+      "type": "n",
+      "count": 1177,
+      "unvalidated": 0
+    },
+    {
+      "type": "p",
+      "count": 176,
+      "unvalidated": 0
+    }
+  ],
+  "indexes": 665
+}

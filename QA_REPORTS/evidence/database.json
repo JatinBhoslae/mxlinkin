@@ -1,0 +1,8039 @@
+{
+  "loopback": true,
+  "catalog": {
+    "tables": 177,
+    "indexes": 665,
+    "foreign_keys": 240,
+    "read_only": "on"
+  },
+  "tables": [
+    {
+      "table_name": "Account",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Account",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Account",
+      "column_name": "type",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Account",
+      "column_name": "provider",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Account",
+      "column_name": "providerAccountId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Account",
+      "column_name": "refresh_token",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Account",
+      "column_name": "access_token",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Account",
+      "column_name": "expires_at",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Account",
+      "column_name": "token_type",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Account",
+      "column_name": "scope",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Account",
+      "column_name": "id_token",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Account",
+      "column_name": "session_state",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "AccountMap",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "AccountMap",
+      "column_name": "companyName",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "AccountMap",
+      "column_name": "ownerId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "AccountMap",
+      "column_name": "orgChart",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "AccountMap",
+      "column_name": "keyContacts",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "AccountMap",
+      "column_name": "notes",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "AccountMap",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "AccountMap",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "AccountPreferences",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "AccountPreferences",
+      "column_name": "language",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "AccountPreferences",
+      "column_name": "timezone",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "AccountPreferences",
+      "column_name": "emailFrequency",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "AiRecommendation",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "AiRecommendation",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "AiRecommendation",
+      "column_name": "recommendationType",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "AiRecommendation",
+      "column_name": "targetId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "AiRecommendation",
+      "column_name": "targetType",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "AiRecommendation",
+      "column_name": "score",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "AiRecommendation",
+      "column_name": "reason",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "AiRecommendation",
+      "column_name": "isViewed",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "AiRecommendation",
+      "column_name": "isClicked",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "AiRecommendation",
+      "column_name": "isDismissed",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "AiRecommendation",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "AiRecommendation",
+      "column_name": "expiresAt",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "ApiKey",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ApiKey",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ApiKey",
+      "column_name": "name",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ApiKey",
+      "column_name": "key",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ApiKey",
+      "column_name": "scopes",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "ApiKey",
+      "column_name": "expiresAt",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "ApiKey",
+      "column_name": "lastUsed",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "ApiKey",
+      "column_name": "isActive",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ApiKey",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ApiKey",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Appeal",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Appeal",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Appeal",
+      "column_name": "contentType",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Appeal",
+      "column_name": "contentId",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Appeal",
+      "column_name": "reason",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Appeal",
+      "column_name": "description",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Appeal",
+      "column_name": "status",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Appeal",
+      "column_name": "reviewedById",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Appeal",
+      "column_name": "reviewedAt",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Appeal",
+      "column_name": "reviewerNotes",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Appeal",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Appeal",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Article",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Article",
+      "column_name": "authorId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Article",
+      "column_name": "title",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Article",
+      "column_name": "content",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Article",
+      "column_name": "coverImage",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Article",
+      "column_name": "tags",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Article",
+      "column_name": "isDraft",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Article",
+      "column_name": "viewCount",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Article",
+      "column_name": "publishedAt",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Article",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Article",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ArticleComment",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ArticleComment",
+      "column_name": "articleId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ArticleComment",
+      "column_name": "authorId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ArticleComment",
+      "column_name": "content",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ArticleComment",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ArticleComment",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ArticleReaction",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ArticleReaction",
+      "column_name": "articleId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ArticleReaction",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ArticleReaction",
+      "column_name": "type",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ArticleReaction",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "AssessmentTest",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "AssessmentTest",
+      "column_name": "jobId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "AssessmentTest",
+      "column_name": "title",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "AssessmentTest",
+      "column_name": "description",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "AssessmentTest",
+      "column_name": "questions",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "AssessmentTest",
+      "column_name": "timeLimit",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "AssessmentTest",
+      "column_name": "passingScore",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "AssessmentTest",
+      "column_name": "isRequired",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "AssessmentTest",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "AssessmentTest",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "AssignmentSubmission",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "AssignmentSubmission",
+      "column_name": "assignmentId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "AssignmentSubmission",
+      "column_name": "courseId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "AssignmentSubmission",
+      "column_name": "studentId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "AssignmentSubmission",
+      "column_name": "content",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "AssignmentSubmission",
+      "column_name": "fileUrl",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "AssignmentSubmission",
+      "column_name": "submittedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "AssignmentSubmission",
+      "column_name": "score",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "AssignmentSubmission",
+      "column_name": "feedback",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "AssignmentSubmission",
+      "column_name": "status",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "AssignmentSubmission",
+      "column_name": "peerReviewsRequired",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "AssignmentSubmission",
+      "column_name": "peerReviewsReceived",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "AssignmentSubmission",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Badge",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Badge",
+      "column_name": "name",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Badge",
+      "column_name": "description",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Badge",
+      "column_name": "iconUrl",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Badge",
+      "column_name": "iconColor",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Badge",
+      "column_name": "badgeType",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Badge",
+      "column_name": "requirements",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Badge",
+      "column_name": "isActive",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Badge",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Badge",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "BlockedUser",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "BlockedUser",
+      "column_name": "blockerId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "BlockedUser",
+      "column_name": "blockedUserId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "BlockedUser",
+      "column_name": "reason",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "BlockedUser",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "BrowserBroadcast",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "BrowserBroadcast",
+      "column_name": "broadcasterId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "BrowserBroadcast",
+      "column_name": "title",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "BrowserBroadcast",
+      "column_name": "description",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "BrowserBroadcast",
+      "column_name": "coverImage",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "BrowserBroadcast",
+      "column_name": "coverMimeType",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "BrowserBroadcast",
+      "column_name": "isPublic",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "BrowserBroadcast",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "BrowserBroadcast",
+      "column_name": "scheduledFor",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "BrowserBroadcast",
+      "column_name": "scheduledEnd",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "BrowserBroadcast",
+      "column_name": "startedAt",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "CalendarSync",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CalendarSync",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CalendarSync",
+      "column_name": "provider",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CalendarSync",
+      "column_name": "eventId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CalendarSync",
+      "column_name": "externalEventId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CalendarSync",
+      "column_name": "syncedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Certificate",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Certificate",
+      "column_name": "enrollmentId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Certificate",
+      "column_name": "certificateNumber",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Certificate",
+      "column_name": "issuedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Certificate",
+      "column_name": "expiresAt",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Certificate",
+      "column_name": "verificationUrl",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Certificate",
+      "column_name": "pdfUrl",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Certificate",
+      "column_name": "metadata",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Collection",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Collection",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Collection",
+      "column_name": "title",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Collection",
+      "column_name": "description",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Collection",
+      "column_name": "imageUrl",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Collection",
+      "column_name": "topic",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Collection",
+      "column_name": "visibility",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Collection",
+      "column_name": "followersCount",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Collection",
+      "column_name": "postsCount",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Collection",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Collection",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CollectionFollower",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CollectionFollower",
+      "column_name": "collectionId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CollectionFollower",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CollectionFollower",
+      "column_name": "followedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CollectionPost",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CollectionPost",
+      "column_name": "collectionId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CollectionPost",
+      "column_name": "postId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CollectionPost",
+      "column_name": "addedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Comment",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Comment",
+      "column_name": "postId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Comment",
+      "column_name": "authorId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Comment",
+      "column_name": "content",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Comment",
+      "column_name": "parentId",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Comment",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Comment",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CommentReaction",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CommentReaction",
+      "column_name": "commentId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CommentReaction",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CommentReaction",
+      "column_name": "type",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CommentReaction",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CommentShare",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CommentShare",
+      "column_name": "commentId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CommentShare",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CommentShare",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Company",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Company",
+      "column_name": "name",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Company",
+      "column_name": "tagline",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Company",
+      "column_name": "description",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Company",
+      "column_name": "industry",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Company",
+      "column_name": "companySize",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Company",
+      "column_name": "location",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Company",
+      "column_name": "headquarters",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Company",
+      "column_name": "founded",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Company",
+      "column_name": "website",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Company",
+      "column_name": "logoUrl",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Company",
+      "column_name": "bannerUrl",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Company",
+      "column_name": "specialties",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Company",
+      "column_name": "verified",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Company",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Company",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CompanyAdmin",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CompanyAdmin",
+      "column_name": "companyId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CompanyAdmin",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CompanyAdmin",
+      "column_name": "role",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CompanyAdmin",
+      "column_name": "addedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CompanyCulture",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CompanyCulture",
+      "column_name": "companyId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CompanyCulture",
+      "column_name": "missionStatement",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "CompanyCulture",
+      "column_name": "valuesStatement",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "CompanyCulture",
+      "column_name": "diversityScore",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "CompanyCulture",
+      "column_name": "inclusivityScore",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "CompanyCulture",
+      "column_name": "workLifeBalance",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "CompanyCulture",
+      "column_name": "compensationScore",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "CompanyCulture",
+      "column_name": "growthScore",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "CompanyCulture",
+      "column_name": "workEnvironment",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "CompanyCulture",
+      "column_name": "avgResponseTime",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "CompanyCulture",
+      "column_name": "culturePhotos",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "CompanyCulture",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CompanyCulture",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CompanyCultureTestimonial",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CompanyCultureTestimonial",
+      "column_name": "cultureId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CompanyCultureTestimonial",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CompanyCultureTestimonial",
+      "column_name": "quote",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CompanyCultureTestimonial",
+      "column_name": "jobTitle",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "CompanyCultureTestimonial",
+      "column_name": "isCurrentEmployee",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CompanyCultureTestimonial",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CompanyFollower",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CompanyFollower",
+      "column_name": "companyId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CompanyFollower",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CompanyFollower",
+      "column_name": "followedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CompanyJob",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CompanyJob",
+      "column_name": "companyId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CompanyJob",
+      "column_name": "title",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CompanyJob",
+      "column_name": "department",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "CompanyJob",
+      "column_name": "location",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "CompanyJob",
+      "column_name": "employmentType",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CompanyJob",
+      "column_name": "jobType",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CompanyJob",
+      "column_name": "description",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "CompanyJob",
+      "column_name": "requirements",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "CompanyJob",
+      "column_name": "salaryMin",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "CompanyJob",
+      "column_name": "salaryMax",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "CompanyJob",
+      "column_name": "salaryCurrency",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "CompanyJob",
+      "column_name": "requiredSkills",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "CompanyJob",
+      "column_name": "status",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CompanyJob",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CompanyJob",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CompanyJob",
+      "column_name": "closedAt",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "CompanyJobApplication",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CompanyJobApplication",
+      "column_name": "jobId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CompanyJobApplication",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CompanyJobApplication",
+      "column_name": "status",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CompanyJobApplication",
+      "column_name": "appliedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CompanyJobApplication",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CompanyPost",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CompanyPost",
+      "column_name": "companyId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CompanyPost",
+      "column_name": "authorId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CompanyPost",
+      "column_name": "content",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CompanyPost",
+      "column_name": "visibility",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CompanyPost",
+      "column_name": "mediaUrl",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "CompanyPost",
+      "column_name": "viewCount",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CompanyPost",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CompanyPost",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CompanyPostComment",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CompanyPostComment",
+      "column_name": "postId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CompanyPostComment",
+      "column_name": "authorId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CompanyPostComment",
+      "column_name": "content",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CompanyPostComment",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CompanyPostComment",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CompanyPostReaction",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CompanyPostReaction",
+      "column_name": "postId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CompanyPostReaction",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CompanyPostReaction",
+      "column_name": "type",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CompanyPostReaction",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CompanyReview",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CompanyReview",
+      "column_name": "companyId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CompanyReview",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CompanyReview",
+      "column_name": "rating",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CompanyReview",
+      "column_name": "title",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CompanyReview",
+      "column_name": "pros",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "CompanyReview",
+      "column_name": "cons",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "CompanyReview",
+      "column_name": "isCurrentEmployee",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CompanyReview",
+      "column_name": "jobTitle",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "CompanyReview",
+      "column_name": "verified",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CompanyReview",
+      "column_name": "helpfulCount",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CompanyReview",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CompanyReview",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Connection",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Connection",
+      "column_name": "fromUserId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Connection",
+      "column_name": "toUserId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Connection",
+      "column_name": "status",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Connection",
+      "column_name": "note",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Connection",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Connection",
+      "column_name": "acceptedAt",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "ConnectionNote",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ConnectionNote",
+      "column_name": "connectionId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ConnectionNote",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ConnectionNote",
+      "column_name": "note",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ConnectionNote",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ConnectionNote",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Conversation",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Conversation",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Conversation",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ConversationParticipant",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ConversationParticipant",
+      "column_name": "conversationId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ConversationParticipant",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ConversationParticipant",
+      "column_name": "joinedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ConversationParticipant",
+      "column_name": "archivedAt",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "ConversationParticipant",
+      "column_name": "mutedUntil",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "ConversionEvent",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ConversionEvent",
+      "column_name": "eventType",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ConversionEvent",
+      "column_name": "sourceId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ConversionEvent",
+      "column_name": "sourceType",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ConversionEvent",
+      "column_name": "userId",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "ConversionEvent",
+      "column_name": "metadata",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "ConversionEvent",
+      "column_name": "ipAddress",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "ConversionEvent",
+      "column_name": "userAgent",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "ConversionEvent",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Course",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Course",
+      "column_name": "title",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Course",
+      "column_name": "description",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Course",
+      "column_name": "category",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Course",
+      "column_name": "level",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Course",
+      "column_name": "thumbnailUrl",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Course",
+      "column_name": "instructorId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Course",
+      "column_name": "duration",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Course",
+      "column_name": "rating",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Course",
+      "column_name": "enrolled",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Course",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Course",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CourseDiscussion",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CourseDiscussion",
+      "column_name": "courseId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CourseDiscussion",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CourseDiscussion",
+      "column_name": "title",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CourseDiscussion",
+      "column_name": "content",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CourseDiscussion",
+      "column_name": "isPinned",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CourseDiscussion",
+      "column_name": "upvotes",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CourseDiscussion",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CourseDiscussion",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CourseEnrollment",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CourseEnrollment",
+      "column_name": "courseId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CourseEnrollment",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CourseEnrollment",
+      "column_name": "enrolledAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CourseEnrollment",
+      "column_name": "completedAt",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "CourseNote",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CourseNote",
+      "column_name": "courseId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CourseNote",
+      "column_name": "lessonId",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "CourseNote",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CourseNote",
+      "column_name": "content",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CourseNote",
+      "column_name": "timestamp",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "CourseNote",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CourseNote",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CourseRating",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CourseRating",
+      "column_name": "courseId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CourseRating",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CourseRating",
+      "column_name": "rating",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CourseRating",
+      "column_name": "review",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "CourseRating",
+      "column_name": "isHelpful",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CourseRating",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CourseRating",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CourseResource",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CourseResource",
+      "column_name": "courseId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CourseResource",
+      "column_name": "title",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CourseResource",
+      "column_name": "description",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "CourseResource",
+      "column_name": "fileUrl",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CourseResource",
+      "column_name": "fileType",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CourseResource",
+      "column_name": "fileSize",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "CourseResource",
+      "column_name": "order",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CourseResource",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CrmIntegration",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CrmIntegration",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CrmIntegration",
+      "column_name": "provider",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CrmIntegration",
+      "column_name": "credentials",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CrmIntegration",
+      "column_name": "fieldMappings",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "CrmIntegration",
+      "column_name": "isActive",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CrmIntegration",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CrmIntegration",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CrmSyncLog",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CrmSyncLog",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CrmSyncLog",
+      "column_name": "leadId",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "CrmSyncLog",
+      "column_name": "provider",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CrmSyncLog",
+      "column_name": "externalId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CrmSyncLog",
+      "column_name": "status",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CrmSyncLog",
+      "column_name": "direction",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "CrmSyncLog",
+      "column_name": "eventType",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "CrmSyncLog",
+      "column_name": "error",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "CrmSyncLog",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "DiscussionReply",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "DiscussionReply",
+      "column_name": "discussionId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "DiscussionReply",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "DiscussionReply",
+      "column_name": "content",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "DiscussionReply",
+      "column_name": "upvotes",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "DiscussionReply",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "DiscussionReply",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "DiscussionVote",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "DiscussionVote",
+      "column_name": "discussionId",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "DiscussionVote",
+      "column_name": "replyId",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "DiscussionVote",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "DiscussionVote",
+      "column_name": "voteType",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "DiscussionVote",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Education",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Education",
+      "column_name": "profileId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Education",
+      "column_name": "school",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Education",
+      "column_name": "degree",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Education",
+      "column_name": "fieldOfStudy",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Education",
+      "column_name": "startDate",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Education",
+      "column_name": "endDate",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Education",
+      "column_name": "grade",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Education",
+      "column_name": "activities",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Education",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Education",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "EmployeeHighlight",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "EmployeeHighlight",
+      "column_name": "companyId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "EmployeeHighlight",
+      "column_name": "employeeId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "EmployeeHighlight",
+      "column_name": "title",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "EmployeeHighlight",
+      "column_name": "description",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "EmployeeHighlight",
+      "column_name": "highlightType",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "EmployeeHighlight",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "EmployeeHighlight",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Event",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Event",
+      "column_name": "title",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Event",
+      "column_name": "description",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Event",
+      "column_name": "eventType",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Event",
+      "column_name": "startTime",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Event",
+      "column_name": "endTime",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Event",
+      "column_name": "timezone",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Event",
+      "column_name": "location",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Event",
+      "column_name": "virtualLink",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Event",
+      "column_name": "organizerId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Event",
+      "column_name": "groupId",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Event",
+      "column_name": "companyId",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Event",
+      "column_name": "coverImage",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Event",
+      "column_name": "maxAttendees",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Event",
+      "column_name": "isPublic",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Event",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Event",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "EventAttendee",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "EventAttendee",
+      "column_name": "eventId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "EventAttendee",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "EventAttendee",
+      "column_name": "status",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "EventAttendee",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "EventAttendee",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Experience",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Experience",
+      "column_name": "profileId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Experience",
+      "column_name": "title",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Experience",
+      "column_name": "company",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Experience",
+      "column_name": "location",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Experience",
+      "column_name": "description",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Experience",
+      "column_name": "employmentType",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Experience",
+      "column_name": "startDate",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Experience",
+      "column_name": "endDate",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Experience",
+      "column_name": "isCurrent",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Experience",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Experience",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "FeaturedArticle",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "FeaturedArticle",
+      "column_name": "articleId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "FeaturedArticle",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "FeaturedArticle",
+      "column_name": "impressions",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "FeaturedArticle",
+      "column_name": "clicks",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "FeaturedArticle",
+      "column_name": "startDate",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "FeaturedArticle",
+      "column_name": "endDate",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "FeaturedArticle",
+      "column_name": "isActive",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "FeaturedArticle",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Follow",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Follow",
+      "column_name": "followerId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Follow",
+      "column_name": "followeeId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Follow",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "GifAttachment",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "GifAttachment",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "GifAttachment",
+      "column_name": "gifUrl",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "GifAttachment",
+      "column_name": "gifId",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "GifAttachment",
+      "column_name": "postId",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "GifAttachment",
+      "column_name": "messageId",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "GifAttachment",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Group",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Group",
+      "column_name": "name",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Group",
+      "column_name": "description",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Group",
+      "column_name": "ownerId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Group",
+      "column_name": "visibility",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Group",
+      "column_name": "inviteCode",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Group",
+      "column_name": "inviteLink",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Group",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Group",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Group",
+      "column_name": "deletedAt",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "GroupAnnouncement",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "GroupAnnouncement",
+      "column_name": "groupId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "GroupAnnouncement",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "GroupAnnouncement",
+      "column_name": "title",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "GroupAnnouncement",
+      "column_name": "content",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "GroupAnnouncement",
+      "column_name": "isPinned",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "GroupAnnouncement",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "GroupAnnouncement",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "GroupMember",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "GroupMember",
+      "column_name": "groupId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "GroupMember",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "GroupMember",
+      "column_name": "status",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "GroupMember",
+      "column_name": "role",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "GroupMember",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "GroupRule",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "GroupRule",
+      "column_name": "groupId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "GroupRule",
+      "column_name": "title",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "GroupRule",
+      "column_name": "description",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "GroupRule",
+      "column_name": "order",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "GroupRule",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "GroupRule",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Hashtag",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Hashtag",
+      "column_name": "name",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Hashtag",
+      "column_name": "usageCount",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Hashtag",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Hashtag",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "HashtagFollow",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "HashtagFollow",
+      "column_name": "hashtagId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "HashtagFollow",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "HashtagFollow",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "HashtagMetric",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "HashtagMetric",
+      "column_name": "hashtag",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "HashtagMetric",
+      "column_name": "postCount",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "HashtagMetric",
+      "column_name": "engagementCount",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "HashtagMetric",
+      "column_name": "uniqueUsers",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "HashtagMetric",
+      "column_name": "growthRate24h",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "HashtagMetric",
+      "column_name": "growthRate7d",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "HashtagMetric",
+      "column_name": "viralityScore",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "HashtagMetric",
+      "column_name": "sentiment",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "HashtagMetric",
+      "column_name": "topInfluencers",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "HashtagMetric",
+      "column_name": "relatedHashtags",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "HashtagMetric",
+      "column_name": "peakHours",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "HashtagMetric",
+      "column_name": "avgEngagementScore",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "HashtagMetric",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "HashtagMetric",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "InMailCredits",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "InMailCredits",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "InMailCredits",
+      "column_name": "available",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "InMailCredits",
+      "column_name": "total",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "InMailCredits",
+      "column_name": "used",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "InMailCredits",
+      "column_name": "lastRefill",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "InMailCredits",
+      "column_name": "nextRefill",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "InMailCredits",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "InMailCredits",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "InMailLog",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "InMailLog",
+      "column_name": "senderId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "InMailLog",
+      "column_name": "recipientId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "InMailLog",
+      "column_name": "subject",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "InMailLog",
+      "column_name": "conversationId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "InMailLog",
+      "column_name": "sentAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "InfluencerActivity",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "InfluencerActivity",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "InfluencerActivity",
+      "column_name": "tier",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "InfluencerActivity",
+      "column_name": "followerCount",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "InfluencerActivity",
+      "column_name": "engagementRate",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "InfluencerActivity",
+      "column_name": "postCount24h",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "InfluencerActivity",
+      "column_name": "trendScore",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "InfluencerActivity",
+      "column_name": "topHashtags",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "InfluencerActivity",
+      "column_name": "recentTopics",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "InfluencerActivity",
+      "column_name": "growthRate",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "InfluencerActivity",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "InfluencerActivity",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Interview",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Interview",
+      "column_name": "applicationId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Interview",
+      "column_name": "candidateId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Interview",
+      "column_name": "recruiterId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Interview",
+      "column_name": "interviewType",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Interview",
+      "column_name": "scheduledDate",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Interview",
+      "column_name": "duration",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Interview",
+      "column_name": "location",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Interview",
+      "column_name": "virtualLink",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Interview",
+      "column_name": "interviewers",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Interview",
+      "column_name": "notes",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Interview",
+      "column_name": "status",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Interview",
+      "column_name": "feedback",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Interview",
+      "column_name": "rating",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Interview",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Interview",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "IpBan",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "IpBan",
+      "column_name": "ipAddress",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "IpBan",
+      "column_name": "reason",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "IpBan",
+      "column_name": "bannedById",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "IpBan",
+      "column_name": "expiresAt",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "IpBan",
+      "column_name": "isPermanent",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "IpBan",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "IpBan",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Job",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Job",
+      "column_name": "title",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Job",
+      "column_name": "company",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Job",
+      "column_name": "location",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Job",
+      "column_name": "employmentType",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Job",
+      "column_name": "jobType",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Job",
+      "column_name": "description",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Job",
+      "column_name": "requirements",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Job",
+      "column_name": "salaryMin",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Job",
+      "column_name": "salaryMax",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Job",
+      "column_name": "salaryCurrency",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Job",
+      "column_name": "requiredSkills",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Job",
+      "column_name": "posterId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Job",
+      "column_name": "status",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Job",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Job",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Job",
+      "column_name": "closedAt",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "JobAlert",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "JobAlert",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "JobAlert",
+      "column_name": "title",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "JobAlert",
+      "column_name": "keywords",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "JobAlert",
+      "column_name": "location",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "JobAlert",
+      "column_name": "jobType",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "JobAlert",
+      "column_name": "frequency",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "JobAlert",
+      "column_name": "active",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "JobAlert",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "JobAlert",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "JobAlert",
+      "column_name": "lastSentAt",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "JobAnalytics",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "JobAnalytics",
+      "column_name": "jobId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "JobAnalytics",
+      "column_name": "views",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "JobAnalytics",
+      "column_name": "uniqueViews",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "JobAnalytics",
+      "column_name": "applications",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "JobAnalytics",
+      "column_name": "conversionRate",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "JobAnalytics",
+      "column_name": "lastCalculated",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "JobAnalytics",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "JobApplication",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "JobApplication",
+      "column_name": "jobId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "JobApplication",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "JobApplication",
+      "column_name": "status",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "JobApplication",
+      "column_name": "appliedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "JobApplication",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Lead",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Lead",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Lead",
+      "column_name": "savedById",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Lead",
+      "column_name": "title",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Lead",
+      "column_name": "company",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Lead",
+      "column_name": "location",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Lead",
+      "column_name": "industry",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Lead",
+      "column_name": "notes",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Lead",
+      "column_name": "status",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Lead",
+      "column_name": "tags",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Lead",
+      "column_name": "score",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Lead",
+      "column_name": "scoreGrade",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Lead",
+      "column_name": "priority",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Lead",
+      "column_name": "buyingSignals",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Lead",
+      "column_name": "lastContactedAt",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Lead",
+      "column_name": "lastScoredAt",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Lead",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Lead",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LeadActivity",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LeadActivity",
+      "column_name": "leadId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LeadActivity",
+      "column_name": "performedById",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LeadActivity",
+      "column_name": "activityType",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LeadActivity",
+      "column_name": "content",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "LeadActivity",
+      "column_name": "metadata",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "LeadActivity",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LeadGenForm",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LeadGenForm",
+      "column_name": "title",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LeadGenForm",
+      "column_name": "description",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "LeadGenForm",
+      "column_name": "companyId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LeadGenForm",
+      "column_name": "postId",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "LeadGenForm",
+      "column_name": "fields",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LeadGenForm",
+      "column_name": "submitText",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LeadGenForm",
+      "column_name": "thankYouMessage",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "LeadGenForm",
+      "column_name": "isActive",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LeadGenForm",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LeadGenForm",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LeadGenSubmission",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LeadGenSubmission",
+      "column_name": "formId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LeadGenSubmission",
+      "column_name": "userId",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "LeadGenSubmission",
+      "column_name": "data",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LeadGenSubmission",
+      "column_name": "ipAddress",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "LeadGenSubmission",
+      "column_name": "userAgent",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "LeadGenSubmission",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LeadList",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LeadList",
+      "column_name": "ownerId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LeadList",
+      "column_name": "name",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LeadList",
+      "column_name": "description",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "LeadList",
+      "column_name": "isShared",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LeadList",
+      "column_name": "filters",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "LeadList",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LeadList",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LeadListItem",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LeadListItem",
+      "column_name": "leadListId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LeadListItem",
+      "column_name": "leadId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LeadListItem",
+      "column_name": "addedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LearningPath",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LearningPath",
+      "column_name": "title",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LearningPath",
+      "column_name": "description",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "LearningPath",
+      "column_name": "level",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LearningPath",
+      "column_name": "duration",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "LearningPath",
+      "column_name": "creatorId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LearningPath",
+      "column_name": "isPublished",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LearningPath",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LearningPath",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LearningPathCourse",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LearningPathCourse",
+      "column_name": "pathId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LearningPathCourse",
+      "column_name": "courseId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LearningPathCourse",
+      "column_name": "order",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LearningPathCourse",
+      "column_name": "isRequired",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LearningPathCourse",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LearningPathEnrollment",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LearningPathEnrollment",
+      "column_name": "pathId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LearningPathEnrollment",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LearningPathEnrollment",
+      "column_name": "progress",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LearningPathEnrollment",
+      "column_name": "completedAt",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "LearningPathEnrollment",
+      "column_name": "enrolledAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Lesson",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Lesson",
+      "column_name": "courseId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Lesson",
+      "column_name": "title",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Lesson",
+      "column_name": "description",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Lesson",
+      "column_name": "videoUrl",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Lesson",
+      "column_name": "duration",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Lesson",
+      "column_name": "order",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Lesson",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LessonProgress",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LessonProgress",
+      "column_name": "lessonId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LessonProgress",
+      "column_name": "enrollmentId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LessonProgress",
+      "column_name": "completed",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LessonProgress",
+      "column_name": "completedAt",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "LessonProgress",
+      "column_name": "watchedDuration",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "LiveStream",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LiveStream",
+      "column_name": "streamType",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LiveStream",
+      "column_name": "resourceId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LiveStream",
+      "column_name": "broadcasterId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LiveStream",
+      "column_name": "isActive",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LiveStream",
+      "column_name": "viewerCount",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LiveStream",
+      "column_name": "startedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LiveStream",
+      "column_name": "endedAt",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "LiveStream",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LiveStream",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LiveWorkshop",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LiveWorkshop",
+      "column_name": "hostId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LiveWorkshop",
+      "column_name": "title",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LiveWorkshop",
+      "column_name": "description",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "LiveWorkshop",
+      "column_name": "scheduledFor",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LiveWorkshop",
+      "column_name": "duration",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LiveWorkshop",
+      "column_name": "maxAttendees",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LiveWorkshop",
+      "column_name": "price",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LiveWorkshop",
+      "column_name": "category",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "LiveWorkshop",
+      "column_name": "tags",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "LiveWorkshop",
+      "column_name": "isRecorded",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LiveWorkshop",
+      "column_name": "recordingUrl",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "LiveWorkshop",
+      "column_name": "status",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LiveWorkshop",
+      "column_name": "meetingLink",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "LiveWorkshop",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "LiveWorkshop",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "MarketplaceOrder",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "MarketplaceOrder",
+      "column_name": "productId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "MarketplaceOrder",
+      "column_name": "buyerId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "MarketplaceOrder",
+      "column_name": "sellerId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "MarketplaceOrder",
+      "column_name": "price",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "MarketplaceOrder",
+      "column_name": "status",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "MarketplaceOrder",
+      "column_name": "downloadCount",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "MarketplaceOrder",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "MarketplaceOrder",
+      "column_name": "completedAt",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "MarketplaceOrder",
+      "column_name": "refundedAt",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "MarketplaceProduct",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "MarketplaceProduct",
+      "column_name": "title",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "MarketplaceProduct",
+      "column_name": "description",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "MarketplaceProduct",
+      "column_name": "type",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "MarketplaceProduct",
+      "column_name": "sellerId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "MarketplaceProduct",
+      "column_name": "courseId",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "MarketplaceProduct",
+      "column_name": "price",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "MarketplaceProduct",
+      "column_name": "sampleUrl",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "MarketplaceProduct",
+      "column_name": "fileSize",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "MarketplaceProduct",
+      "column_name": "downloads",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "MarketplaceProduct",
+      "column_name": "rating",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "MarketplaceProduct",
+      "column_name": "reviewCount",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "MarketplaceProduct",
+      "column_name": "status",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "MarketplaceProduct",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "MarketplaceProduct",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Media",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Media",
+      "column_name": "postId",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Media",
+      "column_name": "url",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Media",
+      "column_name": "s3Key",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Media",
+      "column_name": "contentType",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Media",
+      "column_name": "size",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Media",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Mention",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Mention",
+      "column_name": "postId",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Mention",
+      "column_name": "commentId",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Mention",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Mention",
+      "column_name": "mentionedUserId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Mention",
+      "column_name": "startIndex",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Mention",
+      "column_name": "endIndex",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Mention",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Message",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Message",
+      "column_name": "conversationId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Message",
+      "column_name": "authorId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Message",
+      "column_name": "senderId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Message",
+      "column_name": "content",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Message",
+      "column_name": "status",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Message",
+      "column_name": "isInMail",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Message",
+      "column_name": "sentAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Message",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "MessageAttachment",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "MessageAttachment",
+      "column_name": "messageId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "MessageAttachment",
+      "column_name": "fileName",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "MessageAttachment",
+      "column_name": "fileUrl",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "MessageAttachment",
+      "column_name": "fileSize",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "MessageAttachment",
+      "column_name": "fileType",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "MessageAttachment",
+      "column_name": "uploadedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "MessageReaction",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "MessageReaction",
+      "column_name": "messageId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "MessageReaction",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "MessageReaction",
+      "column_name": "emoji",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "MessageReaction",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "MessageReaction",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "MessageReadStatus",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "MessageReadStatus",
+      "column_name": "messageId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "MessageReadStatus",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "MessageReadStatus",
+      "column_name": "readAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "MessageTemplate",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "MessageTemplate",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "MessageTemplate",
+      "column_name": "name",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "MessageTemplate",
+      "column_name": "subject",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "MessageTemplate",
+      "column_name": "content",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "MessageTemplate",
+      "column_name": "category",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "MessageTemplate",
+      "column_name": "variables",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "MessageTemplate",
+      "column_name": "useCount",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "MessageTemplate",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "MessageTemplate",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ModerationLog",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ModerationLog",
+      "column_name": "reportId",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "ModerationLog",
+      "column_name": "moderatorId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ModerationLog",
+      "column_name": "targetUserId",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "ModerationLog",
+      "column_name": "contentType",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "ModerationLog",
+      "column_name": "contentId",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "ModerationLog",
+      "column_name": "action",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ModerationLog",
+      "column_name": "reason",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "ModerationLog",
+      "column_name": "notes",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "ModerationLog",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Notification",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Notification",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Notification",
+      "column_name": "type",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Notification",
+      "column_name": "data",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Notification",
+      "column_name": "read",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Notification",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "NotificationPreference",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "NotificationPreference",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "NotificationPreference",
+      "column_name": "emailConnectionRequests",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "NotificationPreference",
+      "column_name": "emailNewMessages",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "NotificationPreference",
+      "column_name": "emailPostReactions",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "NotificationPreference",
+      "column_name": "emailPostComments",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "NotificationPreference",
+      "column_name": "emailJobAlerts",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "NotificationPreference",
+      "column_name": "emailJobApplications",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "NotificationPreference",
+      "column_name": "emailCourseUpdates",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "NotificationPreference",
+      "column_name": "emailGroupActivity",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "NotificationPreference",
+      "column_name": "emailWeeklyDigest",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "NotificationPreference",
+      "column_name": "inAppConnectionRequests",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "NotificationPreference",
+      "column_name": "inAppNewMessages",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "NotificationPreference",
+      "column_name": "inAppPostReactions",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "NotificationPreference",
+      "column_name": "inAppPostComments",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "NotificationPreference",
+      "column_name": "inAppJobAlerts",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "NotificationPreference",
+      "column_name": "inAppGroupActivity",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "NotificationPreference",
+      "column_name": "pushEnabled",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "NotificationPreference",
+      "column_name": "pushNewMessages",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "NotificationPreference",
+      "column_name": "pushJobAlerts",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "NotificationPreference",
+      "column_name": "digestFrequency",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "NotificationPreference",
+      "column_name": "unsubscribeFromAll",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "NotificationPreference",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "NotificationPreference",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "NotificationPreference",
+      "column_name": "pushNetworkUpdates",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "NotificationPreference",
+      "column_name": "pushLearning",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "OAuthConnection",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "OAuthConnection",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "OAuthConnection",
+      "column_name": "provider",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "OAuthConnection",
+      "column_name": "accessToken",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "OAuthConnection",
+      "column_name": "refreshToken",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "OAuthConnection",
+      "column_name": "expiresAt",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "OAuthConnection",
+      "column_name": "scope",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "OAuthConnection",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "OAuthConnection",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Payment",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Payment",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Payment",
+      "column_name": "amount",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Payment",
+      "column_name": "currency",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Payment",
+      "column_name": "status",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Payment",
+      "column_name": "paymentMethod",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Payment",
+      "column_name": "stripePaymentId",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Payment",
+      "column_name": "description",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Payment",
+      "column_name": "metadata",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Payment",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Payment",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "PeerReview",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "PeerReview",
+      "column_name": "assignmentId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "PeerReview",
+      "column_name": "reviewerId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "PeerReview",
+      "column_name": "revieweeId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "PeerReview",
+      "column_name": "courseId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "PeerReview",
+      "column_name": "rating",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "PeerReview",
+      "column_name": "feedback",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "PeerReview",
+      "column_name": "isHelpful",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "PeerReview",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "PeerReviewSubmission",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "PeerReviewSubmission",
+      "column_name": "submissionId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "PeerReviewSubmission",
+      "column_name": "reviewerId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "PeerReviewSubmission",
+      "column_name": "courseId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "PeerReviewSubmission",
+      "column_name": "rubricScores",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "PeerReviewSubmission",
+      "column_name": "feedback",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "PeerReviewSubmission",
+      "column_name": "overallScore",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "PeerReviewSubmission",
+      "column_name": "isAnonymous",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "PeerReviewSubmission",
+      "column_name": "helpfulnessRating",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "PeerReviewSubmission",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "PeerReviewSubmission",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Poll",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Poll",
+      "column_name": "postId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Poll",
+      "column_name": "question",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Poll",
+      "column_name": "duration",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Poll",
+      "column_name": "endsAt",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Poll",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Poll",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "PollOption",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "PollOption",
+      "column_name": "pollId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "PollOption",
+      "column_name": "optionText",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "PollOption",
+      "column_name": "voteCount",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "PollOption",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "PollVote",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "PollVote",
+      "column_name": "pollId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "PollVote",
+      "column_name": "optionId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "PollVote",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "PollVote",
+      "column_name": "votedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Post",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Post",
+      "column_name": "authorId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Post",
+      "column_name": "groupId",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Post",
+      "column_name": "content",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Post",
+      "column_name": "visibility",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Post",
+      "column_name": "viewCount",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Post",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Post",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "PostAnalytics",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "PostAnalytics",
+      "column_name": "postId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "PostAnalytics",
+      "column_name": "impressions",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "PostAnalytics",
+      "column_name": "uniqueViews",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "PostAnalytics",
+      "column_name": "engagementRate",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "PostAnalytics",
+      "column_name": "clickThroughRate",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "PostAnalytics",
+      "column_name": "reach",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "PostAnalytics",
+      "column_name": "lastCalculated",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "PostAnalytics",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "PostTag",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "PostTag",
+      "column_name": "postId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "PostTag",
+      "column_name": "tag",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "PostTag",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "PricingPlan",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "PricingPlan",
+      "column_name": "tierKey",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "PricingPlan",
+      "column_name": "name",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "PricingPlan",
+      "column_name": "price",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "PricingPlan",
+      "column_name": "interval",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "PricingPlan",
+      "column_name": "description",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "PricingPlan",
+      "column_name": "features",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "PricingPlan",
+      "column_name": "popular",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "PricingPlan",
+      "column_name": "sortOrder",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "PricingPlan",
+      "column_name": "active",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "PricingPlan",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "PricingPlan",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "PrivacySettings",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "PrivacySettings",
+      "column_name": "profileVisibility",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "PrivacySettings",
+      "column_name": "showConnectionsToOthers",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "PrivacySettings",
+      "column_name": "showLastNameOnly",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "PrivacySettings",
+      "column_name": "allowMessagesFromAnyone",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "PrivacySettings",
+      "column_name": "showProfileViewers",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "PrivacySettings",
+      "column_name": "appearsInSearch",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "PrivacySettings",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Profile",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Profile",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Profile",
+      "column_name": "headline",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Profile",
+      "column_name": "pronouns",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Profile",
+      "column_name": "bio",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Profile",
+      "column_name": "about",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Profile",
+      "column_name": "location",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Profile",
+      "column_name": "industry",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Profile",
+      "column_name": "currentPosition",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Profile",
+      "column_name": "company",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Profile",
+      "column_name": "website",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Profile",
+      "column_name": "contactEmail",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Profile",
+      "column_name": "contactPhone",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Profile",
+      "column_name": "instantMessaging",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Profile",
+      "column_name": "address",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Profile",
+      "column_name": "city",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Profile",
+      "column_name": "state",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Profile",
+      "column_name": "country",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Profile",
+      "column_name": "zipCode",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Profile",
+      "column_name": "birthday",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Profile",
+      "column_name": "services",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Profile",
+      "column_name": "customUrl",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Profile",
+      "column_name": "photoUrl",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Profile",
+      "column_name": "pronunciationAudioUrl",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Profile",
+      "column_name": "avatarKey",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Profile",
+      "column_name": "bannerKey",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Profile",
+      "column_name": "openToWork",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Profile",
+      "column_name": "openToWorkJobTypes",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Profile",
+      "column_name": "openToWorkRemote",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Profile",
+      "column_name": "openToWorkRoles",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Profile",
+      "column_name": "openToWorkLocations",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Profile",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Profile",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ProfileCertification",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ProfileCertification",
+      "column_name": "profileId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ProfileCertification",
+      "column_name": "name",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ProfileCertification",
+      "column_name": "issuingOrganization",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ProfileCertification",
+      "column_name": "issueDate",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "ProfileCertification",
+      "column_name": "expirationDate",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "ProfileCertification",
+      "column_name": "credentialId",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "ProfileCertification",
+      "column_name": "credentialUrl",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "ProfileCertification",
+      "column_name": "doesNotExpire",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ProfileCertification",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ProfileCertification",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ProfileHonor",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ProfileHonor",
+      "column_name": "profileId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ProfileHonor",
+      "column_name": "title",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ProfileHonor",
+      "column_name": "issuer",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ProfileHonor",
+      "column_name": "issueDate",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "ProfileHonor",
+      "column_name": "description",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "ProfileHonor",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ProfileHonor",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ProfileLanguage",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ProfileLanguage",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ProfileLanguage",
+      "column_name": "language",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ProfileLanguage",
+      "column_name": "proficiency",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ProfileLanguage",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ProfileLanguage",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ProfilePatent",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ProfilePatent",
+      "column_name": "profileId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ProfilePatent",
+      "column_name": "title",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ProfilePatent",
+      "column_name": "patentOffice",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ProfilePatent",
+      "column_name": "patentNumber",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ProfilePatent",
+      "column_name": "issueDate",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "ProfilePatent",
+      "column_name": "applicationNumber",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "ProfilePatent",
+      "column_name": "description",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "ProfilePatent",
+      "column_name": "url",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "ProfilePatent",
+      "column_name": "inventors",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "ProfilePatent",
+      "column_name": "status",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ProfilePatent",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ProfilePatent",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ProfileProject",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ProfileProject",
+      "column_name": "profileId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ProfileProject",
+      "column_name": "name",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ProfileProject",
+      "column_name": "description",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "ProfileProject",
+      "column_name": "url",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "ProfileProject",
+      "column_name": "startDate",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "ProfileProject",
+      "column_name": "endDate",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "ProfileProject",
+      "column_name": "currentlyWorking",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ProfileProject",
+      "column_name": "associatedWith",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "ProfileProject",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ProfileProject",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ProfilePublication",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ProfilePublication",
+      "column_name": "profileId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ProfilePublication",
+      "column_name": "title",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ProfilePublication",
+      "column_name": "publisher",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ProfilePublication",
+      "column_name": "publicationDate",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "ProfilePublication",
+      "column_name": "publicationUrl",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "ProfilePublication",
+      "column_name": "description",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "ProfilePublication",
+      "column_name": "authors",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "ProfilePublication",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ProfilePublication",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ProfileSettings",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ProfileSettings",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ProfileSettings",
+      "column_name": "sectionOrder",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "ProfileSettings",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ProfileSettings",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ProfileView",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ProfileView",
+      "column_name": "profileId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ProfileView",
+      "column_name": "viewerId",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "ProfileView",
+      "column_name": "viewedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ProfileView",
+      "column_name": "source",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "ProfileVolunteer",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ProfileVolunteer",
+      "column_name": "profileId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ProfileVolunteer",
+      "column_name": "role",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ProfileVolunteer",
+      "column_name": "organization",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ProfileVolunteer",
+      "column_name": "cause",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "ProfileVolunteer",
+      "column_name": "startDate",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "ProfileVolunteer",
+      "column_name": "endDate",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "ProfileVolunteer",
+      "column_name": "currentlyVolunteering",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ProfileVolunteer",
+      "column_name": "description",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "ProfileVolunteer",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ProfileVolunteer",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "PushSubscription",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "PushSubscription",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "PushSubscription",
+      "column_name": "endpoint",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "PushSubscription",
+      "column_name": "keys",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "PushSubscription",
+      "column_name": "deviceInfo",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "PushSubscription",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "PushSubscription",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Quiz",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Quiz",
+      "column_name": "courseId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Quiz",
+      "column_name": "title",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Quiz",
+      "column_name": "description",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Quiz",
+      "column_name": "questions",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Quiz",
+      "column_name": "passingScore",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Quiz",
+      "column_name": "timeLimit",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Quiz",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Quiz",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "QuizAttempt",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "QuizAttempt",
+      "column_name": "quizId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "QuizAttempt",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "QuizAttempt",
+      "column_name": "answers",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "QuizAttempt",
+      "column_name": "score",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "QuizAttempt",
+      "column_name": "passed",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "QuizAttempt",
+      "column_name": "completedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Reaction",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Reaction",
+      "column_name": "postId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Reaction",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Reaction",
+      "column_name": "type",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Reaction",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Recommendation",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Recommendation",
+      "column_name": "receiverId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Recommendation",
+      "column_name": "giverId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Recommendation",
+      "column_name": "title",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Recommendation",
+      "column_name": "content",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Recommendation",
+      "column_name": "relationship",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Recommendation",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Recommendation",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Recording",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Recording",
+      "column_name": "streamId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Recording",
+      "column_name": "streamType",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Recording",
+      "column_name": "title",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Recording",
+      "column_name": "url",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Recording",
+      "column_name": "duration",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Recording",
+      "column_name": "fileSize",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Recording",
+      "column_name": "mimeType",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Recording",
+      "column_name": "uploadedBy",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Recording",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Recording",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "RecruiterPreferences",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "RecruiterPreferences",
+      "column_name": "recruiterId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "RecruiterPreferences",
+      "column_name": "company",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "RecruiterPreferences",
+      "column_name": "department",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "RecruiterPreferences",
+      "column_name": "locations",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "RecruiterPreferences",
+      "column_name": "skills",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "RecruiterPreferences",
+      "column_name": "experienceMinYears",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "RecruiterPreferences",
+      "column_name": "experienceMaxYears",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "RecruiterPreferences",
+      "column_name": "jobTypes",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "RecruiterPreferences",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "RecruiterPreferences",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ReferralRequest",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ReferralRequest",
+      "column_name": "jobId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ReferralRequest",
+      "column_name": "requesterId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ReferralRequest",
+      "column_name": "referrerId",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "ReferralRequest",
+      "column_name": "message",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "ReferralRequest",
+      "column_name": "status",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ReferralRequest",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ReferralRequest",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Report",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Report",
+      "column_name": "reporterId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Report",
+      "column_name": "reportedUserId",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Report",
+      "column_name": "contentType",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Report",
+      "column_name": "contentId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Report",
+      "column_name": "reason",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Report",
+      "column_name": "description",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Report",
+      "column_name": "status",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Report",
+      "column_name": "resolvedById",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Report",
+      "column_name": "resolvedAt",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Report",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Report",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ResumeDraft",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ResumeDraft",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ResumeDraft",
+      "column_name": "data",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ResumeDraft",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ResumeDraft",
+      "column_name": "deletedAt",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "ResumeDraft",
+      "column_name": "originalContent",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "SalaryInsight",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SalaryInsight",
+      "column_name": "jobTitle",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SalaryInsight",
+      "column_name": "companyId",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "SalaryInsight",
+      "column_name": "location",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SalaryInsight",
+      "column_name": "yearsExperience",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "SalaryInsight",
+      "column_name": "minSalary",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SalaryInsight",
+      "column_name": "maxSalary",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SalaryInsight",
+      "column_name": "currency",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SalaryInsight",
+      "column_name": "isVerified",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SalaryInsight",
+      "column_name": "submittedBy",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "SalaryInsight",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SalesLeadTag",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SalesLeadTag",
+      "column_name": "leadId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SalesLeadTag",
+      "column_name": "tagId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SalesLeadTag",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SalesNote",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SalesNote",
+      "column_name": "leadId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SalesNote",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SalesNote",
+      "column_name": "content",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SalesNote",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SalesNote",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SalesSearch",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SalesSearch",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SalesSearch",
+      "column_name": "name",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SalesSearch",
+      "column_name": "filters",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SalesSearch",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SalesSearch",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SalesTag",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SalesTag",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SalesTag",
+      "column_name": "name",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SalesTag",
+      "column_name": "color",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "SalesTag",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SalesTeam",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SalesTeam",
+      "column_name": "name",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SalesTeam",
+      "column_name": "description",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "SalesTeam",
+      "column_name": "ownerId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SalesTeam",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SalesTeam",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SavedCandidate",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SavedCandidate",
+      "column_name": "candidateId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SavedCandidate",
+      "column_name": "recruiterId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SavedCandidate",
+      "column_name": "savedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SavedCandidate",
+      "column_name": "notes",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "SavedItemsCollection",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SavedItemsCollection",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SavedItemsCollection",
+      "column_name": "name",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SavedItemsCollection",
+      "column_name": "description",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "SavedItemsCollection",
+      "column_name": "isPrivate",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SavedItemsCollection",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SavedItemsCollection",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SavedJob",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SavedJob",
+      "column_name": "jobId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SavedJob",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SavedJob",
+      "column_name": "savedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SavedPost",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SavedPost",
+      "column_name": "postId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SavedPost",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SavedPost",
+      "column_name": "savedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SavedPost",
+      "column_name": "collectionId",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "ScheduledPost",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ScheduledPost",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ScheduledPost",
+      "column_name": "content",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ScheduledPost",
+      "column_name": "visibility",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ScheduledPost",
+      "column_name": "scheduledFor",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ScheduledPost",
+      "column_name": "media",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "ScheduledPost",
+      "column_name": "hashtags",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "ScheduledPost",
+      "column_name": "status",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ScheduledPost",
+      "column_name": "publishedPostId",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "ScheduledPost",
+      "column_name": "publishedAt",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "ScheduledPost",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ScheduledPost",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Session",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Session",
+      "column_name": "sessionToken",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Session",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Session",
+      "column_name": "expires",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Share",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Share",
+      "column_name": "postId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Share",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Share",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SharedLead",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SharedLead",
+      "column_name": "leadId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SharedLead",
+      "column_name": "teamId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SharedLead",
+      "column_name": "sharedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Skill",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Skill",
+      "column_name": "profileId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Skill",
+      "column_name": "name",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Skill",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Skill",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SkillEndorsement",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SkillEndorsement",
+      "column_name": "skillId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SkillEndorsement",
+      "column_name": "endorserId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SkillEndorsement",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SmartReplyTemplate",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SmartReplyTemplate",
+      "column_name": "text",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SmartReplyTemplate",
+      "column_name": "category",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SmartReplyTemplate",
+      "column_name": "context",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "SmartReplyTemplate",
+      "column_name": "isActive",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SmartReplyTemplate",
+      "column_name": "orderNum",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SmartReplyTemplate",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SponsoredJob",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SponsoredJob",
+      "column_name": "jobId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SponsoredJob",
+      "column_name": "companyId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SponsoredJob",
+      "column_name": "budget",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SponsoredJob",
+      "column_name": "dailyBudget",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "SponsoredJob",
+      "column_name": "impressions",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SponsoredJob",
+      "column_name": "clicks",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SponsoredJob",
+      "column_name": "applications",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SponsoredJob",
+      "column_name": "startDate",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SponsoredJob",
+      "column_name": "endDate",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SponsoredJob",
+      "column_name": "isActive",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SponsoredJob",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SponsoredJob",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SponsoredPost",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SponsoredPost",
+      "column_name": "postId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SponsoredPost",
+      "column_name": "companyId",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "SponsoredPost",
+      "column_name": "targetAudience",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "SponsoredPost",
+      "column_name": "budget",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SponsoredPost",
+      "column_name": "dailyBudget",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "SponsoredPost",
+      "column_name": "impressions",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SponsoredPost",
+      "column_name": "clicks",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SponsoredPost",
+      "column_name": "engagements",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SponsoredPost",
+      "column_name": "startDate",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SponsoredPost",
+      "column_name": "endDate",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SponsoredPost",
+      "column_name": "isActive",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SponsoredPost",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SponsoredPost",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "StreamAnalytics",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "StreamAnalytics",
+      "column_name": "streamId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "StreamAnalytics",
+      "column_name": "streamType",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "StreamAnalytics",
+      "column_name": "totalViewers",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "StreamAnalytics",
+      "column_name": "peakViewers",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "StreamAnalytics",
+      "column_name": "totalChatMessages",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "StreamAnalytics",
+      "column_name": "totalReactions",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "StreamAnalytics",
+      "column_name": "averageWatchTime",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "StreamAnalytics",
+      "column_name": "totalWatchTime",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "StreamAnalytics",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "StreamAnalytics",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "StudyGroup",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "StudyGroup",
+      "column_name": "name",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "StudyGroup",
+      "column_name": "description",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "StudyGroup",
+      "column_name": "type",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "StudyGroup",
+      "column_name": "courseId",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "StudyGroup",
+      "column_name": "members",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "StudyGroup",
+      "column_name": "maxMembers",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "StudyGroup",
+      "column_name": "leader",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "StudyGroup",
+      "column_name": "goals",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "StudyGroup",
+      "column_name": "status",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "StudyGroup",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "StudyGroup",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Subscription",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Subscription",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Subscription",
+      "column_name": "tier",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Subscription",
+      "column_name": "status",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Subscription",
+      "column_name": "stripeCustomerId",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Subscription",
+      "column_name": "stripeSubscriptionId",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Subscription",
+      "column_name": "stripePriceId",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Subscription",
+      "column_name": "currentPeriodStart",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Subscription",
+      "column_name": "currentPeriodEnd",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Subscription",
+      "column_name": "cancelAtPeriodEnd",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Subscription",
+      "column_name": "canceledAt",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Subscription",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Subscription",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Survey",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Survey",
+      "column_name": "creatorId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Survey",
+      "column_name": "title",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Survey",
+      "column_name": "description",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Survey",
+      "column_name": "coverImage",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Survey",
+      "column_name": "status",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Survey",
+      "column_name": "accessType",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Survey",
+      "column_name": "allowedUserIds",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Survey",
+      "column_name": "allowAnonymous",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Survey",
+      "column_name": "requireLogin",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Survey",
+      "column_name": "maxResponses",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Survey",
+      "column_name": "startDate",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Survey",
+      "column_name": "endDate",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Survey",
+      "column_name": "estimatedDuration",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Survey",
+      "column_name": "enableBranching",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Survey",
+      "column_name": "showProgressBar",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Survey",
+      "column_name": "shuffleQuestions",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Survey",
+      "column_name": "shuffleOptions",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Survey",
+      "column_name": "thankYouMessage",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Survey",
+      "column_name": "redirectUrl",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Survey",
+      "column_name": "notifyOnResponse",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Survey",
+      "column_name": "viewCount",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Survey",
+      "column_name": "responseCount",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Survey",
+      "column_name": "completionRate",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Survey",
+      "column_name": "avgCompletionTime",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Survey",
+      "column_name": "tags",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Survey",
+      "column_name": "metadata",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Survey",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Survey",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Survey",
+      "column_name": "publishedAt",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Survey",
+      "column_name": "closedAt",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "SurveyAnalytics",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SurveyAnalytics",
+      "column_name": "surveyId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SurveyAnalytics",
+      "column_name": "totalViews",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SurveyAnalytics",
+      "column_name": "totalResponses",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SurveyAnalytics",
+      "column_name": "completedResponses",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SurveyAnalytics",
+      "column_name": "partialResponses",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SurveyAnalytics",
+      "column_name": "averageCompletionTime",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "SurveyAnalytics",
+      "column_name": "completionRate",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SurveyAnalytics",
+      "column_name": "dropoffRate",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SurveyAnalytics",
+      "column_name": "topDropoffQuestionId",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "SurveyAnalytics",
+      "column_name": "responsesByDay",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "SurveyAnalytics",
+      "column_name": "responsesByHour",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "SurveyAnalytics",
+      "column_name": "deviceBreakdown",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "SurveyAnalytics",
+      "column_name": "referrerBreakdown",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "SurveyAnalytics",
+      "column_name": "geographicData",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "SurveyAnalytics",
+      "column_name": "questionMetrics",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "SurveyAnalytics",
+      "column_name": "npsScore",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "SurveyAnalytics",
+      "column_name": "csatScore",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "SurveyAnalytics",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SurveyAnalytics",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SurveyAnswer",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SurveyAnswer",
+      "column_name": "responseId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SurveyAnswer",
+      "column_name": "questionId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SurveyAnswer",
+      "column_name": "optionId",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "SurveyAnswer",
+      "column_name": "answerText",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "SurveyAnswer",
+      "column_name": "answerNumber",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "SurveyAnswer",
+      "column_name": "answerDate",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "SurveyAnswer",
+      "column_name": "answerJson",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "SurveyAnswer",
+      "column_name": "timeTaken",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "SurveyAnswer",
+      "column_name": "metadata",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "SurveyAnswer",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SurveyAnswer",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SurveyQuestion",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SurveyQuestion",
+      "column_name": "surveyId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SurveyQuestion",
+      "column_name": "questionType",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SurveyQuestion",
+      "column_name": "questionText",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SurveyQuestion",
+      "column_name": "description",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "SurveyQuestion",
+      "column_name": "imageUrl",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "SurveyQuestion",
+      "column_name": "videoUrl",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "SurveyQuestion",
+      "column_name": "order",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SurveyQuestion",
+      "column_name": "isRequired",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SurveyQuestion",
+      "column_name": "enableOther",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SurveyQuestion",
+      "column_name": "minSelections",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "SurveyQuestion",
+      "column_name": "maxSelections",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "SurveyQuestion",
+      "column_name": "minValue",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "SurveyQuestion",
+      "column_name": "maxValue",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "SurveyQuestion",
+      "column_name": "stepValue",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "SurveyQuestion",
+      "column_name": "minLength",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "SurveyQuestion",
+      "column_name": "maxLength",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "SurveyQuestion",
+      "column_name": "validationRegex",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "SurveyQuestion",
+      "column_name": "validationMessage",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "SurveyQuestion",
+      "column_name": "branchingLogic",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "SurveyQuestion",
+      "column_name": "randomizeOptions",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SurveyQuestion",
+      "column_name": "displayLogic",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "SurveyQuestion",
+      "column_name": "metadata",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "SurveyQuestion",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SurveyQuestion",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SurveyQuestionOption",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SurveyQuestionOption",
+      "column_name": "questionId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SurveyQuestionOption",
+      "column_name": "optionText",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SurveyQuestionOption",
+      "column_name": "order",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SurveyQuestionOption",
+      "column_name": "imageUrl",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "SurveyQuestionOption",
+      "column_name": "value",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "SurveyQuestionOption",
+      "column_name": "isCorrect",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "SurveyQuestionOption",
+      "column_name": "score",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "SurveyQuestionOption",
+      "column_name": "metadata",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "SurveyQuestionOption",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SurveyResponse",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SurveyResponse",
+      "column_name": "surveyId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SurveyResponse",
+      "column_name": "userId",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "SurveyResponse",
+      "column_name": "isAnonymous",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SurveyResponse",
+      "column_name": "status",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SurveyResponse",
+      "column_name": "ipAddress",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "SurveyResponse",
+      "column_name": "userAgent",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "SurveyResponse",
+      "column_name": "referrer",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "SurveyResponse",
+      "column_name": "startedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SurveyResponse",
+      "column_name": "submittedAt",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "SurveyResponse",
+      "column_name": "completionTime",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "SurveyResponse",
+      "column_name": "currentPage",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SurveyResponse",
+      "column_name": "lastQuestionId",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "SurveyResponse",
+      "column_name": "score",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "SurveyResponse",
+      "column_name": "metadata",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "SurveyResponse",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SurveyResponse",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SurveyShare",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SurveyShare",
+      "column_name": "surveyId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SurveyShare",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SurveyShare",
+      "column_name": "platform",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SurveyShare",
+      "column_name": "sharedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SurveyShare",
+      "column_name": "viewCount",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "SurveyShare",
+      "column_name": "clickCount",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "TeamMember",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "TeamMember",
+      "column_name": "teamId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "TeamMember",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "TeamMember",
+      "column_name": "role",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "TeamMember",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "TestAttempt",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "TestAttempt",
+      "column_name": "testId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "TestAttempt",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "TestAttempt",
+      "column_name": "jobId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "TestAttempt",
+      "column_name": "answers",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "TestAttempt",
+      "column_name": "score",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "TestAttempt",
+      "column_name": "passed",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "TestAttempt",
+      "column_name": "startedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "TestAttempt",
+      "column_name": "completedAt",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Translation",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Translation",
+      "column_name": "sourceText",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Translation",
+      "column_name": "sourceLang",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Translation",
+      "column_name": "targetLang",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Translation",
+      "column_name": "translatedText",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Translation",
+      "column_name": "contentType",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Translation",
+      "column_name": "contentId",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Translation",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Translation",
+      "column_name": "hitCount",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "TrendingAlert",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "TrendingAlert",
+      "column_name": "type",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "TrendingAlert",
+      "column_name": "severity",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "TrendingAlert",
+      "column_name": "title",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "TrendingAlert",
+      "column_name": "message",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "TrendingAlert",
+      "column_name": "topic",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "TrendingAlert",
+      "column_name": "timestamp",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "TrendingAlert",
+      "column_name": "actionUrl",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "TrendingAlert",
+      "column_name": "isRead",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "TrendingAlert",
+      "column_name": "metadata",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "TrendingAlert",
+      "column_name": "userId",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "TrendingAlert",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "TrendingAlert",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "TrendingMetric",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "TrendingMetric",
+      "column_name": "timeframe",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "TrendingMetric",
+      "column_name": "timestamp",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "TrendingMetric",
+      "column_name": "totalPosts",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "TrendingMetric",
+      "column_name": "totalEngagement",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "TrendingMetric",
+      "column_name": "avgEngagementRate",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "TrendingMetric",
+      "column_name": "uniqueCreators",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "TrendingMetric",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "TrendingMetric",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "TrendingPrediction",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "TrendingPrediction",
+      "column_name": "topic",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "TrendingPrediction",
+      "column_name": "category",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "TrendingPrediction",
+      "column_name": "predictedViralityScore",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "TrendingPrediction",
+      "column_name": "confidence",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "TrendingPrediction",
+      "column_name": "timeframeHours",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "TrendingPrediction",
+      "column_name": "contributingFactors",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "TrendingPrediction",
+      "column_name": "estimatedPeakTime",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "TrendingPrediction",
+      "column_name": "estimatedEngagement",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "TrendingPrediction",
+      "column_name": "relatedTrends",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "TrendingPrediction",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "TrendingPrediction",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "TrendingTopic",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "TrendingTopic",
+      "column_name": "topic",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "TrendingTopic",
+      "column_name": "category",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "TrendingTopic",
+      "column_name": "viralityScore",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "TrendingTopic",
+      "column_name": "engagementCount",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "TrendingTopic",
+      "column_name": "postCount",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "TrendingTopic",
+      "column_name": "uniqueUsers",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "TrendingTopic",
+      "column_name": "trendStrength",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "TrendingTopic",
+      "column_name": "momentum",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "TrendingTopic",
+      "column_name": "sentimentScore",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "TrendingTopic",
+      "column_name": "peakTime",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "TrendingTopic",
+      "column_name": "relatedHashtags",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "TrendingTopic",
+      "column_name": "metricId",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "TrendingTopic",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "TrendingTopic",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Upload",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Upload",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Upload",
+      "column_name": "filename",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Upload",
+      "column_name": "filepath",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Upload",
+      "column_name": "fileType",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Upload",
+      "column_name": "mimeType",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Upload",
+      "column_name": "size",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Upload",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Upload",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "User",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "User",
+      "column_name": "email",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "User",
+      "column_name": "name",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "User",
+      "column_name": "image",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "User",
+      "column_name": "emailVerified",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "User",
+      "column_name": "passwordHash",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "User",
+      "column_name": "status",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "User",
+      "column_name": "suspendedUntil",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "User",
+      "column_name": "suspensionReason",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "User",
+      "column_name": "premiumTier",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "User",
+      "column_name": "premiumExpiresAt",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "User",
+      "column_name": "phoneNumber",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "User",
+      "column_name": "phoneVerified",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "User",
+      "column_name": "twoFactorSmsEnabled",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "User",
+      "column_name": "twoFactorSmsCodeHash",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "User",
+      "column_name": "twoFactorSmsCodeExpiresAt",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "User",
+      "column_name": "twoFactorEnabled",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "User",
+      "column_name": "twoFactorSecret",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "User",
+      "column_name": "twoFactorBackupCodes",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "User",
+      "column_name": "isAdmin",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "User",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "User",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "UserBadge",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "UserBadge",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "UserBadge",
+      "column_name": "badgeId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "UserBadge",
+      "column_name": "awardedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "UserBadge",
+      "column_name": "awardedBy",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "UserBadge",
+      "column_name": "reason",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "UserBadge",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "VerificationToken",
+      "column_name": "identifier",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "VerificationToken",
+      "column_name": "token",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "VerificationToken",
+      "column_name": "expires",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Video",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Video",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Video",
+      "column_name": "title",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Video",
+      "column_name": "description",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Video",
+      "column_name": "videoUrl",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Video",
+      "column_name": "thumbnailUrl",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Video",
+      "column_name": "duration",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Video",
+      "column_name": "fileSize",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "Video",
+      "column_name": "status",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Video",
+      "column_name": "viewCount",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Video",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "Video",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "VideoCall",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "VideoCall",
+      "column_name": "hostId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "VideoCall",
+      "column_name": "title",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "VideoCall",
+      "column_name": "scheduledFor",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "VideoCall",
+      "column_name": "duration",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "VideoCall",
+      "column_name": "status",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "VideoCall",
+      "column_name": "startedAt",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "VideoCall",
+      "column_name": "endedAt",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "VideoCall",
+      "column_name": "recordingUrl",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "VideoCall",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "VideoCall",
+      "column_name": "updatedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "VideoCallParticipant",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "VideoCallParticipant",
+      "column_name": "callId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "VideoCallParticipant",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "VideoCallParticipant",
+      "column_name": "role",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "VideoCallParticipant",
+      "column_name": "joinedAt",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "VideoCallParticipant",
+      "column_name": "leftAt",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "VideoCallParticipant",
+      "column_name": "createdAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "VideoView",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "VideoView",
+      "column_name": "videoId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "VideoView",
+      "column_name": "userId",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "VideoView",
+      "column_name": "watchTime",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "VideoView",
+      "column_name": "viewedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ViewerSession",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ViewerSession",
+      "column_name": "streamId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ViewerSession",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ViewerSession",
+      "column_name": "joinedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ViewerSession",
+      "column_name": "leftAt",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "ViewerSession",
+      "column_name": "watchTime",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ViewerSession",
+      "column_name": "chatMessages",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ViewerSession",
+      "column_name": "reactions",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ViewerSession",
+      "column_name": "isActive",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "WorkshopAttendee",
+      "column_name": "workshopId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "WorkshopAttendee",
+      "column_name": "userId",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "WorkshopAttendee",
+      "column_name": "joinedAt",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "WorkshopAttendee",
+      "column_name": "attended",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "WorkshopAttendee",
+      "column_name": "rating",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "WorkshopAttendee",
+      "column_name": "feedback",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "_HashtagToPost",
+      "column_name": "A",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "_HashtagToPost",
+      "column_name": "B",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "_prisma_migrations",
+      "column_name": "id",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "_prisma_migrations",
+      "column_name": "checksum",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "_prisma_migrations",
+      "column_name": "finished_at",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "_prisma_migrations",
+      "column_name": "migration_name",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "_prisma_migrations",
+      "column_name": "logs",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "_prisma_migrations",
+      "column_name": "rolled_back_at",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "_prisma_migrations",
+      "column_name": "started_at",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "_prisma_migrations",
+      "column_name": "applied_steps_count",
+      "is_nullable": "NO"
+    }
+  ],
+  "migrations": [
+    {
+      "migration_name": "20261210160000_browser_broadcast_metadata",
+      "finished": true,
+      "rolled_back": false
+    },
+    {
+      "migration_name": "20261210180000_browser_broadcast_schedule",
+      "finished": true,
+      "rolled_back": false
+    },
+    {
+      "migration_name": "20261211103000_resume_builder_drafts",
+      "finished": true,
+      "rolled_back": false
+    },
+    {
+      "migration_name": "20261211115500_resume_original_files",
+      "finished": true,
+      "rolled_back": false
+    }
+  ],
+  "migrationTable": true
+}

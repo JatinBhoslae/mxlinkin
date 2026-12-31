@@ -1,0 +1,527 @@
+{
+  "summary": {
+    "generatedAt": "2026-03-12T02:25:47.682Z",
+    "total": 20,
+    "passed": 20,
+    "failed": 0,
+    "coveragePercent": 100
+  },
+  "results": [
+    {
+      "key": "core_profile",
+      "mobileScreens": [
+        {
+          "path": "../linkedin-app/lib/screens/profile_screen.dart",
+          "present": true
+        }
+      ],
+      "webPages": [
+        {
+          "route": "/profile",
+          "file": "app/profile/page.tsx",
+          "present": true
+        }
+      ],
+      "webApis": [
+        {
+          "route": "/user/profile",
+          "file": "app/api/user/profile/route.ts",
+          "present": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "key": "core_messaging",
+      "mobileScreens": [
+        {
+          "path": "../linkedin-app/lib/screens/messaging_screen.dart",
+          "present": true
+        }
+      ],
+      "webPages": [
+        {
+          "route": "/messaging",
+          "file": "app/messaging/page.tsx",
+          "present": true
+        }
+      ],
+      "webApis": [
+        {
+          "route": "/messaging/conversations",
+          "file": "app/api/messaging/conversations/route.ts",
+          "present": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "key": "core_jobs",
+      "mobileScreens": [
+        {
+          "path": "../linkedin-app/lib/screens/jobs_feed_screen.dart",
+          "present": true
+        }
+      ],
+      "webPages": [
+        {
+          "route": "/jobs",
+          "file": "app/jobs/page.tsx",
+          "present": true
+        }
+      ],
+      "webApis": [
+        {
+          "route": "/jobs",
+          "file": "app/api/jobs/route.ts",
+          "present": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "key": "core_groups",
+      "mobileScreens": [
+        {
+          "path": "../linkedin-app/lib/screens/communities_screen.dart",
+          "present": true
+        }
+      ],
+      "webPages": [
+        {
+          "route": "/groups",
+          "file": "app/groups/page.tsx",
+          "present": true
+        }
+      ],
+      "webApis": [
+        {
+          "route": "/groups",
+          "file": "app/api/groups/route.ts",
+          "present": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "key": "core_notifications",
+      "mobileScreens": [
+        {
+          "path": "../linkedin-app/lib/screens/notifications_screen.dart",
+          "present": true
+        }
+      ],
+      "webPages": [
+        {
+          "route": "/notifications",
+          "file": "app/notifications/page.tsx",
+          "present": true
+        }
+      ],
+      "webApis": [
+        {
+          "route": "/notifications",
+          "file": "app/api/notifications/route.ts",
+          "present": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "key": "advanced_search",
+      "mobileScreens": [
+        {
+          "path": "../linkedin-app/lib/screens/search_screen.dart",
+          "present": true
+        }
+      ],
+      "webPages": [
+        {
+          "route": "/search/advanced",
+          "file": "app/search/advanced/page.tsx",
+          "present": true
+        }
+      ],
+      "webApis": [
+        {
+          "route": "/search/advanced",
+          "file": "app/api/search/advanced/route.ts",
+          "present": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "key": "premium",
+      "mobileScreens": [
+        {
+          "path": "../linkedin-app/lib/screens/premium_screen.dart",
+          "present": true
+        }
+      ],
+      "webPages": [
+        {
+          "route": "/premium",
+          "file": "app/premium/page.tsx",
+          "present": true
+        }
+      ],
+      "webApis": [
+        {
+          "route": "/premium",
+          "file": "app/api/premium/route.ts",
+          "present": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "key": "parity_calls",
+      "mobileScreens": [
+        {
+          "path": "../linkedin-app/lib/screens/calls_history_screen.dart",
+          "present": true
+        }
+      ],
+      "webPages": [
+        {
+          "route": "/calls",
+          "file": "app/calls/page.tsx",
+          "present": true
+        }
+      ],
+      "webApis": [
+        {
+          "route": "/calls/history",
+          "file": "app/api/calls/history/route.ts",
+          "present": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "key": "parity_streams",
+      "mobileScreens": [
+        {
+          "path": "../linkedin-app/lib/screens/live_streams_screen.dart",
+          "present": true
+        }
+      ],
+      "webPages": [
+        {
+          "route": "/streams",
+          "file": "app/streams/page.tsx",
+          "present": true
+        }
+      ],
+      "webApis": [
+        {
+          "route": "/streams/live",
+          "file": "app/api/streams/live/route.ts",
+          "present": true
+        },
+        {
+          "route": "/streams/my-streams",
+          "file": "app/api/streams/my-streams/route.ts",
+          "present": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "key": "parity_resume_builder",
+      "mobileScreens": [
+        {
+          "path": "../linkedin-app/lib/screens/resume_builder_screen.dart",
+          "present": true
+        }
+      ],
+      "webPages": [
+        {
+          "route": "/resume-builder",
+          "file": "app/resume-builder/page.tsx",
+          "present": true
+        }
+      ],
+      "webApis": [
+        {
+          "route": "/resume/templates",
+          "file": "app/api/resume/templates/route.ts",
+          "present": true
+        },
+        {
+          "route": "/resume/generated",
+          "file": "app/api/resume/generated/route.ts",
+          "present": true
+        },
+        {
+          "route": "/resume/generate",
+          "file": "app/api/resume/generate/route.ts",
+          "present": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "key": "parity_media_library",
+      "mobileScreens": [
+        {
+          "path": "../linkedin-app/lib/screens/media_library_screen.dart",
+          "present": true
+        }
+      ],
+      "webPages": [
+        {
+          "route": "/media-library",
+          "file": "app/media-library/page.tsx",
+          "present": true
+        }
+      ],
+      "webApis": [],
+      "ok": true
+    },
+    {
+      "key": "parity_privacy_center",
+      "mobileScreens": [
+        {
+          "path": "../linkedin-app/lib/screens/privacy_center_screen.dart",
+          "present": true
+        }
+      ],
+      "webPages": [
+        {
+          "route": "/privacy-center",
+          "file": "app/privacy-center/page.tsx",
+          "present": true
+        }
+      ],
+      "webApis": [],
+      "ok": true
+    },
+    {
+      "key": "messaging_archive_unarchive",
+      "mobileScreens": [
+        {
+          "path": "../linkedin-app/lib/screens/messaging_screen.dart",
+          "present": true
+        }
+      ],
+      "webPages": [
+        {
+          "route": "/messaging",
+          "file": "app/messaging/page.tsx",
+          "present": true
+        }
+      ],
+      "webApis": [
+        {
+          "route": "/messaging/conversations/[conversationId]/archive",
+          "file": "app/api/messaging/conversations/[conversationId]/archive/route.ts",
+          "present": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "key": "messaging_mute_unmute",
+      "mobileScreens": [
+        {
+          "path": "../linkedin-app/lib/screens/messaging_screen.dart",
+          "present": true
+        }
+      ],
+      "webPages": [
+        {
+          "route": "/messaging",
+          "file": "app/messaging/page.tsx",
+          "present": true
+        }
+      ],
+      "webApis": [
+        {
+          "route": "/messaging/conversations/[conversationId]/mute",
+          "file": "app/api/messaging/conversations/[conversationId]/mute/route.ts",
+          "present": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "key": "messaging_reactions",
+      "mobileScreens": [
+        {
+          "path": "../linkedin-app/lib/screens/messaging_screen.dart",
+          "present": true
+        }
+      ],
+      "webPages": [
+        {
+          "route": "/messaging",
+          "file": "app/messaging/page.tsx",
+          "present": true
+        }
+      ],
+      "webApis": [
+        {
+          "route": "/messaging/messages/[messageId]/reactions",
+          "file": "app/api/messaging/messages/[messageId]/reactions/route.ts",
+          "present": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "key": "premium_inmail_depth",
+      "mobileScreens": [
+        {
+          "path": "../linkedin-app/lib/screens/premium_screen.dart",
+          "present": true
+        }
+      ],
+      "webPages": [
+        {
+          "route": "/premium",
+          "file": "app/premium/page.tsx",
+          "present": true
+        }
+      ],
+      "webApis": [
+        {
+          "route": "/premium/inmail",
+          "file": "app/api/premium/inmail/route.ts",
+          "present": true
+        },
+        {
+          "route": "/premium/inmail/credits",
+          "file": "app/api/premium/inmail/credits/route.ts",
+          "present": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "key": "profile_view_detail_insights",
+      "mobileScreens": [
+        {
+          "path": "../linkedin-app/lib/screens/analytics_dashboard_screen.dart",
+          "present": true
+        }
+      ],
+      "webPages": [
+        {
+          "route": "/profile/analytics",
+          "file": "app/profile/analytics/page.tsx",
+          "present": true
+        }
+      ],
+      "webApis": [
+        {
+          "route": "/profile/views/detailed",
+          "file": "app/api/profile/views/detailed/route.ts",
+          "present": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "key": "contacts_import_completion",
+      "mobileScreens": [
+        {
+          "path": "../linkedin-app/lib/screens/connections_screen.dart",
+          "present": true
+        }
+      ],
+      "webPages": [
+        {
+          "route": "/network",
+          "file": "app/network/page.tsx",
+          "present": true
+        }
+      ],
+      "webApis": [
+        {
+          "route": "/network/import/google",
+          "file": "app/api/network/import/google/route.ts",
+          "present": true
+        },
+        {
+          "route": "/network/import/outlook",
+          "file": "app/api/network/import/outlook/route.ts",
+          "present": true
+        },
+        {
+          "route": "/network/import/csv",
+          "file": "app/api/network/import/csv/route.ts",
+          "present": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "key": "webhooks_subscriptions_delivery",
+      "mobileScreens": [
+        {
+          "path": "../linkedin-app/lib/screens/oauth_integrations_screen.dart",
+          "present": true
+        }
+      ],
+      "webPages": [],
+      "webApis": [
+        {
+          "route": "/webhooks/subscriptions",
+          "file": "app/api/webhooks/subscriptions/route.ts",
+          "present": true
+        },
+        {
+          "route": "/webhooks/subscriptions/[subscriptionId]",
+          "file": "app/api/webhooks/subscriptions/[subscriptionId]/route.ts",
+          "present": true
+        },
+        {
+          "route": "/webhooks/subscriptions/[subscriptionId]/deliveries",
+          "file": "app/api/webhooks/subscriptions/[subscriptionId]/deliveries/route.ts",
+          "present": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "key": "live_chat_events_courses",
+      "mobileScreens": [
+        {
+          "path": "../linkedin-app/lib/screens/events_screen.dart",
+          "present": true
+        },
+        {
+          "path": "../linkedin-app/lib/screens/learning_screen.dart",
+          "present": true
+        }
+      ],
+      "webPages": [
+        {
+          "route": "/events",
+          "file": "app/events/page.tsx",
+          "present": true
+        },
+        {
+          "route": "/learning/courses",
+          "file": "app/learning/courses/page.tsx",
+          "present": true
+        }
+      ],
+      "webApis": [
+        {
+          "route": "/events/[eventId]/live/chat",
+          "file": "app/api/events/[eventId]/live/chat/route.ts",
+          "present": true
+        },
+        {
+          "route": "/courses/[courseId]/live/chat",
+          "file": "app/api/courses/[courseId]/live/chat/route.ts",
+          "present": true
+        }
+      ],
+      "ok": true
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+[
+  {
+    "id": "AUTH-IS-01",
+    "module": "API",
+    "feature": "Valid credentials and session",
+    "expected": "Synthetic owner authenticates and can read session",
+    "actual": "Owner session returned matching synthetic identity",
+    "status": "PASS",
+    "severity": "—",
+    "evidence": "test-local-auth.cjs (isolated app and database)"
+  },
+  {
+    "id": "AUTH-IS-02",
+    "module": "API",
+    "feature": "Incorrect password",
+    "expected": "Wrong password leaves the session anonymous",
+    "actual": "No user session",
+    "status": "PASS",
+    "severity": "—",
+    "evidence": "test-local-auth.cjs (isolated app and database)"
+  },
+  {
+    "id": "AUTH-IS-03",
+    "module": "API",
+    "feature": "Separate user session",
+    "expected": "Independent request context authenticates as user two",
+    "actual": "Second context returned its own synthetic identity",
+    "status": "PASS",
+    "severity": "—",
+    "evidence": "test-local-auth.cjs (isolated app and database)"
+  },
+  {
+    "id": "ADMIN-QA-01",
+    "module": "API",
+    "feature": "Ordinary account is denied admin statistics",
+    "expected": "HTTP 403",
+    "actual": "HTTP 403",
+    "status": "PASS",
+    "severity": "—",
+    "evidence": "test-local-auth.cjs (isolated app and database)"
+  },
+  {
+    "id": "ADMIN-QA-02",
+    "module": "API",
+    "feature": "Database-admin account can read administration statistics",
+    "expected": "HTTP 200",
+    "actual": "HTTP 200",
+    "status": "PASS",
+    "severity": "—",
+    "evidence": "test-local-auth.cjs (isolated app and database)"
+  },
+  {
+    "id": "ADMIN-QA-03",
+    "module": "API",
+    "feature": "Suspended QA account loses admin access",
+    "expected": "HTTP 401",
+    "actual": "HTTP 401",
+    "status": "PASS",
+    "severity": "—",
+    "evidence": "test-local-auth.cjs (isolated app and database)"
+  },
+  {
+    "id": "RESUME-IS-01",
+    "module": "API",
+    "feature": "Create and open a profile resume",
+    "expected": "Owner can create and retrieve their synthetic draft",
+    "actual": "HTTP 201 then 200",
+    "status": "PASS",
+    "severity": "—",
+    "evidence": "test-local-auth.cjs (isolated app and database)"
+  },
+  {
+    "id": "RESUME-IS-02",
+    "module": "API",
+    "feature": "Second user reads an owner-only draft",
+    "expected": "Other synthetic account receives HTTP 403 or 404",
+    "actual": "HTTP 404",
+    "status": "PASS",
+    "severity": "—",
+    "evidence": "test-local-auth.cjs (isolated app and database)"
+  },
+  {
+    "id": "RESUME-IS-03",
+    "module": "API",
+    "feature": "Owner removes their synthetic draft",
+    "expected": "Owner delete succeeds and subsequent GET returns 404",
+    "actual": "HTTP 200 then 404",
+    "status": "PASS",
+    "severity": "—",
+    "evidence": "test-local-auth.cjs (isolated app and database)"
+  },
+  {
+    "id": "AUTH-IS-04",
+    "module": "API",
+    "feature": "Sign out",
+    "expected": "Signed-in owner becomes anonymous",
+    "actual": "Session user was cleared",
+    "status": "PASS",
+    "severity": "—",
+    "evidence": "test-local-auth.cjs (isolated app and database)"
+  }
+]

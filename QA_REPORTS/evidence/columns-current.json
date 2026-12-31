@@ -1,0 +1,33 @@
+{
+  "checked": 1581,
+  "missing": [],
+  "requiredNullable": [
+    "User.twoFactorBackupCodes",
+    "Profile.services",
+    "Profile.openToWorkJobTypes",
+    "Profile.openToWorkRoles",
+    "Profile.openToWorkLocations",
+    "Job.requiredSkills",
+    "JobAlert.keywords",
+    "RecruiterPreferences.locations",
+    "RecruiterPreferences.skills",
+    "RecruiterPreferences.jobTypes",
+    "LiveWorkshop.tags",
+    "Lead.tags",
+    "Company.specialties",
+    "CompanyJob.requiredSkills",
+    "TrendingTopic.relatedHashtags",
+    "HashtagMetric.topInfluencers",
+    "HashtagMetric.relatedHashtags",
+    "HashtagMetric.peakHours",
+    "InfluencerActivity.topHashtags",
+    "InfluencerActivity.recentTopics",
+    "TrendingPrediction.contributingFactors",
+    "TrendingPrediction.relatedTrends",
+    "CompanyCulture.culturePhotos",
+    "Survey.allowedUserIds",
+    "Survey.tags"
+  ],
+  "declaredResumeDraftFields": 6,
+  "storedNulls": []
+}

@@ -1,0 +1,173 @@
+import { NextRequest, NextResponse } from 'next/server'
+import prisma from '@/lib/prisma'
+import { auth } from '@/lib/api-auth'
+
+export async function GET(req: NextRequest) {
+  try {
+    const { searchParams } = new URL(req.url)
+    const limit = parseInt(searchParams.get('limit') || '10')
+    const skip = parseInt(searchParams.get('skip') || '0')
+    const userId = searchParams.get('userId')
+
+    const where: Record<string, string> = {}
+    
+    if (userId) {
+      where.userId = userId
+    }
+
+    const posts = await prisma.post.findMany({
+      where,
+      include: {
+        author: {
+          select: {
+            id: true,
+            name: true,
+            image: true
+          }
+        },
+        media: {
+          select: {
+            url: true,
+            contentType: true,
+            size: true
+          }
+        },
+        _count: {
+          select: {
+            reactions: true,
+            comments: true
+          }
+        }
+      },
+
+      orderBy: {
+        createdAt: 'desc'
+      },
+      take: limit,
+      skip
+    });
+
+    const total = await prisma.post.count({ where })
+
+    return NextResponse.json(
+      {
+        posts,
+        total,
+        limit,
+        skip
+      },
+      { status: 200 }
+    )
+  } catch (error) {
+    console.error('Get posts error:', error)
+    return NextResponse.json(
+        { error: 'Internal server error' },
+        { status: 500 }
+      )
+  }
+}
+
+export async function POST(req: NextRequest) {
+  try {
+    const session = await auth()
+
+    if (!session?.user?.email) {
+      return NextResponse.json(
+        { error: 'Unauthorized', message: 'You must be logged in to create a post' },
+        { status: 401 }
+      )
+    }
+
+    const { content, image, visibility, media } = await req.json()
+
+    if (!content || typeof content !== 'string' || !content.trim()) {
+      return NextResponse.json(
+        { error: 'Invalid content', message: 'Post content is required' },
+        { status: 400 }
+      )
+    }
+
+    // Get the user ID from the session email
+    const user = await prisma.user.findUnique({
+      where: { email: session.user.email },
+      select: { id: true }
+    })
+
+    if (!user) {
+      return NextResponse.json(
+        { error: 'User not found', message: 'User account not found' },
+        { status: 404 }
+      )
+    }
+
+    const mediaFromPayload = Array.isArray(media)
+      ? media
+          .filter((item) => item && typeof item === 'object' && typeof item.url === 'string' && item.url.length > 0)
+          .map((item) => ({
+            url: item.url as string,
+            contentType: typeof item.contentType === 'string' ? item.contentType : null,
+            size: typeof item.size === 'number' ? item.size : null,
+            s3Key: typeof item.s3Key === 'string' ? item.s3Key : null,
+          }))
+      : []
+
+    if (typeof image === 'string' && image.length > 0) {
+      mediaFromPayload.unshift({
+        url: image,
+        contentType: 'image/*',
+        size: null,
+        s3Key: null,
+      })
+    }
+
+    const post = await prisma.post.create({
+      data: {
+        authorId: user.id,
+        content: content.trim(),
+        visibility: (typeof visibility === 'string' ? visibility.toUpperCase() : 'PUBLIC') as 'PUBLIC' | 'CONNECTIONS' | 'PRIVATE',
+        media: mediaFromPayload.length > 0
+          ? {
+              create: mediaFromPayload
+            }
+          : undefined
+      },
+      include: {
+        author: {
+          include: {
+            profile: {
+              include: {
+                experiences: {
+                  where: { isCurrent: true },
+                  take: 1
+                }
+              }
+            }
+          }
+        },
+        media: {
+          select: {
+            url: true,
+            contentType: true,
+            size: true
+          }
+        },
+        reactions: true,
+        comments: true,
+        _count: {
+          select: {
+            reactions: true,
+            comments: true
+          }
+        }
+      }
+    });
+
+    return NextResponse.json(post, { status: 201 })
+  } catch (error) {
+    console.error('Create post error:', error)
+    return NextResponse.json(
+        { error: 'Internal server error', message: 'Failed to create post' },
+        { status: 500 }
+      )
+  }
+}

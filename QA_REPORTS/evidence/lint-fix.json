@@ -1,0 +1,22 @@
+{
+  "files": 1466,
+  "errors": 852,
+  "warnings": 797,
+  "rules": {
+    "@typescript-eslint/no-explicit-any": 684,
+    "@typescript-eslint/no-unsafe-function-type": 6,
+    "prefer-const": 6,
+    "react/no-children-prop": 1,
+    "react-hooks/immutability": 18,
+    "react/no-unescaped-entities": 79,
+    "react-hooks/static-components": 5,
+    "react-hooks/set-state-in-effect": 16,
+    "react-hooks/preserve-manual-memoization": 4,
+    "react-hooks/rules-of-hooks": 2,
+    "@next/next/no-html-link-for-pages": 1,
+    "react-hooks/purity": 2,
+    "react-hooks/refs": 10,
+    "@typescript-eslint/no-require-imports": 14,
+    "@typescript-eslint/ban-ts-comment": 4
+  }
+}

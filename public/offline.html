@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a66c2" />
+    <title>MXLinkin - Offline</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html, body {
+        width: 100%;
+        height: 100%;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+          'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+          sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        background: #f5f5f5;
+      }
+
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 600px;
+        padding: 20px;
+      }
+
+      .card {
+        background: white;
+        border-radius: 8px;
+        padding: 40px 20px;
+        text-align: center;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      }
+
+      .offline-icon {
+        width: 120px;
+        height: 120px;
+        margin: 0 auto 30px;
+        opacity: 0.5;
+      }
+
+      h1 {
+        font-size: 24px;
+        font-weight: 600;
+        color: #000;
+        margin-bottom: 12px;
+      }
+
+      .subtitle {
+        font-size: 16px;
+        color: #666;
+        margin-bottom: 8px;
+      }
+
+      .description {
+        font-size: 14px;
+        color: #999;
+        margin-bottom: 30px;
+        line-height: 1.5;
+      }
+
+      .status {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin-bottom: 30px;
+        font-size: 14px;
+        color: #666;
+      }
+
+      .status-indicator {
+        width: 8px;
+        height: 8px;
+        background: #ccc;
+        border-radius: 50%;
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse {
+        0%, 100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.5;
+        }
+      }
+
+      .actions {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        padding: 10px 24px;
+        border-radius: 20px;
+        border: none;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+
+      .btn-primary {
+        background: #0a66c2;
+        color: white;
+      }
+
+      .btn-primary:hover {
+        background: #084998;
+        box-shadow: 0 2px 8px rgba(10, 102, 194, 0.3);
+      }
+
+      .btn-secondary {
+        background: #e4e6eb;
+        color: #000;
+      }
+
+      .btn-secondary:hover {
+        background: #ccc;
+      }
+
+      .tips {
+        margin-top: 40px;
+        padding-top: 30px;
+        border-top: 1px solid #e4e6eb;
+        text-align: left;
+      }
+
+      .tips h3 {
+        font-size: 14px;
+        font-weight: 600;
+        color: #000;
+        margin-bottom: 12px;
+      }
+
+      .tips ul {
+        list-style: none;
+        font-size: 13px;
+        color: #666;
+        line-height: 1.8;
+      }
+
+      .tips li {
+        margin-bottom: 8px;
+      }
+
+      .tips li:before {
+        content: '✓ ';
+        color: #0a66c2;
+        font-weight: bold;
+        margin-right: 6px;
+      }
+
+      @media (max-width: 480px) {
+        .card {
+          padding: 30px 15px;
+        }
+
+        h1 {
+          font-size: 20px;
+        }
+
+        .offline-icon {
+          width: 80px;
+          height: 80px;
+          margin-bottom: 20px;
+        }
+
+        .actions {
+          flex-direction: column;
+        }
+
+        .btn {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="card">
+        <svg
+          class="offline-icon"
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"
+          />
+        </svg>
+
+        <h1>You're Offline</h1>
+        <p class="subtitle">No internet connection</p>
+        <p class="description">
+          We've detected that you're offline. Your MXLinkin app is still available to explore previously loaded content.
+        </p>
+
+        <div class="status">
+          <span class="status-indicator"></span>
+          Waiting for connection...
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary" onclick="location.reload()">
+            Try Again
+          </button>
+          <button class="btn btn-secondary" onclick="goHome()">
+            Go to Feed
+          </button>
+        </div>
+
+        <div class="tips">
+          <h3>What you can do while offline:</h3>
+          <ul>
+            <li>View your feed (previously loaded posts)</li>
+            <li>View your profile and connections</li>
+            <li>Compose messages and posts (syncs when online)</li>
+            <li>Browse your saved articles and jobs</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Check if connection is restored
+      window.addEventListener('online', () => {
+        console.log('[Offline] Connection restored')
+        showNotification('You are back online!')
+        setTimeout(() => {
+          location.reload()
+        }, 2000)
+      })
+
+      function goHome() {
+        window.location.href = '/'
+      }
+
+      function showNotification(message) {
+        if ('Notification' in window && Notification.permission === 'granted') {
+          new Notification('MXLinkin', {
+            body: message,
+            icon: '/favicon.ico',
+          })
+        }
+      }
+    </script>
+  </body>
+</html>

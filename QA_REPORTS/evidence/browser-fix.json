@@ -1,0 +1,74 @@
+[
+  {
+    "width": 375,
+    "path": "/auth/signin",
+    "status": "BLOCKED",
+    "actual": "TimeoutError"
+  },
+  {
+    "width": 375,
+    "path": "/feed",
+    "status": "BLOCKED",
+    "actual": "TimeoutError"
+  },
+  {
+    "width": 375,
+    "path": "/admin",
+    "status": "BLOCKED",
+    "actual": "TimeoutError"
+  },
+  {
+    "width": 768,
+    "path": "/auth/signin",
+    "status": "PASS",
+    "overflow": 0
+  },
+  {
+    "width": 768,
+    "path": "/feed",
+    "status": "PASS",
+    "overflow": 0
+  },
+  {
+    "width": 768,
+    "path": "/admin",
+    "status": "PASS",
+    "overflow": 0
+  },
+  {
+    "width": 1024,
+    "path": "/auth/signin",
+    "status": "PASS",
+    "overflow": 0
+  },
+  {
+    "width": 1024,
+    "path": "/feed",
+    "status": "PASS",
+    "overflow": 0
+  },
+  {
+    "width": 1024,
+    "path": "/admin",
+    "status": "PASS",
+    "overflow": 0
+  },
+  {
+    "width": 1440,
+    "path": "/auth/signin",
+    "status": "PASS",
+    "overflow": 0
+  },
+  {
+    "width": 1440,
+    "path": "/feed",
+    "status": "PASS",
+    "overflow": 0
+  },
+  {
+    "width": 1440,
+    "path": "/admin",
+    "status": "PASS",
+    "overflow": 0
+  }
+]
