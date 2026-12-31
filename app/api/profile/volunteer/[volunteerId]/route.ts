@@ -1,3 +1,4 @@
+// QA remediation: volunteering date validation.
 import { validDateRange } from '@/lib/qa-validation'
 // Individual Volunteer Experience API
 import { NextRequest, NextResponse } from 'next/server';
@@ -71,6 +72,7 @@ export async function DELETE(
   }
 }
 
+// QA remediation (PATCH): volunteering date validation.
 export async function PATCH(
   req: NextRequest,
   { params }: { params: Promise<{ volunteerId: string }> },

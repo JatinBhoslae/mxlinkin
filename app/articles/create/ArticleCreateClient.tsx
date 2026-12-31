@@ -1,6 +1,8 @@
 'use client'
 
-import { useState } from 'react'
+// QA remediation: article submission validation, workflows and suggestions.
+import { useState, useEffect } from 'react'
+import { TOPICS, SKILLS } from '@/lib/profile-catalog'
 import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import { ArrowLeft, Save, Eye } from 'lucide-react'
@@ -8,6 +10,7 @@ import Link from 'next/link'
 
 type WorkflowState = 'DRAFT' | 'UNDER_REVIEW' | 'READY_TO_PUBLISH' | 'PUBLISHED'
 
+// QA remediation (ArticleCreateClient): article submission validation, workflows and suggestions.
 export default function ArticleCreateClient() {
   const { data: session } = useSession()
   const router = useRouter()
@@ -19,6 +22,21 @@ export default function ArticleCreateClient() {
   const [showPreview, setShowPreview] = useState(false)
   const [collaboratorEmails, setCollaboratorEmails] = useState<string[]>([])
   const [currentCollaboratorEmail, setCurrentCollaboratorEmail] = useState('')
+  const [error, setError] = useState('')
+  const [emailOptions, setEmailOptions] = useState<string[]>([])
+  const [tagOptions, setTagOptions] = useState<string[]>([])
+  // QA: only suggest contact emails explicitly visible to connected users.
+  useEffect(() => {
+    setEmailOptions([])
+    if (currentCollaboratorEmail.trim().length < 2) return
+    const controller = new AbortController()
+    const timer = setTimeout(() => { fetch(`/api/articles/collaborator-suggestions?q=${encodeURIComponent(currentCollaboratorEmail)}`, {signal: controller.signal}).then(r => r.ok ? r.json() : {emails: []}).then(d => {if (!controller.signal.aborted) setEmailOptions(d.emails || [])}).catch(() => {}) }, 250)
+    return () => { clearTimeout(timer); controller.abort() }
+  }, [currentCollaboratorEmail])
+  useEffect(() => {
+    const q = currentTag.trim().replace(/^#/, '')
+    setTagOptions(q ? [...new Set([...TOPICS, ...SKILLS])].filter(t => t.toLowerCase().includes(q.toLowerCase())).slice(0, 15) : [])
+  }, [currentTag])
 
   const handleAddTag = () => {
     if (currentTag.trim() && !tags.includes(currentTag.trim())) {
@@ -31,8 +49,11 @@ export default function ArticleCreateClient() {
     setTags(tags.filter(t => t !== tag))
   }
 
+  // QA remediation (handleAddCollaboratorEmail): article submission validation, workflows and suggestions.
   const handleAddCollaboratorEmail = () => {
     const normalized = currentCollaboratorEmail.trim().toLowerCase()
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalized)) { setError('Enter a valid collaborator email address.'); return }
+    setError('')
     if (!normalized || collaboratorEmails.includes(normalized) || normalized === session?.user?.email?.toLowerCase()) {
       return
     }
@@ -45,11 +66,16 @@ export default function ArticleCreateClient() {
     setCollaboratorEmails(collaboratorEmails.filter((item) => item !== email))
   }
 
+  // QA: validate only the required fields and include pending tag/email input on submission.
   const handleSave = async (workflowState: WorkflowState, publishNow = false) => {
-    if (!title.trim() || !content.trim()) {
-      alert('Please fill in all fields before saving')
-      return
-    }
+    if (saving) return
+    setError('')
+    const missing = !title.trim() ? 'title' : !content.trim() ? 'content' : ''
+    if (missing) { setError(`Enter the article ${missing}.`); document.getElementById(`article-${missing}`)?.focus(); return }
+    const email = currentCollaboratorEmail.trim().toLowerCase()
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setError('Enter a valid collaborator email or clear the field.'); document.getElementById('article-email')?.focus(); return }
+    const finalTags = [...new Set([...tags, ...(currentTag.trim() ? [currentTag.trim()] : [])])]
+    const finalEmails = [...new Set([...collaboratorEmails, ...(email ? [email] : [])])].filter(e => e !== session?.user?.email?.toLowerCase())
 
     setSaving(true)
     try {
@@ -59,8 +85,8 @@ export default function ArticleCreateClient() {
         body: JSON.stringify({
           title: title.trim(),
           content: content.trim(),
-          tags,
-          collaboratorEmails,
+          tags: finalTags,
+          collaboratorEmails: finalEmails,
           workflowState,
           isDraft: !publishNow
         })
@@ -72,11 +98,11 @@ export default function ArticleCreateClient() {
         router.push(`/articles/${article.id}`)
       } else {
         const result = await response.json().catch(() => null)
-        alert(response.status === 401 ? 'Please sign in again before saving.' : result?.error || 'Failed to save article')
+        setError(response.status === 401 ? 'Please sign in again before saving.' : result?.error || 'Failed to save article')
       }
     } catch (error) {
       console.error(error)
-      alert('An error occurred while publishing')
+      setError('Unable to save the article. Please try again.')
     } finally {
       setSaving(false)
     }
@@ -124,6 +150,7 @@ export default function ArticleCreateClient() {
               {/* Title Input */}
               <input
                 type="text"
+                id="article-title"
                 placeholder="Article Title"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
@@ -131,17 +158,11 @@ export default function ArticleCreateClient() {
                 className="w-full mb-6 text-4xl font-bold outline-none placeholder-gray-300"
               />
 
-              {/* Subtitle/Summary */}
-              <textarea
-                placeholder="Write a brief summary of your article..."
-                className="w-full mb-6 p-4 border border-gray-200 rounded-lg outline-none focus:border-blue-500 resize-none"
-                rows={3}
-              />
-
               {/* Content Editor */}
               <div className="mb-6">
                 <label className="block text-sm font-semibold text-gray-700 mb-2">Article Content</label>
                 <textarea
+                  id="article-content"
                   value={content}
                   onChange={(e) => setContent(e.target.value)}
                   placeholder="Share your insights and expertise here..."
@@ -156,6 +177,7 @@ export default function ArticleCreateClient() {
                 <div className="flex gap-2 mb-3">
                   <input
                     type="text"
+                    list="article-tag-options"
                     value={currentTag}
                     onChange={(e) => setCurrentTag(e.target.value)}
                     onKeyPress={(e) => e.key === 'Enter' && handleAddTag()}
@@ -169,6 +191,7 @@ export default function ArticleCreateClient() {
                     Add
                   </button>
                 </div>
+                <datalist id="article-tag-options">{tagOptions.map(t => <option key={t} value={t} />)}</datalist>
                 {tags.length > 0 && (
                   <div className="flex flex-wrap gap-2">
                     {tags.map((tag) => (
@@ -195,6 +218,7 @@ export default function ArticleCreateClient() {
                 <div className="flex gap-2 mb-3">
                   <input
                     type="email"
+                    id="article-email" list="article-email-options"
                     value={currentCollaboratorEmail}
                     onChange={(e) => setCurrentCollaboratorEmail(e.target.value)}
                     onKeyPress={(e) => e.key === 'Enter' && (e.preventDefault(), handleAddCollaboratorEmail())}
@@ -209,6 +233,7 @@ export default function ArticleCreateClient() {
                     Add
                   </button>
                 </div>
+                <datalist id="article-email-options">{emailOptions.map(t => <option key={t} value={t} />)}</datalist>
                 {collaboratorEmails.length > 0 && (
                   <div className="flex flex-wrap gap-2">
                     {collaboratorEmails.map((email) => (
@@ -230,6 +255,7 @@ export default function ArticleCreateClient() {
                 )}
               </div>
 
+              {error && <p role="alert" className="text-sm text-red-700 mb-3">{error}</p>}
               {/* Action Buttons */}
               <div className="flex gap-4 pt-6 border-t border-gray-200">
                 <button

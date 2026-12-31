@@ -1,6 +1,7 @@
 'use client'
 /* eslint-disable @next/next/no-img-element */
 
+// QA remediation: connection and message action handling.
 import { UserPlus, MessageSquare, MoreHorizontal } from 'lucide-react'
 import { useState } from 'react'
 import Link from 'next/link'
@@ -21,10 +22,12 @@ interface ConnectionCardProps {
   onRemove?: (id: string) => void
 }
 
+// QA remediation (ConnectionCard): connection and message action handling.
 export function ConnectionCard({ connection, onConnect, onMessage, onRemove }: ConnectionCardProps) {
   const [showMenu, setShowMenu] = useState(false)
   const [isConnected, setIsConnected] = useState(connection.isConnected || false)
 
+  // QA remediation (handleConnect): connection and message action handling.
   const handleConnect = () => {
     if (connection.pending !== undefined) { onConnect?.(connection.id); return }
     setIsConnected(true)

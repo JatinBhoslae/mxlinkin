@@ -1,3 +1,4 @@
+// QA remediation: recognized skills, duplicate handling and persistence.
 import { knownSkill } from '@/lib/profile-catalog'
 import { auth } from '@/lib/api-auth'
 import { prisma } from '@/lib/db'
@@ -52,6 +53,7 @@ export async function DELETE(
   }
 }
 
+// QA remediation (PATCH): recognized skills, duplicate handling and persistence.
 export async function PATCH(req: NextRequest, { params }: { params: Promise<{ skillId: string }> }) {
   const session = await auth()
   if (!session?.user?.id) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })

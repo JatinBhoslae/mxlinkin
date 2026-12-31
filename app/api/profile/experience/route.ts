@@ -1,9 +1,11 @@
+// QA remediation: experience dates, suggestions and existing-record editing.
 import { validDateRange } from '@/lib/qa-validation'
 import { auth } from '@/lib/api-auth'
 import { prisma } from '@/lib/db'
 import { NextRequest, NextResponse } from 'next/server'
 
 // POST /api/profile/experience - add experience
+// QA remediation (POST): experience dates, suggestions and existing-record editing.
 export async function POST(req: NextRequest) {
   try {
     const session = await auth()

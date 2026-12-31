@@ -1,3 +1,5 @@
+// QA remediation: activity access and post visibility.
+import { viewerPrivacy } from '@/lib/qa-privacy'
 import { auth } from '@/lib/api-auth';
 import { prisma } from '@/lib/db';
 import { NextRequest, NextResponse } from 'next/server';
@@ -82,17 +84,24 @@ function mapCommentActivity(comment: {
   };
 }
 
+// QA remediation (GET): activity access and post visibility.
 export async function GET(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
   const { id } = await params;
+  // QA: apply profile/activity visibility and the visibility of the underlying posts.
+  const session = await auth(); const viewer = session?.user?.id
+  const access = await viewerPrivacy(id,viewer)
+  if (!access.canView || !access.allows(access.extra.activityVisibility)) return NextResponse.json({error:'Activity is restricted'},{status:403})
+  const edges = viewer ? await prisma.connection.findMany({where:{status:'ACCEPTED',OR:[{fromUserId:viewer},{toUserId:viewer}]},select:{fromUserId:true,toUserId:true}}) : []
+  const connectedIds = edges.map(c=>c.fromUserId===viewer?c.toUserId:c.fromUserId)
   const { searchParams } = new URL(req.url);
   const type = searchParams.get('type');
 
   if (type === 'comments') {
     const comments = await prisma.comment.findMany({
-      where: { authorId: id },
+      where: { authorId: id, post: { OR:[{visibility:"PUBLIC"}, ...(viewer ? [{authorId:viewer},{visibility:"CONNECTIONS" as const,authorId:{in:connectedIds}}] : [])] } },
       orderBy: { createdAt: 'desc' },
       take: 50,
       select: {
@@ -113,7 +122,7 @@ export async function GET(
   }
 
   const posts = await prisma.post.findMany({
-    where: { authorId: id },
+    where: { authorId: id, OR:[{visibility:"PUBLIC"}, ...(access.own ? [{authorId:id}] : access.connected ? [{visibility:"CONNECTIONS" as const}] : [])] },
     orderBy: { createdAt: 'desc' },
     take: 50,
     select: {

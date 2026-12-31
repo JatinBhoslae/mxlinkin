@@ -1,5 +1,6 @@
 'use client'
 
+// QA remediation: company records, real posts/jobs/people and image handling.
 import { uploadCompanyImage } from '@/lib/company-image-upload'
 
 export const dynamic = 'force-dynamic'
@@ -67,6 +68,7 @@ interface CompanyEditForm {
   bannerUrl: string
 }
 
+// QA remediation (CompanyPage): company records, real posts/jobs/people and image handling.
 export default function CompanyPage({ params }: CompanyPageProps) {
   const { id: companyId } = use(params)
   const router = useRouter()

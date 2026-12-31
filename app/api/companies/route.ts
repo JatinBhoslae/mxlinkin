@@ -1,3 +1,4 @@
+// QA remediation: company records, real posts/jobs/people and image handling.
 import { validFounded, validImageReference, validWebsite } from '@/lib/qa-validation'
 import { auth } from "@/lib/api-auth";
 import { prisma } from "@/lib/db";
@@ -78,6 +79,7 @@ export async function GET(req: NextRequest) {
 }
 
 // POST /api/companies - Create a new company
+// QA remediation (POST): company records, real posts/jobs/people and image handling.
 export async function POST(req: NextRequest) {
   try {
     const session = await auth();

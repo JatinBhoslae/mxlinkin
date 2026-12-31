@@ -1,3 +1,5 @@
+// QA remediation: recipient privacy preference.
+import { viewerPrivacy } from '@/lib/qa-privacy'
 import { auth } from '@/lib/api-auth'
 import { prisma } from '@/lib/db'
 import { NextRequest, NextResponse } from 'next/server'
@@ -121,6 +123,7 @@ export async function GET(req: NextRequest) {
 }
 
 // POST /api/messaging/conversations - create new direct conversation
+// QA remediation (POST): recipient privacy preference.
 export async function POST(req: NextRequest) {
   try {
     const session = await auth()
@@ -141,6 +144,8 @@ export async function POST(req: NextRequest) {
     }
 
     const userId = session.user!.id
+    // QA: honor the recipient preference for new direct conversations.
+    if (!(await viewerPrivacy(participantId,userId)).canMessage) return NextResponse.json({error:"This member does not accept messages from non-connections."},{status:403})
 
     // Check if conversation already exists (for 1:1, exactly 2 participants)
     const allConversations = await prisma.conversation.findMany({

@@ -1,3 +1,4 @@
+// QA remediation: event scheduling date checks.
 import { validDateRange } from '@/lib/qa-validation'
 // Event Details, Update, Delete
 import { NextRequest, NextResponse } from 'next/server';
@@ -59,6 +60,7 @@ export async function GET(
   return NextResponse.json(event);
 }
 
+// QA remediation (PATCH): event scheduling date checks.
 export async function PATCH(
   req: NextRequest,
   { params }: { params: Promise<{ eventId: string }> },

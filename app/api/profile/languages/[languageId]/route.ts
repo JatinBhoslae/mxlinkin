@@ -1,3 +1,4 @@
+// QA remediation: recognized language names and persistence.
 import { knownLanguage } from '@/lib/profile-catalog'
 // Delete/Update Language
 import { NextRequest, NextResponse } from 'next/server';
@@ -55,6 +56,7 @@ export async function DELETE(
   }
 }
 
+// QA remediation (PATCH): recognized language names and persistence.
 export async function PATCH(
   req: NextRequest,
   { params }: { params: Promise<{ languageId: string }> },

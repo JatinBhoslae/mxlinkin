@@ -106,6 +106,7 @@ function getNotificationBadgeIcon(type: string) {
   }
 }
 
+// QA remediation (getCardDetails): notification action menu and post navigation.
 function getCardDetails(notif: NotificationCardData) {
   const data = notif.data || {}
   let actorName = notif.actor?.name || data.actorName || notif.user?.name || ''

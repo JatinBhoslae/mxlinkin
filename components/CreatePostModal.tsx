@@ -47,13 +47,23 @@ const VISIBILITY_OPTIONS: Array<{ value: Visibility; label: string; hint: string
   { value: 'PRIVATE', label: 'Only me', hint: 'Only you can see this post' },
 ]
 
+// QA remediation (CreatePostModal): shared personal composer, draft persistence and collaboration invitations.
 export function CreatePostModal({ isOpen, onClose, userImage, userName, companyId, onPostCreated }: CreatePostModalProps) {
   useSession()
   const router = useRouter()
   const [content, setContent] = useState('')
+  const [collaborators,setCollaborators]=useState<Array<{id:string;name:string|null}>>([])
+  const [collabQuery,setCollabQuery]=useState('')
+  const [collabResults,setCollabResults]=useState<Array<{id:string;name:string|null}>>([])
+  const [collabOpen,setCollabOpen]=useState(false)
+  // QA: suggest accepted connections for consent-based public post collaboration.
+  useEffect(()=>{if(!isOpen||!collabOpen||companyId)return;const c=new AbortController();const timer=setTimeout(()=>{fetch(`/api/posts/collaborations?mode=connections&q=${encodeURIComponent(collabQuery)}`,{signal:c.signal}).then(r=>r.ok?r.json():{users:[]}).then(d=>{if(!c.signal.aborted)setCollabResults(d.users||[])}).catch(()=>{})},250);return()=>{clearTimeout(timer);c.abort()}},[isOpen,collabOpen,companyId,collabQuery])
   const [draftAvailable, setDraftAvailable] = useState(false)
   const [draftError, setDraftError] = useState('')
   const [draftBusy, setDraftBusy] = useState(false)
+  const [confirmClose, setConfirmClose] = useState(false)
+  const [loadedDraft, setLoadedDraft] = useState(false)
+  const closeRef = useRef<() => void>(() => {})
   useEffect(() => {
     if (!isOpen || companyId) return
     let cancelled = false
@@ -118,9 +128,11 @@ export function CreatePostModal({ isOpen, onClose, userImage, userName, companyI
   useEffect(() => {
     if (!isOpen) return
 
+    // QA remediation (handleKeyDown): shared personal composer, draft persistence and collaboration invitations.
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        onClose()
+        if (confirmClose) setConfirmClose(false)
+        else closeRef.current()
       }
     }
     document.addEventListener('keydown', handleKeyDown)
@@ -132,7 +144,7 @@ export function CreatePostModal({ isOpen, onClose, userImage, userName, companyI
       document.removeEventListener('keydown', handleKeyDown)
       document.body.style.overflow = previousOverflow
     }
-  }, [isOpen, onClose])
+  }, [isOpen, onClose, confirmClose])
 
   // Focus the composer each time the modal opens
   useEffect(() => {
@@ -142,7 +154,6 @@ export function CreatePostModal({ isOpen, onClose, userImage, userName, companyI
     }
   }, [isOpen])
 
-  if (!isOpen) return null
 
   const detectMentionQuery = (value: string) => {
     const match = value.match(/(?:^|\s)@([a-zA-Z0-9_]*)$/)
@@ -265,7 +276,13 @@ export function CreatePostModal({ isOpen, onClose, userImage, userName, companyI
     ])
   }
 
+  // QA: reset only after explicit discard, a successful save, or a successful publish.
   const resetAndClose = () => {
+    setConfirmClose(false)
+    setCollaborators([]); setCollabOpen(false); setCollabQuery("")
+    setLoadedDraft(false)
+    setVisibility("PUBLIC")
+    setDraftError("")
     setContent('')
     setScheduledFor('')
     setIsScheduling(false)
@@ -278,19 +295,49 @@ export function CreatePostModal({ isOpen, onClose, userImage, userName, companyI
     onClose()
   }
 
+  // QA: confirm dismissal without losing work; keep saved drafts account-scoped.
+  function requestClose() {
+    if (isSubmitting || draftBusy || isUploadingMedia) return
+    if (content.trim() || uploadedMedia.length || isScheduling || collaborators.length) setConfirmClose(true)
+    else resetAndClose()
+  }
+  closeRef.current = requestClose
   async function saveDraft() {
     setDraftError(''); setDraftBusy(true)
-    try { const res = await fetch('/api/posts/draft', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content, visibility }) }); if (!res.ok) throw new Error('Unable to save draft'); setDraftAvailable(true); resetAndClose() } catch (e) { setDraftError(e instanceof Error ? e.message : 'Unable to save draft') } finally { setDraftBusy(false) }
+    try {
+      if (collaborators.length && !window.confirm('Collaborator invitations are sent only on publication and are not saved in drafts. Save without collaborators?')) return
+      if (draftAvailable && !loadedDraft && !window.confirm('Replace the existing saved draft?')) return
+      const res = await fetch('/api/posts/draft', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content, visibility, media: uploadedMedia.map(item=>item.id), scheduledFor: isScheduling ? scheduledFor : null }) })
+      const result = await res.json().catch(()=>null)
+      if (!res.ok) throw new Error(result?.error || 'Unable to save draft')
+      setDraftAvailable(true); resetAndClose()
+    } catch (e) { setDraftError(e instanceof Error ? e.message : 'Unable to save draft') } finally { setDraftBusy(false) }
   }
   async function loadDraft() {
-    if (content.trim() && !confirm('Replace current text with the saved draft?')) return
-    const res = await fetch('/api/posts/draft', { cache: 'no-store' }); const data = await res.json(); if (res.ok && data.draft) { setContent(data.draft.content); setVisibility(data.draft.visibility as Visibility) } else setDraftError('Unable to load draft')
+    if ((content.trim() || uploadedMedia.length) && !confirm('Replace current work with the saved draft?')) return
+    try {
+      const res = await fetch('/api/posts/draft', { cache: 'no-store' }); const data = await res.json()
+      if (!res.ok || !data.draft) throw new Error('Unable to load draft')
+      setContent(data.draft.content); setVisibility(data.draft.visibility as Visibility)
+      setUploadedMedia(data.draft.media || []); setScheduledFor(data.draft.scheduledFor || ''); setIsScheduling(Boolean(data.draft.scheduledFor)); setLoadedDraft(true)
+      setDraftError('')
+    } catch(e) {setDraftError(e instanceof Error ? e.message : 'Unable to load draft')}
   }
-  async function deleteDraft() { const res = await fetch('/api/posts/draft', { method: 'DELETE' }); if (res.ok) setDraftAvailable(false); else setDraftError('Unable to delete draft') }
+  async function deleteDraft() {
+    try { const res = await fetch('/api/posts/draft', { method: 'DELETE' }); if (!res.ok) throw new Error('Unable to delete draft'); setDraftAvailable(false); setLoadedDraft(false) } catch(e) {setDraftError(e instanceof Error ? e.message : 'Unable to delete draft')}
+  }
+  async function discardCurrent() {
+    if (loadedDraft) {
+      try {const res = await fetch('/api/posts/draft',{method:'DELETE'}); if (!res.ok) throw new Error('Unable to discard saved draft'); setDraftAvailable(false)} catch(e) {setDraftError(e instanceof Error ? e.message : 'Unable to discard draft'); return}
+    }
+    resetAndClose()
+  }
+  // QA remediation (handleSubmit): shared personal composer, draft persistence and collaboration invitations.
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
 
     if (!canSubmit || isSubmitting) return
+    if (collaborators.length && (isScheduling || visibility !== "PUBLIC" || companyId || !navigator.onLine)) { setDraftError("Collaborations require an online, public personal post without scheduling."); return }
 
     setIsSubmitting(true)
 
@@ -322,6 +369,7 @@ export function CreatePostModal({ isOpen, onClose, userImage, userName, companyI
             content: content.trim(),
             visibility,
             media: mediaPayload,
+            collaboratorIds: collaborators.map(c=>c.id),
           }
 
       if (typeof navigator !== 'undefined' && !navigator.onLine) {
@@ -351,6 +399,8 @@ export function CreatePostModal({ isOpen, onClose, userImage, userName, companyI
 
       if (response.ok) {
         const newPost = await response.json()
+        // QA: remove a resumed draft only after successful publication.
+        if (loadedDraft && !companyId) await deleteDraft()
         const wasScheduling = isScheduling
         resetAndClose()
 
@@ -367,10 +417,11 @@ export function CreatePostModal({ isOpen, onClose, userImage, userName, companyI
         router.refresh()
       } else {
         const error = await response.json()
-        alert(error.message || 'Failed to create post')
+        if (companyId) alert(error.message || error.error || 'Failed to create post'); else setDraftError(error.message || error.error || 'Failed to create post')
       }
     } catch (error) {
       console.error('Failed to create post:', error)
+      if (collaborators.length || uploadedMedia.length) { setDraftError('Could not confirm publication. Check your feed before retrying.'); return }
 
       const endpoint = isScheduling
         ? '/api/posts/scheduled'
@@ -413,6 +464,8 @@ export function CreatePostModal({ isOpen, onClose, userImage, userName, companyI
     }
   }
 
+  if (!isOpen) return null
+
   const visibilityLabel = VISIBILITY_OPTIONS.find((option) => option.value === visibility)?.label ?? 'Anyone'
 
   return (
@@ -420,12 +473,12 @@ export function CreatePostModal({ isOpen, onClose, userImage, userName, companyI
       {/* Backdrop */}
       <div
         className="fixed inset-0 bg-neutral-900/60 transition-opacity"
-        onClick={resetAndClose}
+        onClick={requestClose}
         aria-hidden="true"
       />
 
       {/* Modal */}
-      <div className="relative flex min-h-full items-start justify-center py-10 px-4">
+      <div className="relative flex min-h-full items-start justify-center py-10 px-4" onClick={requestClose}>
         <div
           role="dialog"
           aria-modal="true"
@@ -438,7 +491,7 @@ export function CreatePostModal({ isOpen, onClose, userImage, userName, companyI
             <h2 className="text-lg font-semibold text-[#191919]">Create a post</h2>
             <button
               type="button"
-              onClick={resetAndClose}
+              onClick={requestClose}
               className="rounded-full p-1.5 text-[#666666] transition hover:bg-[#f3f2ef] hover:text-[#191919]"
               aria-label="Dismiss"
             >
@@ -447,6 +500,7 @@ export function CreatePostModal({ isOpen, onClose, userImage, userName, companyI
           </div>
 
           {!companyId && <div className="px-4 pb-2 flex gap-3 text-sm text-blue-700">{draftAvailable && <><button type="button" onClick={() => void loadDraft()}>Resume saved draft</button><button type="button" onClick={() => void deleteDraft()}>Delete draft</button></>}{draftError && <p role="alert" className="text-red-700">{draftError}</p>}</div>}
+          {!companyId && <div className="px-4 pb-3 text-sm"><div className="flex gap-4"><button type="button" className="text-blue-700" onClick={()=>setCollabOpen(v=>!v)}>Add collaborators</button><a href="/feed/collaborations" target="_blank" rel="noopener noreferrer" className="text-blue-700">Collaboration invitations</a></div>{collabOpen&&<div className="mt-2 border rounded p-2"><p className="text-xs text-gray-600">Invite up to five connections for a public personal post. Attribution appears only after acceptance.</p><input aria-label="Search connections" placeholder="Search connections" value={collabQuery} onChange={e=>setCollabQuery(e.target.value)} className="border rounded p-2 w-full my-2"/>{collabResults.filter(u=>!collaborators.some(c=>c.id===u.id)).map(u=><button type="button" key={u.id} disabled={collaborators.length>=5} onClick={()=>setCollaborators(old=>[...old,u])} className="block text-blue-700 py-1">+ {u.name||'Member'}</button>)}</div>}{collaborators.map(u=><button key={u.id} type="button" className="border rounded-full px-2 py-1 mr-1 mt-2" onClick={()=>setCollaborators(old=>old.filter(c=>c.id!==u.id))}>{u.name||'Member'} ×</button>)}</div>}
           {/* Scrollable body */}
           <div ref={scrollRef} className="max-h-[calc(100vh-220px)] overflow-y-auto">
             {/* Author row + visibility dropdown */}
@@ -748,7 +802,7 @@ export function CreatePostModal({ isOpen, onClose, userImage, userName, companyI
               )}
             </div>
             <div className="flex items-center gap-3">
-              {!companyId && <button type="button" disabled={draftBusy || !content.trim() || isSubmitting || uploadedMedia.length > 0 || isScheduling} title="Save text and visibility; attachments and schedules are not supported in drafts yet" onClick={() => void saveDraft()} className="text-sm font-semibold text-blue-700 disabled:opacity-50">Save draft</button>}
+              {!companyId && <button type="button" disabled={draftBusy || (!content.trim() && !uploadedMedia.length) || isSubmitting || isUploadingMedia} title="Save your unfinished post" onClick={() => void saveDraft()} className="text-sm font-semibold text-blue-700 disabled:opacity-50">Save draft</button>}
               {!companyId && <button
                 type="button"
                 onClick={() => setIsScheduling((prev) => !prev)}
@@ -778,6 +832,7 @@ export function CreatePostModal({ isOpen, onClose, userImage, userName, companyI
         </div>
       </div>
 
+      {confirmClose && <div className="fixed inset-0 z-[80] bg-black/50 flex items-center justify-center p-4"><div role="alertdialog" aria-modal="true" aria-label="Save unfinished post" className="bg-white rounded-lg p-6 max-w-sm w-full shadow-xl"><h3 className="font-semibold text-lg">Save your post as a draft?</h3><p className="text-sm text-gray-600 my-3">{companyId ? 'Discard this unfinished company post or keep editing.' : 'You can finish your post later from the post composer.'}</p>{draftError && <p role="alert" className="text-red-700 text-sm">{draftError}</p>}<div className="flex flex-wrap gap-2 mt-4"><button type="button" onClick={()=>setConfirmClose(false)} className="border rounded-full px-3 py-2">Keep editing</button><button type="button" onClick={()=>void discardCurrent()} disabled={draftBusy} className="border border-red-600 text-red-700 rounded-full px-3 py-2">Discard</button>{!companyId && <button type="button" disabled={draftBusy || (!content.trim() && !uploadedMedia.length)} onClick={()=>void saveDraft()} className="bg-[#0a66c2] text-white rounded-full px-3 py-2">{draftBusy ? 'Saving…' : 'Save as draft'}</button>}</div></div></div>}
       <CreatePollModal
         isOpen={isPollModalOpen}
         onClose={() => setIsPollModalOpen(false)}

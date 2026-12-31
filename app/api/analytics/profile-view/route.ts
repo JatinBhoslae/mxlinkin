@@ -33,11 +33,13 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ message: "Own profile view not logged" });
     }
 
+    // QA: store anonymous views when the viewer disables profile-view visibility.
+    const preference = session?.user?.id ? await prisma.privacySettings.findUnique({where:{userId:session.user.id},select:{showProfileViewers:true}}) : null
     // Create profile view record
     const profileView = await prisma.profileView.create({
       data: {
         profileId,
-        viewerId: session?.user?.id || null,
+        viewerId: preference?.showProfileViewers === false ? null : session?.user?.id || null,
         source: source || "direct"
       }
     });

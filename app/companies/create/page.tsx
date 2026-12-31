@@ -1,5 +1,6 @@
 'use client'
 
+// QA remediation: company records, real posts/jobs/people and image handling.
 import { uploadCompanyImage } from '@/lib/company-image-upload'
 
 export const dynamic = 'force-dynamic'
@@ -28,6 +29,7 @@ const inputClassName =
 
 const labelClassName = 'mb-1.5 block text-sm font-semibold text-gray-800'
 
+// QA remediation (CreateCompanyPage): company records, real posts/jobs/people and image handling.
 export default function CreateCompanyPage() {
   const { data: session } = useSession()
   const router = useRouter()

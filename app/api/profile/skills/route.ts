@@ -1,9 +1,11 @@
+// QA remediation: recognized skills, duplicate handling and persistence.
 import { knownSkill } from '@/lib/profile-catalog'
 import { auth } from '@/lib/api-auth'
 import { prisma } from '@/lib/db'
 import { NextRequest, NextResponse } from 'next/server'
 
 // POST /api/profile/skills - add skill
+// QA remediation (POST): recognized skills, duplicate handling and persistence.
 export async function POST(req: NextRequest) {
   try {
     const session = await auth()

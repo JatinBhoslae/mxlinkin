@@ -1,3 +1,5 @@
+// QA remediation: recipient privacy preference.
+import { viewerPrivacy } from '@/lib/qa-privacy'
 import { auth } from '@/lib/api-auth'
 import { prisma } from '@/lib/db'
 import { NextRequest, NextResponse } from 'next/server'
@@ -108,6 +110,7 @@ export async function GET(
 }
 
 // POST /api/messaging/conversations/[conversationId]/messages - send message
+// QA remediation (POST): recipient privacy preference.
 export async function POST(
   req: NextRequest,
   { params }: { params: Promise<{ conversationId: string }> },
@@ -141,6 +144,9 @@ export async function POST(
         { status: 403 })
     }
 
+    // QA: check current recipient preferences before sending in an existing direct conversation.
+    const participants = await prisma.conversationParticipant.findMany({where:{conversationId},select:{userId:true}})
+    if (participants.length === 2) { const recipient = participants.find(p=>p.userId!==session.user.id); if (recipient && !(await viewerPrivacy(recipient.userId,session.user.id)).canMessage) return NextResponse.json({error:"This member does not accept messages from non-connections."},{status:403}) }
     const message = await prisma.message.create({
       data: {
         conversationId,

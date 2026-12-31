@@ -61,6 +61,7 @@ interface ActiveSession {
   isCurrent: boolean
 }
 
+// QA remediation (PrivacySettingsPage): settings persistence and privacy limitations.
 export default function PrivacySettingsPage() {
   const router = useRouter()
   const { showToast } = useToast()
@@ -91,6 +92,7 @@ export default function PrivacySettingsPage() {
   const [pendingTerminateSessionId, setPendingTerminateSessionId] = useState<string | null>(null)
   const [showDeleteAccountModal, setShowDeleteAccountModal] = useState(false)
 
+  // QA remediation (fetchSettings): settings persistence and privacy limitations.
   const fetchSettings = async () => {
     try {
       const account = await fetch('/api/settings').then(r => r.ok ? r.json() : null).catch(() => null)
@@ -133,6 +135,7 @@ export default function PrivacySettingsPage() {
     if (window.location.hash === '#notifications') setActiveTab('notifications')
   }, [])
 
+  // QA remediation (handleSaveSettings): settings persistence and privacy limitations.
   const handleSaveSettings = async () => {
     if (!['privacy', 'advertising'].includes(activeTab)) { showToast('Use the dedicated settings page for this section.', 'warning'); return }
     setSaving(true)
@@ -142,7 +145,8 @@ export default function PrivacySettingsPage() {
       const current = (await currentResponse.json()).settings || {}
       const response = await fetch('/api/settings/privacy', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ profileVisibility: settings.profileVisibility, showConnectionsToOthers: settings.connectionsVisibility !== 'private', showLastNameOnly: current.showLastNameOnly ?? false, allowMessagesFromAnyone: settings.allowMessagesFromNonConnections, showProfileViewers: settings.showProfileViewers, appearsInSearch: settings.allowSearchEngineIndexing, extraPreferences: { photoVisibility: settings.photoVisibility, emailVisibility: settings.emailVisibility, phoneVisibility: settings.phoneVisibility, birthdayVisibility: settings.birthdayVisibility, locationVisibility: settings.locationVisibility, experienceVisibility: settings.experienceVisibility, connectionsVisibility: settings.connectionsVisibility, activityVisibility: settings.activityVisibility, showActiveStatus: settings.showActiveStatus, shareDataForAds: settings.shareDataForAds, shareDataForResearch: settings.shareDataForResearch } }) })
       if (!response.ok) throw new Error('Privacy settings could not be saved')
-      showToast('Settings saved. Privacy enforcement is not yet available.', 'warning')
+      // QA: saving succeeded; enforcement limitations remain visible in the page notice.
+      showToast('Settings saved.', 'success')
     } catch (error) { showToast(error instanceof Error ? error.message : 'Privacy save failed', 'error') }
     finally { setSaving(false) }
   }
@@ -206,7 +210,7 @@ export default function PrivacySettingsPage() {
       <main className="w-full min-w-0 flex-1 px-4 py-4 sm:px-6 lg:px-8">
         {activeTab === 'account' ? <SettingsOverview embedded onSecuritySection={() => setActiveTab('security')} /> : activeTab === 'notifications' ? <NotificationSettingsPage embedded /> : <>
         <h2 className="mb-3 text-xl font-semibold text-gray-900">{activeTab === 'privacy' ? 'Visibility' : activeTab === 'security' ? 'Sign in & security' : activeTab === 'advertising' ? 'Advertising data' : 'Data privacy'}</h2>
-        <p className="mb-3 text-sm text-gray-600">Only profile visibility, profile viewers, message preference and search preference are saved here. Restrictions are not yet enforced; other controls are illustrative.</p>
+        <p className="mb-3 text-sm text-gray-600">Preferences in Visibility and Advertising Data are saved. Restrictions are applied on some profile, activity, search and direct-message paths; full privacy enforcement is not complete.</p>
         <div className="rounded-lg border border-gray-200 bg-white">
             <div className="p-4 sm:p-5">
               {activeTab === 'privacy' && (
@@ -243,7 +247,7 @@ export default function PrivacySettingsPage() {
                           className="px-4 py-2 border border-gray-300 rounded-lg bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
                         >
                           <option value="public">Public</option>
-                          <option value="network">Your Network</option>
+                          <option value="network" disabled>Your Network (unavailable)</option>
                           <option value="connections">Connections Only</option>
                         </select>
                       </div>

@@ -2,6 +2,7 @@
 
 export const dynamic = 'force-dynamic'
 
+// QA remediation: experience dates, suggestions and existing-record editing.
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { Header } from '@/components/Header'
@@ -31,6 +32,7 @@ interface Experience {
   logo?: string
 }
 
+// QA remediation (ExperienceEditPage): experience dates, suggestions and existing-record editing.
 export default function ExperienceEditPage() {
   const router = useRouter()
   const [experiences, setExperiences] = useState<Experience[]>([])
@@ -78,6 +80,7 @@ export default function ExperienceEditPage() {
     setShowForm(true)
   }
 
+  // QA remediation (handleSave): experience dates, suggestions and existing-record editing.
   const handleSave = async () => {
     if (!formData.title.trim() || !formData.company.trim() || !formData.startDate) { alert('Please fill in all required fields'); return }
     const payload = { ...formData, startDate: formData.startDate ? `${formData.startDate}-01` : null, endDate: !formData.isCurrentRole && formData.endDate ? `${formData.endDate}-01` : null, isCurrent: formData.isCurrentRole }
@@ -88,6 +91,7 @@ export default function ExperienceEditPage() {
       setShowForm(false); setEditingId(null)
     } catch (e) { alert(e instanceof Error ? e.message : 'Unable to save') }
   }
+  // QA remediation (handleDelete): experience dates, suggestions and existing-record editing.
   const handleDelete = async (id: string) => {
     try { const res = await fetch(`/api/profile/experience/${id}`, { method: 'DELETE' }); if (!res.ok) throw new Error('Unable to delete'); setExperiences(prev => prev.filter(e => e.id !== id)) } catch (e) { alert(e instanceof Error ? e.message : 'Unable to delete') }
   }

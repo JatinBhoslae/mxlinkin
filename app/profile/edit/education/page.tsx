@@ -2,6 +2,7 @@
 
 export const dynamic = 'force-dynamic'
 
+// QA remediation: education dates and existing-record editing.
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { Header } from '@/components/Header'
@@ -30,6 +31,7 @@ interface Education {
   logo?: string
 }
 
+// QA remediation (EducationEditPage): education dates and existing-record editing.
 export default function EducationEditPage() {
   const router = useRouter()
   const [educations, setEducations] = useState<Education[]>([])
@@ -77,6 +79,7 @@ export default function EducationEditPage() {
     setShowForm(true)
   }
 
+  // QA remediation (handleSave): education dates and existing-record editing.
   const handleSave = async () => {
     if (!formData.school.trim() || !formData.degree.trim()) { alert('Please fill in all required fields'); return }
     const payload = { ...formData, startDate: formData.startDate ? `${formData.startDate}-01` : null, endDate: formData.endDate ? `${formData.endDate}-01` : null, activities: formData.description }
@@ -87,6 +90,7 @@ export default function EducationEditPage() {
       setShowForm(false); setEditingId(null)
     } catch (e) { alert(e instanceof Error ? e.message : 'Unable to save') }
   }
+  // QA remediation (handleDelete): education dates and existing-record editing.
   const handleDelete = async (id: string) => {
     try { const res = await fetch(`/api/profile/education/${id}`, { method: 'DELETE' }); if (!res.ok) throw new Error('Unable to delete'); setEducations(prev => prev.filter(e => e.id !== id)) } catch (e) { alert(e instanceof Error ? e.message : 'Unable to delete') }
   }

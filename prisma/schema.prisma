@@ -8,6 +8,8 @@ datasource db {
 }
 
 model User {
+  // QA: invited collaborators can accept, decline or withdraw attribution.
+  postCollaborations PostCollaboration[]
   privacySettings PrivacySettings?
   personalPostDraft PersonalPostDraft?
   id                        String                      @id @default(uuid(7)) @db.Uuid
@@ -380,6 +382,8 @@ model Recommendation {
 }
 
 model Post {
+  // QA: coauthor attribution is shown only after an invitation is accepted.
+  collaborations PostCollaboration[]
   id              String           @id @default(uuid(7)) @db.Uuid
   authorId        String           @db.Uuid
   groupId         String?          @db.Uuid
@@ -3503,6 +3507,7 @@ model PricingPlan {
   updatedAt   DateTime @updatedAt
 }
 
+// QA: store visibility and advertising preferences; enforcement is applied by API routes.
 model PrivacySettings {
   userId String @id @db.Uuid
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -3516,10 +3521,26 @@ model PrivacySettings {
   updatedAt DateTime @updatedAt
 }
 
+// QA: one resumable personal post draft per account.
 model PersonalPostDraft {
   userId String @id @db.Uuid
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
   content String
   visibility String @default("PUBLIC")
+  // QA: owned upload IDs and optional local schedule input for resumed drafts.
+  mediaIds String[] @default([])
+  scheduledFor String?
   updatedAt DateTime @default(now()) @updatedAt
+}
+
+// QA: consent state for personal post collaboration invitations.
+model PostCollaboration {
+  postId String @db.Uuid
+  userId String @db.Uuid
+  status String @default("PENDING")
+  createdAt DateTime @default(now())
+  post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@id([postId,userId])
+  @@index([userId,status])
 }

@@ -1,3 +1,4 @@
+// QA remediation: company records, real posts/jobs/people and image handling.
 import { validFounded, validImageReference, validWebsite } from '@/lib/qa-validation'
 import { auth } from "@/lib/api-auth";
 import { prisma } from "@/lib/db";
@@ -73,6 +74,7 @@ export async function GET(
 }
 
 // PUT /api/companies/[id] - Update company
+// QA remediation (PUT): company records, real posts/jobs/people and image handling.
 export async function PUT(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> },

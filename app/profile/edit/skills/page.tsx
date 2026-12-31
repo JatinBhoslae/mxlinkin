@@ -2,6 +2,7 @@
 
 export const dynamic = 'force-dynamic'
 
+// QA remediation: recognized skills, duplicate handling and persistence.
 import { useEffect, useState } from 'react'
 import { SKILLS } from '@/lib/profile-catalog'
 import { useRouter } from 'next/navigation'
@@ -28,6 +29,7 @@ interface Skill {
   isPinned: boolean
 }
 
+// QA remediation (SkillsEditPage): recognized skills, duplicate handling and persistence.
 export default function SkillsEditPage() {
   const router = useRouter()
   const [skills, setSkills] = useState<Skill[]>([])
@@ -43,9 +45,11 @@ export default function SkillsEditPage() {
     if (!skill.trim() || skills.some(s => s.name.toLowerCase() === skill.trim().toLowerCase())) return
     try { const res = await fetch('/api/profile/skills', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: skill }) }); const row = await res.json(); if (!res.ok) throw new Error(row.error || 'Unable to add'); setSkills(prev => [...prev, normalize(row)]); setNewSkill('') } catch (e) { alert(e instanceof Error ? e.message : 'Unable to add') }
   }
+  // QA remediation (handleDeleteSkill): recognized skills, duplicate handling and persistence.
   const handleDeleteSkill = async (id: string) => {
     const res = await fetch(`/api/profile/skills/${id}`, { method: 'DELETE' }); if (res.ok) setSkills(prev => prev.filter(s => s.id !== id)); else alert('Unable to delete skill')
   }
+  // QA remediation (handleRenameSkill): recognized skills, duplicate handling and persistence.
   const handleRenameSkill = async (skill: Skill) => {
     const name = prompt('Edit skill name', skill.name); if (!name?.trim()) return
     const res = await fetch(`/api/profile/skills/${skill.id}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name }) }); const row = await res.json(); if (!res.ok) { alert(row.error || 'Unable to edit'); return } setSkills(prev => prev.map(s => s.id === skill.id ? { ...s, name: row.name } : s))

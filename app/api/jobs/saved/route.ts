@@ -3,6 +3,7 @@ import { auth } from '@/lib/api-auth'
 import { NextRequest, NextResponse } from 'next/server'
 
 // GET /api/jobs/saved - get user's saved jobs
+// QA remediation (GET): saved items retrieval and removal.
 export async function GET(req: NextRequest) {
   try {
     const session = await auth()

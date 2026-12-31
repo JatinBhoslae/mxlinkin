@@ -37,6 +37,7 @@ export default function PeopleYouMayKnowClient() {
     }
   }
 
+  // QA remediation (handleConnect): persistent connection request actions.
   const handleConnect = async (id: string) => {
     try {
       setConnectingId(id)

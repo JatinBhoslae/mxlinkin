@@ -1,4 +1,5 @@
-import { knownSkill } from '@/lib/profile-catalog'
+// QA remediation: onboarding form actions, validation and saved profile data.
+import { knownSkill, TOPICS } from '@/lib/profile-catalog'
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { auth } from '@/lib/api-auth'
@@ -12,7 +13,7 @@ const experience = z.object({
   startDate: date,
   endDate: z.union([date, z.literal('')]),
   current: z.boolean(),
-}).refine(row => row.current || !row.endDate || row.endDate >= row.startDate)
+}).refine(row => row.current || Boolean(row.endDate && row.endDate >= row.startDate))
 
 const input = z.object({
   email: z.email().max(254),
@@ -22,9 +23,10 @@ const input = z.object({
   skills: z.array(label.refine(v => Boolean(knownSkill(v)), 'Choose a recognized skill').transform(v => knownSkill(v)!)).max(50).default([]),
   experience: z.array(experience).max(25).default([]),
   education: z.array(z.object({ school: label, degree: label, field: z.string().trim().max(120), graduationYear: z.string().regex(/^\d{4}$/).refine(y => Number(y) >= 1900 && Number(y) <= new Date().getFullYear() + 15) })).max(25).default([]),
-  interests: z.array(label).max(25).default([]),
+  interests: z.array(label.refine(v => TOPICS.includes(v), "Choose a recognized topic")).max(25).default([]),
 })
 
+// QA remediation (PUT): onboarding form actions, validation and saved profile data.
 export async function PUT(request: Request) {
   const session = await auth()
   if (!session?.user?.id) {

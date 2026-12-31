@@ -2,6 +2,7 @@
 
 export const dynamic = 'force-dynamic'
 
+// QA remediation: saved items retrieval and removal.
 import { useState, useEffect } from 'react'
 import { Header } from '@/components/Header'
 import { Bookmark, FileText, Briefcase, Users, Video, Trash2, Search, BookmarkCheck } from 'lucide-react'
@@ -33,6 +34,7 @@ export default function SavedItemsPage() {
     fetchSavedItems()
   }, [])
 
+  // QA remediation (fetchSavedItems): saved items retrieval and removal.
   const fetchSavedItems = async () => {
     try {
       setLoading(true)
@@ -72,6 +74,7 @@ export default function SavedItemsPage() {
     }
   }
 
+  // QA remediation (handleRemove): saved items retrieval and removal.
   const handleRemove = async (id: string) => {
     try {
       const item = items.find(i => i.id === id)

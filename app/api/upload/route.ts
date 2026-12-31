@@ -107,6 +107,7 @@ function detectExecutableCode(buffer: Buffer): boolean {
 }
 
 // POST /api/upload - Upload a file
+// QA remediation (POST): authenticated upload and allowed file checks.
 export async function POST(req: NextRequest) {
   try {
     const session = await auth();

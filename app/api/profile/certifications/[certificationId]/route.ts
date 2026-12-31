@@ -1,3 +1,4 @@
+// QA remediation: issue and expiry date validation.
 import { validDateRange } from '@/lib/qa-validation'
 // Delete/Update Certification
 import { NextRequest, NextResponse } from 'next/server';
@@ -15,6 +16,7 @@ const updateCertificationSchema = z.object({
   doesNotExpire: z.boolean().optional()
 });
 
+// QA remediation (DELETE): issue and expiry date validation.
 export async function DELETE(
   req: NextRequest,
   { params }: { params: Promise<{ certificationId: string }> },
@@ -73,6 +75,7 @@ export async function DELETE(
   }
 }
 
+// QA remediation (PATCH): issue and expiry date validation.
 export async function PATCH(
   req: NextRequest,
   { params }: { params: Promise<{ certificationId: string }> },

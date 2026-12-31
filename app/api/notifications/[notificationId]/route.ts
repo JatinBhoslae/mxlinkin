@@ -1,3 +1,4 @@
+// QA remediation: notification status updates and navigation.
 import { NextResponse } from 'next/server'
 import { auth } from '@/lib/api-auth'
 import { prisma } from '@/lib/db'
@@ -19,6 +20,7 @@ export async function DELETE(
   return NextResponse.json({ success: true })
 }
 
+// QA remediation (PATCH): notification status updates and navigation.
 export async function PATCH(req: Request, { params }: { params: Promise<{ notificationId: string }> }) {
   const session = await auth()
   if (!session?.user?.id) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })

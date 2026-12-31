@@ -1,3 +1,4 @@
+// QA remediation: authenticated upload and allowed file checks.
 import { auth } from '@/lib/api-auth'
 import { prisma } from '@/lib/db'
 import { NextRequest, NextResponse } from 'next/server'
@@ -9,6 +10,7 @@ import { randomUUID } from 'crypto'
 const UPLOAD_DIR = join(process.cwd(), 'public', 'uploads')
 const MAX_FILE_SIZE = 5 * 1024 * 1024 // 5MB
 
+// QA remediation (POST): authenticated upload and allowed file checks.
 export async function POST(request: NextRequest) {
   try {
     const session = await auth()

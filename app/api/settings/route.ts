@@ -1,3 +1,4 @@
+// QA remediation: settings persistence and privacy limitations.
 import { validPhone } from '@/lib/qa-validation'
 import { auth } from '@/lib/api-auth';
 import { prisma } from '@/lib/db';
@@ -58,6 +59,7 @@ export async function GET() {
   return NextResponse.json({ ...buildSettings(user, preferences), ...(accountPrefs[0] || { language: 'en', timezone: 'Asia/Kolkata', emailFrequency: 'weekly' }) });
 }
 
+// QA remediation (PUT): settings persistence and privacy limitations.
 export async function PUT(req: NextRequest) {
   const session = await auth();
   if (!session?.user?.id) {

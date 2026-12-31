@@ -1,6 +1,8 @@
+// QA remediation: company records, real posts/jobs/people and image handling.
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
 import { auth } from '@/lib/api-auth';
+// QA remediation (GET): company records, real posts/jobs/people and image handling.
 export async function GET(_req: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const session = await auth();

@@ -10,6 +10,7 @@ import {
 } from '@/lib/article-collaboration'
 
 // POST /api/articles - create article
+// QA remediation (POST): article submission, suggestions and access to drafts.
 export async function POST(req: NextRequest) {
   try {
     const session = await auth()
@@ -30,9 +31,10 @@ export async function POST(req: NextRequest) {
       workflowState
     } = await req.json()
 
-    if (!title || !content) {
+    // QA: validate the real fields, not optional tags or client session state.
+    if (typeof title !== "string" || !title.trim() || title.length > 200 || typeof content !== "string" || !content.trim()) {
       return NextResponse.json(
-        { error: 'Title and content are required' },
+        { error: typeof title !== 'string' || !title.trim() ? 'Article title is required' : title.length > 200 ? 'Article title must be 200 characters or fewer' : 'Article content is required' },
         { status: 400 })
     }
 
@@ -56,8 +58,12 @@ export async function POST(req: NextRequest) {
         where: { email: { in: normalizedCollaboratorEmails } },
         select: { id: true }
       })
+      const edges=await prisma.connection.findMany({where:{status:'ACCEPTED',OR:[{fromUserId:session.user.id},{toUserId:session.user.id}]},select:{fromUserId:true,toUserId:true}})
+      const connectedIds=edges.map(e=>e.fromUserId===session.user.id?e.toUserId:e.fromUserId)
+      const contacts=await prisma.profile.findMany({where:{userId:{in:connectedIds},contactEmail:{in:normalizedCollaboratorEmails,mode:'insensitive'}},select:{userId:true,user:{select:{privacySettings:{select:{profileVisibility:true,extraPreferences:true}}}}}})
+      const matchingContacts=contacts.filter(row=>{const settings=row.user.privacySettings;const extra=(settings?.extraPreferences||{}) as Record<string,unknown>;return settings && ['public','connections'].includes(settings.profileVisibility) && ['public','connections'].includes(String(extra.emailVisibility))})
       normalizedCollaboratorIds = Array.from(
-        new Set([...normalizedCollaboratorIds, ...usersByEmail.map((user) => user.id)])
+        new Set([...normalizedCollaboratorIds, ...usersByEmail.map((user) => user.id), ...matchingContacts.map(p=>p.userId)])
       )
     }
 

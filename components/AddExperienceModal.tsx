@@ -1,6 +1,7 @@
 'use client';
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
+// QA remediation: experience data entry, suggestions and date validation.
 import { useState } from 'react';
 import { ProfileSuggestions } from '@/components/ProfileSuggestions';
 import { Modal } from '@/components/ui/Modal';
@@ -16,6 +17,7 @@ interface AddExperienceModalProps {
   onSuccess?: () => void;
 }
 
+// QA remediation (AddExperienceModal): experience data entry, suggestions and date validation.
 export default function AddExperienceModal({
   isOpen,
   userId,
@@ -35,6 +37,7 @@ export default function AddExperienceModal({
   const [isSaving, setIsSaving] = useState(false);
   const { showToast } = useToast();
 
+  // QA remediation (handleSave): experience data entry, suggestions and date validation.
   const handleSave = async () => {
     if (!formData.title || !formData.company) {
       showToast('Please fill in title and company', 'error');

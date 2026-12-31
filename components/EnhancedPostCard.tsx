@@ -1,6 +1,8 @@
 // Enhanced Post Card with all interactions
 'use client';
 
+// QA remediation: accepted collaborator display.
+import { PostCollaborators } from '@/components/PostCollaborators'
 import { useEffect, useState } from 'react';
 import { Avatar } from '@/components/ui/Avatar';
 import { Badge } from '@/components/ui/Badge';
@@ -46,6 +48,7 @@ interface EnhancedPostCardProps {
   onPostUpdated?: () => Promise<void>;
 }
 
+// QA remediation (EnhancedPostCard): accepted collaborator display.
 export const EnhancedPostCard = ({ post, onUpdate, onDelete, onPostUpdated }: EnhancedPostCardProps) => {
   const [showComments, setShowComments] = useState(false);
   const [commentText, setCommentText] = useState('');
@@ -212,6 +215,7 @@ export const EnhancedPostCard = ({ post, onUpdate, onDelete, onPostUpdated }: En
             <Link href={`/profile/${post.author.id}`}>
               <p className="font-semibold hover:underline">{post.author.name}</p>
             </Link>
+              <PostCollaborators postId={post.id} />
             {post.author.profile?.headline && (
               <p className="text-sm text-gray-600">{post.author.profile.headline}</p>
             )}

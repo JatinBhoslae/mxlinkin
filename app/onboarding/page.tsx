@@ -2,10 +2,12 @@
 
 export const dynamic = 'force-dynamic'
 
+// QA remediation: onboarding form actions, validation and saved profile data.
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { signIn } from 'next-auth/react'
 import Link from 'next/link'
+import { SKILLS, TOPICS } from '@/lib/profile-catalog'
 import { ProfileSuggestions } from '@/components/ProfileSuggestions'
 import {
   Mail, Briefcase, GraduationCap, Camera, Home
@@ -48,6 +50,7 @@ type OnboardingStep =
   | 'network'
   | 'complete'
 
+// QA remediation (OnboardingPage): onboarding form actions, validation and saved profile data.
 export default function OnboardingPage() {
   const [step, setStep] = useState<OnboardingStep>('welcome')
   const [data, setData] = useState<Partial<OnboardingData>>({
@@ -482,6 +485,7 @@ function VerifyEmailStep({ email, emailSent, onNext }: { email: string; emailSen
   )
 }
 
+// QA remediation (ProfileBasicsStep): onboarding form actions, validation and saved profile data.
 function ProfileBasicsStep({ 
   data, 
   updateData, 
@@ -597,6 +601,7 @@ function ProfileBasicsStep({
   )
 }
 
+// QA remediation (ProfilePhotoStep): onboarding form actions, validation and saved profile data.
 function ProfilePhotoStep({ data, updateData, onNext, onBack, onSkip }: ProfileStepProps) {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -672,8 +677,10 @@ type ProfileStepProps = NavigationProps & {
   updateData: (updates: Partial<OnboardingData>) => void
 }
 
+// QA: allow editing a saved experience before completing onboarding.
 function ExperienceStep({ data, updateData, onNext, onBack, onSkip }: ProfileStepProps) {
   const [showForm, setShowForm] = useState(false)
+  const [editIndex, setEditIndex] = useState<number | null>(null)
   const [formData, setFormData] = useState({
     title: '',
     company: '',
@@ -682,10 +689,13 @@ function ExperienceStep({ data, updateData, onNext, onBack, onSkip }: ProfileSte
     current: false
   })
 
+  // QA remediation (addExperience): onboarding form actions, validation and saved profile data.
   const addExperience = () => {
     if (!formData.title.trim() || !formData.company.trim() || !formData.startDate || (!formData.current && (!formData.endDate || formData.endDate < formData.startDate))) { alert('Enter a title, company and valid employment dates.'); return }
     const experience = data.experience || []
-    updateData({ experience: [...experience, { ...formData, endDate: formData.current ? '' : formData.endDate }] })
+    const entry = { ...formData, endDate: formData.current ? '' : formData.endDate }
+    updateData({ experience: editIndex === null ? [...experience, entry] : experience.map((old, i) => i === editIndex ? entry : old) })
+    setEditIndex(null)
     setFormData({
       title: '',
       company: '',
@@ -718,12 +728,12 @@ function ExperienceStep({ data, updateData, onNext, onBack, onSkip }: ProfileSte
             <div key={idx} className="border border-gray-300 rounded p-4">
               <h3 className="font-semibold">{exp.title}</h3>
               <p className="text-gray-600">{exp.company}</p>
-              <button className="text-red-700 text-sm" onClick={() => updateData({ experience: (data.experience || []).filter((_, i) => i !== idx) })}>Remove</button>
+              <button className="text-blue-700 text-sm mr-4" onClick={() => { setEditIndex(idx); setFormData({...exp}); setShowForm(true) }}>Edit</button><button className="text-red-700 text-sm" onClick={() => updateData({ experience: (data.experience || []).filter((_, i) => i !== idx) })}>Remove</button>
             </div>
           ))}
 
           <button
-            onClick={() => setShowForm(true)}
+            onClick={() => { setEditIndex(null); setFormData({title: "", company: "", startDate: "", endDate: "", current: false}); setShowForm(true) }}
             className="w-full border-2 border-dashed border-gray-300 rounded-lg py-8 text-gray-600 hover:border-[#0a66c2] hover:text-[#0a66c2] transition-colors flex items-center justify-center gap-2"
           >
             <Briefcase className="w-5 h-5" />
@@ -800,12 +810,16 @@ function ExperienceStep({ data, updateData, onNext, onBack, onSkip }: ProfileSte
   )
 }
 
+// QA: searchable education fields and edit-in-place for entries in onboarding state.
 function EducationStep({ data, updateData, onNext, onBack, onSkip }: ProfileStepProps) {
   const [showForm, setShowForm] = useState(false)
+  const [editIndex, setEditIndex] = useState<number | null>(null)
   const [form, setForm] = useState({ school: '', degree: '', field: '', graduationYear: '' })
   function add() {
-    if (!form.school.trim() || !form.degree.trim() || !/^\d{4}$/.test(form.graduationYear)) { alert('Enter school, degree and a four-digit graduation year.'); return }
-    updateData({ education: [...(data.education || []), form] })
+    if (!form.school.trim() || !form.degree.trim() || (!/^\d{4}$/.test(form.graduationYear) || Number(form.graduationYear) < 1900 || Number(form.graduationYear) > new Date().getFullYear() + 15)) { alert('Enter school, degree and a four-digit graduation year.'); return }
+    const entries = data.education || []
+    updateData({ education: editIndex === null ? [...entries, form] : entries.map((old,i) => i === editIndex ? form : old) })
+    setEditIndex(null)
     setForm({ school: '', degree: '', field: '', graduationYear: '' }); setShowForm(false)
   }
   return (
@@ -824,11 +838,11 @@ function EducationStep({ data, updateData, onNext, onBack, onSkip }: ProfileStep
         Show your academic background
       </p>
 
-      {(data.education || []).map((entry, index) => <div key={index} className="border rounded p-3 mb-2">{entry.school} — {entry.degree} <button className="text-red-700" onClick={() => updateData({ education: (data.education || []).filter((_, i) => i !== index) })}>Remove</button></div>)}
+      {(data.education || []).map((entry, index) => <div key={index} className="border rounded p-3 mb-2">{entry.school} — {entry.degree} <button className="text-blue-700 mx-3" onClick={() => { setEditIndex(index); setForm({...entry}); setShowForm(true) }}>Edit</button><button className="text-red-700" onClick={() => updateData({ education: (data.education || []).filter((_, i) => i !== index) })}>Remove</button></div>)}
       {showForm ? <div className="space-y-3 border rounded p-4">
-        {(['school', 'degree', 'field', 'graduationYear'] as const).map(key => <label key={key} className="block capitalize">{key}<input className="block border rounded p-2 w-full" value={form[key]} maxLength={key === 'graduationYear' ? 4 : 120} onChange={e => setForm({ ...form, [key]: e.target.value })} /></label>)}
+        {(['school', 'degree', 'field', 'graduationYear'] as const).map(key => <label key={key} className="block capitalize">{key === "graduationYear" ? "Graduation year" : key === "field" ? "Field of study" : key}<input list={`edu-${key}`} className="block border border-gray-300 rounded p-2 w-full" value={form[key]} maxLength={key === 'graduationYear' ? 4 : 120} onChange={e => setForm({ ...form, [key]: e.target.value })} /><ProfileSuggestions kind={key === "graduationYear" ? "year" : key} id={`edu-${key}`} query={form[key]} /></label>)}
         <button onClick={add} className="bg-[#0a66c2] text-white rounded px-4 py-2">Save education</button> <button onClick={() => setShowForm(false)}>Cancel</button>
-      </div> : <button onClick={() => setShowForm(true)} className="w-full border-2 border-dashed rounded-lg py-8 flex items-center justify-center gap-2"><GraduationCap className="w-5 h-5" /> Add education</button>}
+      </div> : <button onClick={() => { setEditIndex(null); setForm({school:"",degree:"",field:"",graduationYear:""}); setShowForm(true) }} className="w-full border-2 border-dashed rounded-lg py-8 flex items-center justify-center gap-2"><GraduationCap className="w-5 h-5" /> Add education</button>}
 
       <div className="flex gap-3 mt-6">
         <button
@@ -854,8 +868,10 @@ function EducationStep({ data, updateData, onNext, onBack, onSkip }: ProfileStep
   )
 }
 
+// QA: search the same validated skill catalogue used by the backend.
 function SkillsStep({ data, updateData, onNext, onBack, onSkip }: ProfileStepProps) {
-  const suggestedSkills = ['JavaScript', 'React', 'Node.js', 'TypeScript', 'Python', 'AWS']
+  const [query, setQuery] = useState('')
+  const suggestedSkills = query.trim() ? SKILLS.filter(s => s.toLowerCase().includes(query.trim().toLowerCase())).slice(0, 40) : [...new Set([...(data.skills || []), 'JavaScript', 'React', 'Node.js', 'TypeScript', 'Python', 'AWS'])]
   
   return (
     <div className="max-w-[600px] mx-auto">
@@ -874,13 +890,16 @@ function SkillsStep({ data, updateData, onNext, onBack, onSkip }: ProfileStepPro
       </p>
 
       <div className="mb-4">
-        <p className="text-sm text-gray-700 mb-3">Suggested skills</p>
+        <input aria-label="Search skills" placeholder="Search recognized skills" value={query} onChange={e => setQuery(e.target.value)} className="w-full border border-gray-300 rounded p-2 mb-3" />
+        <p className="text-sm text-gray-700 mb-3">{suggestedSkills.length ? "Suggested skills" : "No matching skills"}</p>
+        {query && <p className="text-sm mb-2">Selected: {(data.skills || []).join(", ") || "None"}</p>}
         <div className="flex flex-wrap gap-2">
           {suggestedSkills.map((skill) => (
             <button
               key={skill}
               onClick={() => {
                 const skills = data.skills || []
+                if (!skills.includes(skill) && skills.length >= 50) return
                 updateData({ skills: skills.includes(skill) ? skills.filter(s => s !== skill) : [...skills, skill] })
               }}
               aria-pressed={(data.skills || []).includes(skill)}
@@ -916,9 +935,11 @@ function SkillsStep({ data, updateData, onNext, onBack, onSkip }: ProfileStepPro
   )
 }
 
+// QA remediation (InterestsStep): onboarding form actions, validation and saved profile data.
 function InterestsStep({ data, updateData, onNext, onBack, onSkip }: ProfileStepProps) {
   const [query, setQuery] = useState('')
-  const topics = ['Technology', 'Software Development', 'Business', 'Education', 'Marketing', 'Design', 'Finance', 'Healthcare', 'Engineering', 'Career Development']
+  // QA: show a wider curated topic catalogue, not arbitrary free text.
+  const topics = TOPICS
   return (
     <div className="max-w-[600px] mx-auto">
       <div className="mb-8">
@@ -935,7 +956,7 @@ function InterestsStep({ data, updateData, onNext, onBack, onSkip }: ProfileStep
         We&apos;ll help you discover relevant content
       </p>
       <input aria-label="Search topics" placeholder="Search topics" className="w-full border rounded p-2 mb-3" value={query} onChange={e => setQuery(e.target.value)} />
-      <div className="flex flex-wrap gap-2">{topics.filter(t => t.toLowerCase().includes(query.toLowerCase())).map(topic => { const selected = (data.interests || []).includes(topic); return <button key={topic} aria-pressed={selected} className={`border rounded-full px-4 py-2 ${selected ? 'bg-blue-100 border-blue-700' : 'border-gray-300'}`} onClick={() => updateData({ interests: selected ? (data.interests || []).filter(t => t !== topic) : [...(data.interests || []), topic] })}>{selected ? '✓' : '+'} {topic}</button> })}</div>
+      <p className="text-sm mb-2">Selected: {(data.interests || []).join(", ") || "None"} (max 25)</p><div className="flex flex-wrap gap-2">{topics.filter(t => t.toLowerCase().includes(query.toLowerCase())).map(topic => { const selected = (data.interests || []).includes(topic); return <button key={topic} aria-pressed={selected} className={`border rounded-full px-4 py-2 ${selected ? 'bg-blue-100 border-blue-700' : 'border-gray-300'}`} disabled={!selected && (data.interests || []).length >= 25} onClick={() => updateData({ interests: selected ? (data.interests || []).filter(t => t !== topic) : [...(data.interests || []), topic] })}>{selected ? '✓' : '+'} {topic}</button> })}</div>
 
       <div className="flex gap-3 mt-8">
         <button
@@ -1007,6 +1028,7 @@ function CompleteStep({ data }: { data: Partial<OnboardingData> }) {
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
 
+  // QA remediation (finish): onboarding form actions, validation and saved profile data.
   async function finish() {
     if (saving) return
     setSaving(true)

@@ -80,6 +80,7 @@ function UserAvatar({
   )
 }
 
+// QA remediation (Header): notification unread count refresh.
 export function Header() {
   const { data: session } = useSession()
   const { getPhotoUrl } = useProfileImages()

@@ -1,3 +1,4 @@
+// QA remediation: recognized skills, duplicate handling and persistence.
 import { knownSkill } from '@/lib/profile-catalog'
 /**
  * GET  /api/skills/me  — list all skills for the current user
@@ -42,6 +43,7 @@ export async function GET(req: NextRequest) {
   }
 }
 
+// QA remediation (POST): recognized skills, duplicate handling and persistence.
 export async function POST(req: NextRequest) {
   const session = await auth()
   if (!session?.user?.id) {

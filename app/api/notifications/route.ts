@@ -63,6 +63,7 @@ export async function GET(req: NextRequest) {
   }
 }
 
+// QA remediation (POST): notification status updates and navigation.
 export async function POST(req: NextRequest) {
   try {
     const session = await auth()

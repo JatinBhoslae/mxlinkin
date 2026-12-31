@@ -1,5 +1,7 @@
 'use client'
 
+// QA remediation: accepted collaborator display.
+import { PostCollaborators } from '@/components/PostCollaborators'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -99,6 +101,7 @@ const REACTION_OPTIONS = [
   { type: 'CURIOUS', label: 'Curious', emoji: '🤔' },
 ] as const
 
+// QA remediation (PostCard): accepted collaborator display.
 export function PostCard({ post, currentUserId, formatTimeAgo, onHide, onDelete }: PostCardProps) {
   const { data: session } = useSession()
   const [reactionCounts, setReactionCounts] = useState<Record<string, number>>(() => {
@@ -1107,6 +1110,7 @@ export function PostCard({ post, currentUserId, formatTimeAgo, onHide, onDelete 
               <Link href={`/profile/${post.author.id}`} className="font-semibold text-slate-900 text-sm hover:text-[#0A66C2] hover:underline block w-fit">
                 {post.author.name}
               </Link>
+              <PostCollaborators postId={post.id} />
               <p className="text-slate-600 text-xs mt-0.5 line-clamp-1">
                 {authorJob ? `${authorJob.title} at ${authorJob.company}` : 'MXLinkin member'}
               </p>

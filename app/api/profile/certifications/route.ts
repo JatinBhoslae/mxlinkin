@@ -1,3 +1,4 @@
+// QA remediation: issue and expiry date validation.
 import { validDateRange } from '@/lib/qa-validation'
 // Certifications API
 import { NextRequest, NextResponse } from 'next/server';
@@ -15,6 +16,7 @@ const certificationSchema = z.object({
   doesNotExpire: z.boolean().optional()
 });
 
+// QA remediation (POST): issue and expiry date validation.
 export async function POST(req: NextRequest) {
   const session = await auth();
   if (!session?.user?.id) {

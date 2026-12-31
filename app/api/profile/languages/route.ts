@@ -1,3 +1,4 @@
+// QA remediation: recognized language names and persistence.
 import { knownLanguage } from '@/lib/profile-catalog'
 // Profile Languages API
 import { NextRequest, NextResponse } from 'next/server';
@@ -10,6 +11,7 @@ const languageSchema = z.object({
   proficiency: z.enum(['ELEMENTARY', 'LIMITED_WORKING', 'PROFESSIONAL_WORKING', 'FULL_PROFESSIONAL', 'NATIVE_BILINGUAL'])
 });
 
+// QA remediation (POST): recognized language names and persistence.
 export async function POST(req: NextRequest) {
   const session = await auth();
   if (!session?.user?.id) {

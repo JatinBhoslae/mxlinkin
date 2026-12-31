@@ -1,9 +1,11 @@
+// QA remediation: education dates and existing-record editing.
 import { validDateRange } from '@/lib/qa-validation'
 import { auth } from '@/lib/api-auth'
 import { prisma } from '@/lib/db'
 import { NextRequest, NextResponse } from 'next/server'
 
 // DELETE /api/profile/education/[educationId] - delete education
+// QA remediation (DELETE): education dates and existing-record editing.
 export async function DELETE(
   req: NextRequest,
   { params }: { params: Promise<{ educationId: string }> },
@@ -53,6 +55,7 @@ export async function DELETE(
 }
 
 // PATCH /api/profile/education/[educationId] - update education
+// QA remediation (PATCH): education dates and existing-record editing.
 export async function PATCH(
   req: NextRequest,
   { params }: { params: Promise<{ educationId: string }> },

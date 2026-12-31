@@ -42,6 +42,7 @@
   --font-mono: var(--font-geist-mono);
 }
 
+/* QA: use a consistent light color scheme to prevent white text on white forms. */
 :root { color-scheme: light; }
 
 body {

@@ -1,8 +1,10 @@
-import { validPhone, validBirthDate, validWebsite } from '@/lib/qa-validation'
+// QA remediation: profile input validation and visibility.
+import { profileFieldErrors } from '@/lib/qa-validation'
 import { auth } from '@/lib/api-auth'
 import { prisma } from '@/lib/db'
 import { NextRequest, NextResponse } from 'next/server'
 
+// QA remediation (PUT): profile input validation and visibility.
 export async function PUT(req: NextRequest) {
   try {
     const session = await auth()
@@ -41,7 +43,8 @@ export async function PUT(req: NextRequest) {
       customUrl,
     } = body
 
-    if (!validPhone(contactPhone) || !validBirthDate(birthday) || !validWebsite(website)) return NextResponse.json({ error: 'Invalid phone number, birthday or website URL.' }, { status: 400 })
+    const fieldErrors = profileFieldErrors({ contactPhone, birthday, website })
+    if (Object.keys(fieldErrors).length) return NextResponse.json({ error: Object.values(fieldErrors)[0], fieldErrors }, { status: 400 })
     // If custom URL was changed, verify uniqueness
     if (customUrl) {
       const existingCustomUrl = await prisma.profile.findFirst({
@@ -85,7 +88,7 @@ export async function PUT(req: NextRequest) {
               state: state ?? existingProfile.state,
               country: country ?? existingProfile.country,
               zipCode: zipCode ?? existingProfile.zipCode,
-              birthday: birthday ? new Date(birthday) : existingProfile.birthday,
+              birthday: birthday === undefined ? existingProfile.birthday : birthday ? new Date(birthday) : null,
               services: Array.isArray(services) ? services : existingProfile.services,
               photoUrl: photoUrl ?? existingProfile.photoUrl,
               bannerKey: bannerKey ?? existingProfile.bannerKey,

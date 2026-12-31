@@ -1,4 +1,6 @@
 'use client'
+// QA remediation: profile validation feedback and suggestions.
+import { profileFieldErrors } from '@/lib/qa-validation'
 import { ProfileSuggestions } from '@/components/ProfileSuggestions'
 
 import { useEffect, useState } from 'react'
@@ -39,6 +41,7 @@ interface EditProfileData {
   openToWorkLocations: string[]
 }
 
+// QA remediation (ProfileEditClient): profile validation feedback and suggestions.
 export default function ProfileEditClient() {
   const router = useRouter()
   const { update: updateSession, data: session } = useSession()
@@ -46,6 +49,7 @@ export default function ProfileEditClient() {
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [fieldErrors, setFieldErrors] = useState<Record<string,string>>({})
   const [imagePreview, setImagePreview] = useState<string | null>(null)
   const [bannerPreview, setBannerPreview] = useState<string | null>(null)
   const [uploadingPhoto, setUploadingPhoto] = useState(false)
@@ -225,7 +229,17 @@ export default function ProfileEditClient() {
     }
   }
 
+  // QA: show actionable field errors inline and move focus to the first invalid field.
+  const revealErrors = (errors: Record<string,string>) => {
+    setFieldErrors(errors)
+    requestAnimationFrame(() => { const input = document.getElementsByName(Object.keys(errors)[0])[0]; input?.scrollIntoView({block:"center"}); input?.focus() })
+  }
+  // QA remediation (handleSave): profile validation feedback and suggestions.
   const handleSave = async () => {
+    const errors = profileFieldErrors(formData)
+    setFieldErrors({})
+    setError(null)
+    if (Object.keys(errors).length) { revealErrors(errors); return }
     try {
       setSaving(true)
       setError(null)
@@ -263,6 +277,7 @@ export default function ProfileEditClient() {
 
       if (!profileResponse.ok) {
         const data = await profileResponse.json()
+        if (data.fieldErrors) { revealErrors(data.fieldErrors); return }
         throw new Error(data.error || 'Failed to save profile')
       }
 
@@ -291,6 +306,7 @@ export default function ProfileEditClient() {
       router.push('/profile')
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to save profile')
+      window.scrollTo({top:0,behavior:'smooth'})
     } finally {
       setSaving(false)
     }
@@ -521,11 +537,14 @@ export default function ProfileEditClient() {
                   <input
                     type="url"
                     name="website"
+                    aria-invalid={Boolean(fieldErrors.website)}
+                    aria-describedby="website-error"
                     value={formData.website}
                     onChange={handleInputChange}
                     className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-700 focus:border-transparent"
                     placeholder="https://yourwebsite.com"
                   />
+                  {fieldErrors.website && <p id="website-error" role="alert" className="text-red-700 text-sm mt-1">{fieldErrors.website}</p>}
                 </div>
               </div>
 
@@ -550,11 +569,14 @@ export default function ProfileEditClient() {
                   <input
                     type="tel"
                     name="contactPhone"
+                    aria-invalid={Boolean(fieldErrors.contactPhone)}
+                    aria-describedby="contactPhone-error"
                     value={formData.contactPhone}
                     onChange={handleInputChange}
                     className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-700 focus:border-transparent"
                     placeholder="+1 (555) 123-4567"
                   />
+                  {fieldErrors.contactPhone && <p id="contactPhone-error" role="alert" className="text-red-700 text-sm mt-1">{fieldErrors.contactPhone}</p>}
                 </div>
               </div>
 
@@ -579,10 +601,13 @@ export default function ProfileEditClient() {
                   <input
                     type="date"
                     name="birthday"
+                    aria-invalid={Boolean(fieldErrors.birthday)}
+                    aria-describedby="birthday-error"
                     value={formData.birthday}
                     onChange={handleInputChange}
                     className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-700 focus:border-transparent"
                   />
+                  {fieldErrors.birthday && <p id="birthday-error" role="alert" className="text-red-700 text-sm mt-1">{fieldErrors.birthday}</p>}
                 </div>
               </div>
 

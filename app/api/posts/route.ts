@@ -67,6 +67,7 @@ export async function GET(req: NextRequest) {
   }
 }
 
+// QA remediation (POST): post creation and collaborator consent.
 export async function POST(req: NextRequest) {
   try {
     const session = await auth()
@@ -78,7 +79,7 @@ export async function POST(req: NextRequest) {
       )
     }
 
-    const { content, image, visibility, media } = await req.json()
+    const { content, image, visibility, media, collaboratorIds } = await req.json()
 
     if (!content || typeof content !== 'string' || !content.trim()) {
       return NextResponse.json(
@@ -100,6 +101,15 @@ export async function POST(req: NextRequest) {
       )
     }
 
+    // QA: collaborators must be active accepted connections; only public personal posts are supported.
+    const inviteIds: string[] = Array.isArray(collaboratorIds) ? [...new Set<string>(collaboratorIds)] : []
+    if (inviteIds.length > 5 || inviteIds.some(id=>typeof id !== 'string' || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id) || id === user.id) || (inviteIds.length && (visibility || 'PUBLIC') !== 'PUBLIC')) return NextResponse.json({error:'Select up to five connected collaborators for a public post.'},{status:400})
+    if (inviteIds.length) {
+      const edges = await prisma.connection.findMany({where:{status:'ACCEPTED',OR:[{fromUserId:user.id,toUserId:{in:inviteIds}},{toUserId:user.id,fromUserId:{in:inviteIds}}]},select:{fromUserId:true,toUserId:true}})
+      const allowed = new Set(edges.map(e=>e.fromUserId===user.id?e.toUserId:e.fromUserId))
+      const active = await prisma.user.count({where:{id:{in:inviteIds},status:'ACTIVE'}})
+      if (active!==inviteIds.length || inviteIds.some(id=>!allowed.has(id))) return NextResponse.json({error:'One or more collaborators are no longer available.'},{status:400})
+    }
     const mediaFromPayload = Array.isArray(media)
       ? media
           .filter((item) => item && typeof item === 'object' && typeof item.url === 'string' && item.url.length > 0)
@@ -124,6 +134,7 @@ export async function POST(req: NextRequest) {
       data: {
         authorId: user.id,
         content: content.trim(),
+        collaborations: inviteIds.length ? { create: inviteIds.map(userId=>({userId})) } : undefined,
         visibility: (typeof visibility === 'string' ? visibility.toUpperCase() : 'PUBLIC') as 'PUBLIC' | 'CONNECTIONS' | 'PRIVATE',
         media: mediaFromPayload.length > 0
           ? {
@@ -133,7 +144,7 @@ export async function POST(req: NextRequest) {
       },
       include: {
         author: {
-          include: {
+          select: { id:true,name:true,image:true,
             profile: {
               include: {
                 experiences: {

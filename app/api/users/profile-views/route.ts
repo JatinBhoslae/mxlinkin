@@ -12,7 +12,7 @@ export async function POST(req: NextRequest) {
         { status: 401 })
     }
 
-    const { profileId, viewerId, source, isAnonymous } = await req.json()
+    const { profileId, source, isAnonymous } = await req.json()
 
     if (!profileId) {
       return NextResponse.json(
@@ -20,11 +20,13 @@ export async function POST(req: NextRequest) {
         { status: 400 })
     }
 
+    // QA: use the authenticated viewer identity and honor the private-view preference.
+    const preference = await prisma.privacySettings.findUnique({where:{userId:session.user.id},select:{showProfileViewers:true}})
     // Create profile view
     const view = await prisma.profileView.create({
       data: {
         profileId,
-        viewerId: isAnonymous ? null : (viewerId || session.user.id),
+        viewerId: isAnonymous || preference?.showProfileViewers === false ? null : session.user.id,
         source: source || 'direct'
       }
     })

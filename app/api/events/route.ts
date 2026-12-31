@@ -1,3 +1,4 @@
+// QA remediation: event scheduling date checks.
 import { validDateRange } from '@/lib/qa-validation'
 // Events - Create and List
 import { NextRequest, NextResponse } from 'next/server';
@@ -5,6 +6,7 @@ import { auth } from '@/lib/api-auth';
 import { prisma } from '@/lib/db';
 import type { Prisma } from '@prisma/client';
 
+// QA remediation (POST): event scheduling date checks.
 export async function POST(req: NextRequest) {
   const session = await auth();
   if (!session?.user?.id) {

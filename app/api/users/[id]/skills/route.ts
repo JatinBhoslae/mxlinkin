@@ -1,3 +1,4 @@
+// QA remediation: recognized skills, duplicate handling and persistence.
 import { knownSkill } from '@/lib/profile-catalog'
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/db'
@@ -38,6 +39,7 @@ export async function GET(
   }
 }
 
+// QA remediation (POST): recognized skills, duplicate handling and persistence.
 export async function POST(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> },

@@ -1,4 +1,6 @@
 'use client'
+// QA remediation: profile connection count, Resources, editing and Activity composer.
+import { CreatePostModal } from '@/components/CreatePostModal'
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
 import { useEffect, useMemo, useState } from 'react'
@@ -311,8 +313,11 @@ function getDemoProfile(userId: string) {
   return demoProfiles[userId] ?? null
 }
 
+// QA remediation (ProfileClient): profile connection count, Resources, editing and Activity composer.
 export default function ProfileClient({ userId, currentUser }: ProfileClientProps) {
   const router = useRouter()
+  const [showPostComposer, setShowPostComposer] = useState(false)
+  const [activityRevision,setActivityRevision]=useState(0)
   const { getPhotoUrl, getBannerUrl } = useProfileImages()
   const [profile, setProfile] = useState<ProfileData | null>(null)
   const [loading, setLoading] = useState(true)
@@ -416,7 +421,7 @@ export default function ProfileClient({ userId, currentUser }: ProfileClientProp
     }
 
     void fetchUserActivities()
-  }, [userId, activeActivityTab])
+  }, [userId, activeActivityTab, activityRevision])
 
   const handleRecordAdded = async () => {
     try {
@@ -586,9 +591,9 @@ export default function ProfileClient({ userId, currentUser }: ProfileClientProp
         {/* Center/Main Column: Main Profile Content (Wider, Primary Focus) */}
         <div className="lg:col-span-8 space-y-4 sm:space-y-6 min-w-0">
           {/* 1. Profile Header Card */}
-          <section className="bg-white rounded-xl border border-gray-200 shadow-xs overflow-hidden">
+          <section className="bg-white rounded-xl border border-gray-200 shadow-xs">
             {/* Banner */}
-            <div className="h-44 sm:h-52 w-full bg-gradient-to-r from-[#004182] via-[#0a66c2] to-[#3880c9] relative overflow-hidden">
+            <div className="h-44 sm:h-52 w-full rounded-t-xl bg-gradient-to-r from-[#004182] via-[#0a66c2] to-[#3880c9] relative overflow-hidden">
               {bannerSrc ? (
                 <Image
                   src={bannerSrc}
@@ -923,7 +928,7 @@ export default function ProfileClient({ userId, currentUser }: ProfileClientProp
                 <div>
                   <h2 className="text-xl font-bold text-gray-900">Activity</h2>
                 </div>
-                {isOwnProfile && <Link href="/feed/compose" className="rounded-full border border-[#0a66c2] px-3 py-2 text-sm font-semibold text-[#0a66c2]">Create a post</Link>}
+                {isOwnProfile && <button onClick={() => setShowPostComposer(true)} className="rounded-full border border-[#0a66c2] px-3 py-2 text-sm font-semibold text-[#0a66c2]">Create a post</button>}
                 {/* Dedicated Show All Page exists */}
                 {isOwnProfile ? (
                   <Link
@@ -1832,6 +1837,8 @@ export default function ProfileClient({ userId, currentUser }: ProfileClientProp
         </aside>
       </div>
 
+      {/* QA: use the same composer as Feed, including media and draft controls. */}
+      {isOwnProfile && <CreatePostModal isOpen={showPostComposer} onClose={() => setShowPostComposer(false)} userName={displayName} userImage={user.image} onPostCreated={() => { setActiveActivityTab("posts"); setActivityRevision(v=>v+1); void handleRecordAdded(); router.refresh() }} />}
       {/* Add Education Modal */}
       {showAddEducationModal && (
         <AddEducationModal

@@ -1,3 +1,4 @@
+// QA remediation: project date validation.
 import { validDateRange } from '@/lib/qa-validation'
 // Individual Project API
 import { NextRequest, NextResponse } from 'next/server';
@@ -71,6 +72,7 @@ export async function DELETE(
   }
 }
 
+// QA remediation (PATCH): project date validation.
 export async function PATCH(
   req: NextRequest,
   { params }: { params: Promise<{ projectId: string }> },

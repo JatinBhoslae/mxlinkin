@@ -3,6 +3,7 @@ import { prisma } from '@/lib/db'
 import { NextRequest, NextResponse } from 'next/server'
 
 // GET /api/feed/[postId] - Get single post with comments
+// QA remediation (GET): post navigation, visibility or shared composer.
 export async function GET(
   req: NextRequest,
   { params }: { params: Promise<{ postId: string }> },

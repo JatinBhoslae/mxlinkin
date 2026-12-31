@@ -8,6 +8,7 @@ import {
   parseCollaborationMetadata
 } from '@/lib/article-collaboration';
 
+// QA remediation (GET): article submission, suggestions and access to drafts.
 export async function GET(
   req: NextRequest,
   { params }: { params: Promise<{ articleId: string }> },
@@ -50,11 +51,13 @@ export async function GET(
         { status: 404 });
   }
 
+  // QA: unpublished articles are visible only to the author or listed collaborators.
   const metadata = parseCollaborationMetadata(article.tags)
+  if (article.isDraft) { const session = await auth(); const id = session?.user?.id; if (!id || (id !== article.authorId && !metadata.collaboratorIds.includes(id))) return NextResponse.json({ error: "Article not found" }, {status:404}) }
   const collaborators = metadata.collaboratorIds.length
     ? await prisma.user.findMany({
         where: { id: { in: metadata.collaboratorIds } },
-        select: { id: true, name: true, image: true, email: true }
+        select: { id: true, name: true, image: true }
       })
     : []
 

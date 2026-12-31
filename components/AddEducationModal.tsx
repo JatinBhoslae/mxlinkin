@@ -33,6 +33,7 @@ export default function AddEducationModal({
   const [isSaving, setIsSaving] = useState(false);
   const { showToast } = useToast();
 
+  // QA remediation (handleSave): education data entry and date validation.
   const handleSave = async () => {
     if (!formData.school || !formData.degree) {
       showToast('Please fill in school and degree', 'error');

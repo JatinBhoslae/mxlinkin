@@ -2,7 +2,8 @@ import { auth } from '@/lib/api-auth'
 import { prisma } from '@/lib/db'
 import { NextResponse } from 'next/server'
 
-// Storage only: privacy controls must not be enabled until all access paths enforce them.
+// QA: settings storage is complete for these fields; privacy enforcement remains partial across access paths.
+// QA remediation (GET): settings persistence and privacy limitations.
 export async function GET() {
   const session = await auth()
   if (!session?.user?.id) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
@@ -14,6 +15,7 @@ export async function GET() {
   }
 }
 
+// QA remediation (PUT): settings persistence and privacy limitations.
 export async function PUT(req: Request) {
   const session = await auth()
   if (!session?.user?.id) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })

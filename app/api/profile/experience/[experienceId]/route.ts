@@ -1,9 +1,11 @@
+// QA remediation: experience dates, suggestions and existing-record editing.
 import { validDateRange } from '@/lib/qa-validation'
 import { auth } from '@/lib/api-auth'
 import { prisma } from '@/lib/db'
 import { NextRequest, NextResponse } from 'next/server'
 
 // DELETE /api/profile/experience/[experienceId] - delete experience
+// QA remediation (DELETE): experience dates, suggestions and existing-record editing.
 export async function DELETE(
   req: NextRequest,
   { params }: { params: Promise<{ experienceId: string }> },
@@ -53,6 +55,7 @@ export async function DELETE(
 }
 
 // PATCH /api/profile/experience/[experienceId] - update experience
+// QA remediation (PATCH): experience dates, suggestions and existing-record editing.
 export async function PATCH(
   req: NextRequest,
   { params }: { params: Promise<{ experienceId: string }> },

@@ -50,10 +50,12 @@ export async function POST(req: NextRequest) {
       });
     }
 
+    // QA: honor the authenticated viewer’s private-view preference.
+    const preference = await prisma.privacySettings.findUnique({where:{userId:session.user.id},select:{showProfileViewers:true}})
     const created = await prisma.profileView.create({
       data: {
         profileId: targetProfile.id,
-        viewerId: session.user.id,
+        viewerId: preference?.showProfileViewers === false ? null : session.user.id,
         source,
       }
     });

@@ -1,3 +1,4 @@
+// QA remediation: volunteering date validation.
 import { validDateRange } from '@/lib/qa-validation'
 // Volunteer Experience API
 import { NextRequest, NextResponse } from 'next/server';
@@ -15,6 +16,7 @@ const volunteerSchema = z.object({
   description: z.string().optional()
 });
 
+// QA remediation (POST): volunteering date validation.
 export async function POST(req: NextRequest) {
   const session = await auth();
   if (!session?.user?.id) {

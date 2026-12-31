@@ -1,7 +1,10 @@
+// QA remediation: profile input validation and visibility.
+import { viewerPrivacy } from '@/lib/qa-privacy'
 import { auth } from '@/lib/api-auth'
 import { prisma } from '@/lib/db'
 import { NextRequest, NextResponse } from 'next/server'
 
+// QA remediation (GET): profile input validation and visibility.
 export async function GET(
   req: NextRequest,
   { params }: { params: Promise<{ userId: string }> }
@@ -20,6 +23,9 @@ export async function GET(
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
+    // QA: reject restricted profiles before retrieving personal fields.
+    const access = await viewerPrivacy(userId,currentUserId)
+    if (!access.canView) return NextResponse.json({error:"This profile is restricted."},{status:403})
     // Fetch user profile with all related data
     const profile = await prisma.profile.findFirst({
       where: { userId },
@@ -81,8 +87,8 @@ export async function GET(
 
     const isOwnProfile = Boolean(currentUserId) && userId === currentUserId
 
-    const privacy = await prisma.privacySettings.findUnique({ where: { userId }, select: { showConnectionsToOthers: true } })
-    const connectionCount = isOwnProfile || privacy?.showConnectionsToOthers !== false ? await prisma.connection.count({ where: { status: 'ACCEPTED', OR: [{ fromUserId: userId }, { toUserId: userId }] } }) : null
+    const privacy = access.settings
+    const connectionCount = isOwnProfile || (privacy?.showConnectionsToOthers !== false && access.allows(access.extra.connectionsVisibility)) ? await prisma.connection.count({ where: { status: 'ACCEPTED', OR: [{ fromUserId: userId }, { toUserId: userId }] } }) : null
 
     if (!profile) {
       // Return basic user info if profile doesn't exist yet
@@ -106,6 +112,7 @@ export async function GET(
       return NextResponse.json({
         user: {
           ...user,
+          image: access.allows(access.extra.photoVisibility) ? user.image : null,
           email: isOwnProfile ? (session?.user?.email || null) : null,
         },
         profile: null,
@@ -202,7 +209,8 @@ export async function GET(
     return NextResponse.json({
       user: {
         ...profile.user,
-        email: isOwnProfile ? (session?.user?.email || null) : (profile.contactEmail || null),
+        image: access.allows(access.extra.photoVisibility) ? profile.user.image : null,
+        email: isOwnProfile ? (session?.user?.email || null) : (access.allows(access.extra.emailVisibility) ? profile.contactEmail || null : null),
       },
       profile: {
         id: profile.id,
@@ -210,22 +218,22 @@ export async function GET(
         pronouns: profile.pronouns,
         bio: profile.bio,
         about: profile.about,
-        location: profile.location,
+        location: access.allows(access.extra.locationVisibility) ? profile.location : null,
         industry: profile.industry,
         currentPosition: profile.currentPosition,
         company: profile.company,
         website: profile.website,
-        contactEmail: profile.contactEmail,
-        contactPhone: profile.contactPhone,
+        contactEmail: access.allows(access.extra.emailVisibility) ? profile.contactEmail : null,
+        contactPhone: access.allows(access.extra.phoneVisibility) ? profile.contactPhone : null,
         instantMessaging: profile.instantMessaging,
-        address: profile.address,
-        city: profile.city,
-        state: profile.state,
-        country: profile.country,
-        zipCode: profile.zipCode,
-        birthday: profile.birthday,
+        address: access.allows(access.extra.locationVisibility) ? profile.address : null,
+        city: access.allows(access.extra.locationVisibility) ? profile.city : null,
+        state: access.allows(access.extra.locationVisibility) ? profile.state : null,
+        country: access.allows(access.extra.locationVisibility) ? profile.country : null,
+        zipCode: access.allows(access.extra.locationVisibility) ? profile.zipCode : null,
+        birthday: access.allows(access.extra.birthdayVisibility) ? profile.birthday : null,
         services: profile.services,
-        photoUrl: profile.user.image || profile.photoUrl,
+        photoUrl: access.allows(access.extra.photoVisibility) ? profile.user.image || profile.photoUrl : null,
         bannerKey: profile.bannerKey,
         customUrl: profile.customUrl,
         openToWork: profile.openToWork,
@@ -235,7 +243,7 @@ export async function GET(
         openToWorkLocations: profile.openToWorkLocations,
       },
       educations: profile.educations,
-      experiences: profile.experiences,
+      experiences: access.allows(access.extra.experienceVisibility) ? profile.experiences : [],
       skills: profile.skills,
       certifications: profile.certifications,
       volunteers: profile.volunteers,

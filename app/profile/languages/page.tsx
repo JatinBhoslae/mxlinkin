@@ -1,4 +1,5 @@
 'use client'
+// QA remediation: recognized language names and persistence.
 import { LANGUAGES } from '@/lib/profile-catalog'
 
 export const dynamic = 'force-dynamic'
@@ -23,6 +24,7 @@ const proficiencyLevels = [
   { value: 'NATIVE_BILINGUAL', label: 'Native or Bilingual' }
 ]
 
+// QA remediation (LanguagesPage): recognized language names and persistence.
 export default function LanguagesPage() {
   const { data: session } = useSession()
   const router = useRouter()

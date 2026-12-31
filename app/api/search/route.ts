@@ -1,8 +1,11 @@
+// QA remediation: profile discovery and visibility preferences.
+import { viewerPrivacy } from '@/lib/qa-privacy'
 import { auth } from "@/lib/api-auth";
 import { prisma } from "@/lib/db";
 import { NextRequest, NextResponse } from "next/server";
 
 // GET /api/search - Global search across all content types
+// QA remediation (GET): profile discovery and visibility preferences.
 export async function GET(req: NextRequest) {
   try {
     const { searchParams } = new URL(req.url);
@@ -23,6 +26,7 @@ export async function GET(req: NextRequest) {
     };
 
     const searchTerm = q.trim();
+    const viewer = (await auth())?.user?.id;
 
     // Search People
     if (!type || type === "all" || type === "people") {
@@ -30,7 +34,6 @@ export async function GET(req: NextRequest) {
         where: {
           OR: [
             { name: { contains: searchTerm, mode: "insensitive" } },
-            { email: { contains: searchTerm, mode: "insensitive" } },
             {
               profile: {
                 headline: { contains: searchTerm, mode: "insensitive" }
@@ -51,14 +54,9 @@ export async function GET(req: NextRequest) {
         take: limit
       });
 
-      results.results.people = people.map((user) => ({
-        id: user.id,
-        name: user.name,
-        email: user.email,
-        image: user.image,
-        headline: user.profile?.headline,
-        location: user.profile?.location
-      }));
+      // QA: filter restricted people and redact private profile fields from search results.
+      const accessible = await Promise.all(people.map(async user => { const access = await viewerPrivacy(user.id,viewer); return access.canView && (access.own || access.settings?.appearsInSearch !== false) ? {id:user.id,name:user.name,image:access.allows(access.extra.photoVisibility)?user.image:null,headline:user.profile?.headline,location:access.allows(access.extra.locationVisibility)?user.profile?.location:null}:null }))
+      results.results.people = accessible.filter(Boolean);
     }
 
     // Search Jobs

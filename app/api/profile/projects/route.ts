@@ -1,3 +1,4 @@
+// QA remediation: project date validation.
 import { validDateRange } from '@/lib/qa-validation'
 // Projects API
 import { NextRequest, NextResponse } from 'next/server';
@@ -15,6 +16,7 @@ const projectSchema = z.object({
   associatedWith: z.string().optional()
 });
 
+// QA remediation (POST): project date validation.
 export async function POST(req: NextRequest) {
   const session = await auth();
   if (!session?.user?.id) {
