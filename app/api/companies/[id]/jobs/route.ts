@@ -7,7 +7,8 @@ export async function GET(
 ) {
   const { id } = await params;
   const jobs = await prisma.companyJob.findMany({
-    where: { companyId: id },
+    where: { companyId: id, status: 'OPEN' },
+    include: { _count: { select: { applications: true } } },
     orderBy: { createdAt: 'desc' },
     take: 100,
   });

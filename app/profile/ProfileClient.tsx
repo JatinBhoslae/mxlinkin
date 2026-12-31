@@ -33,6 +33,7 @@ import { PostCard } from '@/components/PostCard'
 import { useProfileImages } from '@/contexts/ProfileImagesContext'
 
 interface ProfileData {
+  connectionCount?: number | null
   user: {
     id: string
     name: string | null
@@ -690,6 +691,7 @@ export default function ProfileClient({ userId, currentUser }: ProfileClientProp
                   )}
                 </div>
 
+                {typeof profile.connectionCount === 'number' && <div className="mt-2 text-sm font-semibold text-[#0a66c2]">{isOwnProfile ? <Link href="/network">{profile.connectionCount >= 500 ? '500+' : profile.connectionCount} connections</Link> : <span>{profile.connectionCount >= 500 ? '500+' : profile.connectionCount} connections</span>}</div>}
                 {/* Open to Work Badge */}
                 {profileData?.openToWork && (
                   <div className="mt-4 rounded-xl bg-blue-50/70 border border-blue-200/60 p-3 sm:p-4">
@@ -724,12 +726,7 @@ export default function ProfileClient({ userId, currentUser }: ProfileClientProp
                       >
                         Add section
                       </Link>
-                      <button
-                        className="inline-flex h-9 items-center justify-center rounded-full border border-gray-400 px-4 text-sm font-semibold text-gray-700 transition hover:bg-gray-100"
-                        aria-label="More actions"
-                      >
-                        More
-                      </button>
+                      <details className="relative"><summary className="cursor-pointer list-none inline-flex h-9 items-center rounded-full border border-gray-400 px-4 text-sm font-semibold">Resources</summary><div className="absolute z-30 mt-1 w-48 rounded-lg bg-white border shadow p-2 space-y-2"><Link className="block p-1" href="/profile/saved">Saved items</Link><Link className="block p-1" href="/profile/activity">Activity</Link><button className="block p-1" onClick={() => window.print()}>Print / Save as PDF</button><button className="block p-1" onClick={() => void navigator.clipboard.writeText(window.location.href)}>Copy profile link</button></div></details>
                     </>
                   ) : (
                     <>
@@ -926,6 +923,7 @@ export default function ProfileClient({ userId, currentUser }: ProfileClientProp
                 <div>
                   <h2 className="text-xl font-bold text-gray-900">Activity</h2>
                 </div>
+                {isOwnProfile && <Link href="/feed/compose" className="rounded-full border border-[#0a66c2] px-3 py-2 text-sm font-semibold text-[#0a66c2]">Create a post</Link>}
                 {/* Dedicated Show All Page exists */}
                 {isOwnProfile ? (
                   <Link

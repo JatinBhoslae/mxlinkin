@@ -165,7 +165,9 @@ export function Header() {
 
     void fetchUnreadCount()
     const interval = setInterval(() => void fetchUnreadCount(), 60000)
-    return () => clearInterval(interval)
+    const refresh = () => void fetchUnreadCount()
+    window.addEventListener('notifications:changed', refresh)
+    return () => { clearInterval(interval); window.removeEventListener('notifications:changed', refresh) }
   }, [session?.user?.id])
 
   const isHomeActive = pathname === '/feed' || pathname === '/'

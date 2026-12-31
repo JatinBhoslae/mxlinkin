@@ -2,6 +2,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
 import { useState } from 'react';
+import { ProfileSuggestions } from '@/components/ProfileSuggestions';
 import { Modal } from '@/components/ui/Modal';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
@@ -54,7 +55,7 @@ export default function AddExperienceModal({
 
       if (!res.ok) {
         const error = await res.json();
-        throw new Error(error.message || 'Failed to save');
+        throw new Error(error.error || error.message || 'Failed to save');
       }
 
       showToast('Experience added!', 'success');
@@ -84,25 +85,28 @@ export default function AddExperienceModal({
     >
       <div className="space-y-4">
         <Input
-          label="Job Title *"
+          label="Job Title *" list="add-title"
           value={formData.title}
           onChange={(e) => setFormData({ ...formData, title: e.target.value })}
           placeholder="e.g., Software Engineer"
         />
+        <ProfileSuggestions kind="title" id="add-title" query={formData.title} />
 
         <Input
-          label="Company *"
+          label="Company *" list="add-company"
           value={formData.company}
           onChange={(e) => setFormData({ ...formData, company: e.target.value })}
           placeholder="e.g., Tech Corp"
         />
+        <ProfileSuggestions kind="company" id="add-company" query={formData.company} />
 
         <Input
-          label="Location"
+          label="Location" list="add-location"
           value={formData.location}
           onChange={(e) => setFormData({ ...formData, location: e.target.value })}
           placeholder="e.g., New York, NY"
         />
+        <ProfileSuggestions kind="location" id="add-location" query={formData.location} />
 
         <div className="grid grid-cols-2 gap-4">
           <Input

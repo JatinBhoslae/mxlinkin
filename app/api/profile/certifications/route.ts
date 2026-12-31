@@ -1,3 +1,4 @@
+import { validDateRange } from '@/lib/qa-validation'
 // Certifications API
 import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@/lib/api-auth';
@@ -38,13 +39,14 @@ export async function POST(req: NextRequest) {
         { status: 404 });
     }
 
+    if (!validDateRange(validated.issueDate, validated.doesNotExpire ? null : validated.expirationDate)) return NextResponse.json({ error: 'End date cannot be earlier than start date, and dates must be valid.' }, { status: 400 })
     const certification = await prisma.profileCertification.create({
       data: {
         profileId: profile.id,
         name: validated.name,
         issuingOrganization: validated.issuingOrganization,
         issueDate: validated.issueDate ? new Date(validated.issueDate) : null,
-        expirationDate: validated.expirationDate ? new Date(validated.expirationDate) : null,
+        expirationDate: !validated.doesNotExpire && validated.expirationDate ? new Date(validated.expirationDate) : null,
         credentialId: validated.credentialId || null,
         credentialUrl: validated.credentialUrl || null,
         doesNotExpire: validated.doesNotExpire || false

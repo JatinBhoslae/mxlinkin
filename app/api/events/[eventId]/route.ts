@@ -1,3 +1,4 @@
+import { validDateRange } from '@/lib/qa-validation'
 // Event Details, Update, Delete
 import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@/lib/api-auth';
@@ -88,6 +89,7 @@ export async function PATCH(
         { status: 403 });
   }
 
+  if (!validDateRange(updates.startDate ?? event.startTime, updates.endDate ?? event.endTime, true) || (updates.startDate && Date.parse(updates.startDate) <= Date.now())) return NextResponse.json({ error: 'Choose a valid start and end time.' }, { status: 400 });
   const updated = await prisma.event.update({
     where: { id: eventId },
     data: {

@@ -1,3 +1,4 @@
+import { knownLanguage } from '@/lib/profile-catalog'
 // Delete/Update Language
 import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@/lib/api-auth';
@@ -5,7 +6,7 @@ import { prisma } from '@/lib/db';
 import { z } from 'zod';
 
 const updateLanguageSchema = z.object({
-  language: z.string().min(1, 'Language is required').optional(),
+  language: z.string().trim().min(1, 'Language is required').max(100).refine(v => Boolean(knownLanguage(v)), 'Choose a recognized language').transform(v => knownLanguage(v)!).optional(),
   proficiency: z.enum(['ELEMENTARY', 'LIMITED_WORKING', 'PROFESSIONAL_WORKING', 'FULL_PROFESSIONAL', 'NATIVE_BILINGUAL']).optional()
 });
 
@@ -88,6 +89,7 @@ export async function PATCH(
         { status: 403 });
     }
 
+    if (validated.language && await prisma.profileLanguage.findFirst({ where: { id: { not: languageId }, userId: session.user.id, language: { equals: validated.language, mode: 'insensitive' } } })) return NextResponse.json({ error: 'Language already added' }, { status: 409 });
     const updated = await prisma.profileLanguage.update({
       where: { id: languageId },
 

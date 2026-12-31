@@ -1,5 +1,7 @@
 'use client'
 
+import { uploadCompanyImage } from '@/lib/company-image-upload'
+
 export const dynamic = 'force-dynamic'
 /* eslint-disable @next/next/no-img-element */
 
@@ -432,89 +434,15 @@ export default function CompanyPage({ params }: CompanyPageProps) {
     }
   }
 
-  // Mock posts
-  const mockPosts = [
-    {
-      id: '1',
-      author: {
-        id: company.id,
-        name: company.name,
-        headline: company.tagline,
-        image: company.logo
-      },
-      content: `${company.name} is building what's next in ${company.industry.toLowerCase()}. Follow along for company news, product updates, and opportunities to join our team.`,
-      image: undefined,
-      createdAt: '2024-01-15T10:30:00Z',
-      likeCount: 342,
-      commentCount: 28,
-      shareCount: 15,
-      isLiked: false
-    },
-    {
-      id: '2',
-      author: {
-        id: company.id,
-        name: company.name,
-        headline: company.tagline,
-        image: company.logo
-      },
-      content: `We're growing at ${company.name}. Explore current opportunities and learn more about the work our team is doing.`,
-      image: undefined,
-      createdAt: '2024-01-14T14:20:00Z',
-      likeCount: 189,
-      commentCount: 12,
-      shareCount: 8,
-      isLiked: false
-    }
-  ]
-
-  // Mock jobs
-  const mockJobs = [
-    {
-      id: '1',
-      title: 'Senior Full Stack Engineer',
-      company: {
-        id: company.id,
-        name: company.name,
-        logo: company.logo
-      },
-      location: 'San Francisco, CA',
-      employmentType: 'FULL_TIME' as const,
-      jobType: 'HYBRID' as const,
-      salary: '$140,000 - $180,000/year',
-      postedAt: '2024-01-10T09:00:00Z',
-      applicantCount: 87
-    },
-    {
-      id: '2',
-      title: 'Product Manager',
-      company: {
-        id: company.id,
-        name: company.name,
-        logo: company.logo
-      },
-      location: 'New York, NY',
-      employmentType: 'FULL_TIME' as const,
-      jobType: 'REMOTE' as const,
-      salary: '$120,000 - $160,000/year',
-      postedAt: '2024-01-12T11:00:00Z',
-      applicantCount: 124
-    }, {
-      id: '3',
-      title: 'UX Designer',
-      company: {
-        id: company.id,
-        name: company.name,
-        logo: company.logo
-      },
-      location: 'Austin, TX',
-      employmentType: 'FULL_TIME' as const,
-      jobType: 'HYBRID' as const,
-      salary: '$100,000 - $130,000/year',
-      postedAt: '2024-01-08T13:30:00Z',
-      applicantCount: 62
-    }
-  ]
+  const [companyJobs, setCompanyJobs] = useState<Array<{ id: string; title: string; location: string | null; employmentType: string; jobType: string; _count?: { applications: number } }>>([])
+  const [jobsError, setJobsError] = useState('')
+  useEffect(() => {
+    let cancelled = false
+    setCompanyJobs([]); setJobsError('')
+    if (selectedCompany) return
+    fetch(`/api/companies/${encodeURIComponent(companyId)}/jobs`).then(async res => { if (!res.ok) throw new Error('Unable to load jobs'); return res.json() }).then(data => { if (!cancelled) setCompanyJobs(data) }).catch(() => { if (!cancelled) setJobsError('Unable to load jobs') })
+    return () => { cancelled = true }
+  }, [companyId, selectedCompany])
 
   const handleFollow = async () => {
     if (isUpdatingFollow) return
@@ -552,51 +480,18 @@ export default function CompanyPage({ params }: CompanyPageProps) {
     }
   }
 
-  const employees = useMemo(() => [
-    {
-      id: '101',
-      name: 'Sarah Johnson',
-      headline: 'Director of Product',
-      location: 'San Francisco, CA',
-      mutualConnections: 12,
-      isConnected: false
-    }, {
-      id: '102',
-      name: 'Michael Chen',
-      headline: 'Senior Staff Engineer',
-      location: 'Remote',
-      mutualConnections: 8,
-      isConnected: true
-    }, {
-      id: '103',
-      name: 'Emily Rodriguez',
-      headline: 'Product Marketing Manager',
-      location: 'New York, NY',
-      mutualConnections: 5,
-      isConnected: false
-    }, {
-      id: '104',
-      name: 'David Kim',
-      headline: 'Data Science Lead',
-      location: 'Austin, TX',
-      mutualConnections: 9,
-      isConnected: false
-    }, {
-      id: '105',
-      name: 'Jessica Lee',
-      headline: 'UX Researcher',
-      location: 'San Francisco, CA',
-      mutualConnections: 3,
-      isConnected: true
-    }, {
-      id: '106',
-      name: 'Alex Park',
-      headline: 'Frontend Engineer',
-      location: 'Remote',
-      mutualConnections: 6,
-      isConnected: false
-    }
-  ], [])
+  const [employees, setEmployees] = useState<Array<{ id: string; name: string; headline: string; location: string; image?: string; mutualConnections: number; isConnected: boolean; pending?: boolean }>>([])
+  useEffect(() => {
+    let cancelled = false; setEmployees([])
+    if (selectedCompany) return
+    fetch(`/api/companies/${encodeURIComponent(companyId)}/people`).then(async res => { if (!res.ok) throw new Error('Unable to load people'); return res.json() }).then(data => { if (!cancelled) setEmployees(data) }).catch(() => { if (!cancelled) setEmployees([]) })
+    return () => { cancelled = true }
+  }, [companyId, selectedCompany, session?.user?.id])
+  async function connectEmployee(id: string) {
+    const res = await fetch('/api/network/connect', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ toUserId: id }) })
+    if (!res.ok) { alert((await res.json()).error || 'Unable to connect'); return }
+    setEmployees(prev => prev.map(e => e.id === id ? { ...e, pending: true } : e))
+  }
 
   const filteredEmployees = useMemo(() => {
     if (!peopleQuery) return employees
@@ -806,6 +701,7 @@ export default function CompanyPage({ params }: CompanyPageProps) {
                             onChange={(event) => setEditForm((current) => ({ ...current, [field]: event.target.value }))}
                             className="platform-input mt-1 w-full rounded-md px-3 py-2 text-sm"
                           />
+                          {(field === 'logoUrl' || field === 'bannerUrl') && <input type="file" accept="image/jpeg,image/png,image/gif,image/webp" aria-label={`Upload ${label}`} className="mt-2 text-sm" onChange={async e => { const file = e.target.files?.[0]; if (!file) return; try { const url = await uploadCompanyImage(file); setEditForm(prev => ({ ...prev, [field]: url })) } catch (error) { setCompanyActionError(error instanceof Error ? error.message : 'Upload failed') } }} />}
                         </label>
                       ))}
                       <label className="text-sm font-medium text-gray-700 sm:col-span-2">
@@ -865,15 +761,16 @@ export default function CompanyPage({ params }: CompanyPageProps) {
             <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
               <div className="min-w-0 space-y-4">
               {/* Home Tab */}
-              {activeTab === 'home' && mockPosts.map((post) => (
+              {activeTab === 'home' && companyPosts.length === 0 && !isLoadingCompanyPosts && <p className="bg-white rounded p-4 text-gray-600">{companyPostsError || 'No company posts yet.'}</p>}
+              {activeTab === 'home' && companyPosts.map((post) => (
                 <article key={post.id} className="rounded-lg border border-gray-200 bg-white p-4 sm:p-5">
                   <div className="mb-4 flex items-start gap-3">
                     <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-blue-50 text-[#0a66c2]">
                       <Building2 aria-hidden="true" className="h-7 w-7" />
                     </div>
                     <div>
-                      <p className="font-semibold text-gray-900">{post.author.name}</p>
-                      <p className="text-xs text-gray-600">{post.author.headline}</p>
+                      <p className="font-semibold text-gray-900">{company.name}</p>
+                      <p className="text-xs text-gray-600">{company.tagline}</p>
                       <time dateTime={post.createdAt} className="text-xs text-gray-500">
                         {new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(post.createdAt))}
                       </time>
@@ -881,9 +778,9 @@ export default function CompanyPage({ params }: CompanyPageProps) {
                   </div>
                   <p className="text-sm leading-6 text-gray-800">{post.content}</p>
                   <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-gray-200 pt-3 text-sm text-gray-600">
-                    <span>{post.likeCount} reactions</span>
-                    <span>{post.commentCount} comments</span>
-                    <span>{post.shareCount} reposts</span>
+                    <span>{post.likesCount} reactions</span>
+                    <span>{post.commentsCount} comments</span>
+
                   </div>
                 </article>
               ))}
@@ -1041,17 +938,10 @@ export default function CompanyPage({ params }: CompanyPageProps) {
               {/* Jobs Tab */}
               {activeTab === 'jobs' && (
                 <div className="space-y-4">
-                  {mockJobs.map((job) => (
-                    <JobCard
-                      key={job.id}
-                      id={job.id}
-                      title={job.title}
-                      company={job.company.name}
-                      location={job.location}
-                      type={job.employmentType}
-                      jobType={job.jobType}
-                      applicants={job.applicantCount}
-                    />
+                  {jobsError && <p role="alert">{jobsError}</p>}
+                  {!jobsError && companyJobs.length === 0 && <p className="bg-white rounded p-4">No job openings yet.</p>}
+                  {companyJobs.map((job) => (
+                    <article key={job.id} className="rounded-lg border bg-white p-4"><h3 className="font-semibold text-[#0a66c2]">{job.title}</h3><p className="text-sm">{company.name} · {job.location || 'Not specified'}</p><p className="text-sm text-gray-600">{job.employmentType.replace(/_/g, ' ')} · {job.jobType.replace(/_/g, ' ')} · {job._count?.applications ?? 0} applicants</p></article>
                   ))}
                 </div>
               )}
@@ -1137,9 +1027,9 @@ export default function CompanyPage({ params }: CompanyPageProps) {
                       <ConnectionCard
                         key={employee.id}
                         connection={employee}
-                        onConnect={() => console.log('Connect', employee.id)}
-                        onMessage={() => console.log('Message', employee.id)}
-                        onRemove={() => console.log('Remove', employee.id)}
+                        onConnect={() => { if (!employee.pending) void connectEmployee(employee.id) }}
+                        onMessage={() => router.push(`/messaging?userId=${encodeURIComponent(employee.id)}`)}
+                        
                       />
                     ))}
                   </div>

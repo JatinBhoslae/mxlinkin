@@ -51,6 +51,16 @@ export function CreatePostModal({ isOpen, onClose, userImage, userName, companyI
   useSession()
   const router = useRouter()
   const [content, setContent] = useState('')
+  const [draftAvailable, setDraftAvailable] = useState(false)
+  const [draftError, setDraftError] = useState('')
+  const [draftBusy, setDraftBusy] = useState(false)
+  useEffect(() => {
+    if (!isOpen || companyId) return
+    let cancelled = false
+    fetch('/api/posts/draft', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(data => { if (!cancelled) setDraftAvailable(Boolean(data?.draft)) }).catch(() => {})
+    return () => { cancelled = true }
+  }, [isOpen, companyId])
+
   const [visibility, setVisibility] = useState<Visibility>('PUBLIC')
   const [isVisibilityOpen, setIsVisibilityOpen] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -268,6 +278,15 @@ export function CreatePostModal({ isOpen, onClose, userImage, userName, companyI
     onClose()
   }
 
+  async function saveDraft() {
+    setDraftError(''); setDraftBusy(true)
+    try { const res = await fetch('/api/posts/draft', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content, visibility }) }); if (!res.ok) throw new Error('Unable to save draft'); setDraftAvailable(true); resetAndClose() } catch (e) { setDraftError(e instanceof Error ? e.message : 'Unable to save draft') } finally { setDraftBusy(false) }
+  }
+  async function loadDraft() {
+    if (content.trim() && !confirm('Replace current text with the saved draft?')) return
+    const res = await fetch('/api/posts/draft', { cache: 'no-store' }); const data = await res.json(); if (res.ok && data.draft) { setContent(data.draft.content); setVisibility(data.draft.visibility as Visibility) } else setDraftError('Unable to load draft')
+  }
+  async function deleteDraft() { const res = await fetch('/api/posts/draft', { method: 'DELETE' }); if (res.ok) setDraftAvailable(false); else setDraftError('Unable to delete draft') }
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
 
@@ -427,6 +446,7 @@ export function CreatePostModal({ isOpen, onClose, userImage, userName, companyI
             </button>
           </div>
 
+          {!companyId && <div className="px-4 pb-2 flex gap-3 text-sm text-blue-700">{draftAvailable && <><button type="button" onClick={() => void loadDraft()}>Resume saved draft</button><button type="button" onClick={() => void deleteDraft()}>Delete draft</button></>}{draftError && <p role="alert" className="text-red-700">{draftError}</p>}</div>}
           {/* Scrollable body */}
           <div ref={scrollRef} className="max-h-[calc(100vh-220px)] overflow-y-auto">
             {/* Author row + visibility dropdown */}
@@ -728,6 +748,7 @@ export function CreatePostModal({ isOpen, onClose, userImage, userName, companyI
               )}
             </div>
             <div className="flex items-center gap-3">
+              {!companyId && <button type="button" disabled={draftBusy || !content.trim() || isSubmitting || uploadedMedia.length > 0 || isScheduling} title="Save text and visibility; attachments and schedules are not supported in drafts yet" onClick={() => void saveDraft()} className="text-sm font-semibold text-blue-700 disabled:opacity-50">Save draft</button>}
               {!companyId && <button
                 type="button"
                 onClick={() => setIsScheduling((prev) => !prev)}

@@ -1,3 +1,4 @@
+import { knownSkill } from '@/lib/profile-catalog'
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/db'
 import { auth } from '@/lib/api-auth'
@@ -67,7 +68,10 @@ export async function POST(
       )
     }
 
-    const { name } = await req.json()
+    const name = knownSkill((await req.json()).name)
+    if (!name) return NextResponse.json({ error: 'Choose a recognized skill' }, { status: 400 })
+    const existing = await prisma.skill.findFirst({ where: { profileId: profile.id, name: { equals: name, mode: 'insensitive' } } })
+    if (existing) return NextResponse.json({ skill: existing })
     const skill = await prisma.skill.create({
       data: {
         profileId: profile.id,

@@ -1,3 +1,4 @@
+import { validFounded, validImageReference, validWebsite } from '@/lib/qa-validation'
 import { auth } from "@/lib/api-auth";
 import { prisma } from "@/lib/db";
 import { NextRequest, NextResponse } from "next/server";
@@ -117,6 +118,8 @@ export async function PUT(
       specialties
     } = body;
 
+    if (!validFounded(founded) || !validWebsite(website) || !validImageReference(logoUrl) || !validImageReference(bannerUrl)) return NextResponse.json({ error: 'Enter a valid founding year, website and direct image URL.' }, { status: 400 });
+    for (const url of [logoUrl, bannerUrl]) { if (typeof url === 'string' && url.startsWith('/uploads/')) { const owned = await prisma.upload.findFirst({ where: { filepath: url, userId: session.user.id, fileType: 'image' }, select: { id: true } }); if (!owned) return NextResponse.json({ error: 'Invalid image upload.' }, { status: 400 }); } }
     const company = await prisma.company.update({
       where: { id },
       data: {

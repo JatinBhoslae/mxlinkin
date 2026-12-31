@@ -127,7 +127,7 @@ function getCardDetails(notif: NotificationCardData) {
       subtext =
         subtext ||
         (data.reactionsCount ? `${data.reactionsCount} reactions` : null)
-      link = link || (data.postId ? `/posts/${data.postId}` : '/feed')
+      link = link || (data.postId ? `/feed/${data.postId}` : '/feed')
       break
 
     case 'NEW_COMMENT':

@@ -1,3 +1,4 @@
+import { validDateRange } from '@/lib/qa-validation'
 // Individual Project API
 import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@/lib/api-auth';
@@ -116,6 +117,7 @@ export async function PATCH(
     }
 
     // Build update data
+    if (!validDateRange(validated.startDate === undefined ? existingProject.startDate : validated.startDate, (validated.currentlyWorking ?? existingProject.currentlyWorking) ? null : (validated.endDate === undefined ? existingProject.endDate : validated.endDate))) return NextResponse.json({ error: 'End date cannot be earlier than start date, and dates must be valid.' }, { status: 400 })
     const updateData: any = {};
     if (validated.name !== undefined) updateData.name = validated.name;
     if (validated.description !== undefined) updateData.description = validated.description || null;
@@ -129,6 +131,7 @@ export async function PATCH(
     if (validated.currentlyWorking !== undefined) updateData.currentlyWorking = validated.currentlyWorking;
     if (validated.associatedWith !== undefined) updateData.associatedWith = validated.associatedWith || null;
 
+    if (validated.currentlyWorking ?? existingProject.currentlyWorking) updateData.endDate = null;
     const updated = await prisma.profileProject.update({
       where: { id: projectId },
 

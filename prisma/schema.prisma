@@ -9,6 +9,7 @@ datasource db {
 
 model User {
   privacySettings PrivacySettings?
+  personalPostDraft PersonalPostDraft?
   id                        String                      @id @default(uuid(7)) @db.Uuid
   email                     String                      @unique
   name                      String?
@@ -3511,5 +3512,14 @@ model PrivacySettings {
   allowMessagesFromAnyone Boolean @default(false)
   showProfileViewers Boolean @default(true)
   appearsInSearch Boolean @default(true)
+  extraPreferences Json @default("{}")
   updatedAt DateTime @updatedAt
+}
+
+model PersonalPostDraft {
+  userId String @id @db.Uuid
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  content String
+  visibility String @default("PUBLIC")
+  updatedAt DateTime @default(now()) @updatedAt
 }

@@ -2,7 +2,8 @@
 
 export const dynamic = 'force-dynamic'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { SKILLS } from '@/lib/profile-catalog'
 import { useRouter } from 'next/navigation'
 import { Header } from '@/components/Header'
 import {
@@ -35,61 +36,28 @@ export default function SkillsEditPage() {
   const [searchQuery, setSearchQuery] = useState('')
   const [expandedId, setExpandedId] = useState<string | null>(null)
   const [isSaving, setIsSaving] = useState(false)
-  const [suggestedSkills] = useState([
-    'Project Management',
-    'Business Strategy',
-    'Python',
-    'SQL',
-    'Tableau',
-    'Leadership',
-    'Communication',
-    'Problem Solving',
-    'Negotiation',
-    'Financial Analysis'
-  ])
-
-  const handleAddSkill = (skill: string) => {
-    if (!skill.trim() || skills.some(s => s.name.toLowerCase() === skill.toLowerCase())) {
-      alert('Skill already added or invalid')
-      return
-    }
-
-    setSkills([
-      ...skills,
-      {
-        id: Date.now().toString(),
-        name: skill,
-        endorsements: 0,
-        endorsed: false,
-        endorsedBy: [],
-        isPinned: false
-      }
-    ])
-    setNewSkill('')
+  const suggestedSkills = SKILLS
+  const normalize = (s: any): Skill => ({ ...s, endorsements: s._count?.endorsements || 0, endorsed: false, endorsedBy: [], isPinned: false })
+  useEffect(() => { fetch('/api/profile/me').then(async r => { if (!r.ok) throw new Error('Unable to load skills'); return r.json() }).then(data => setSkills((data.skills || []).map(normalize))).catch(e => alert(e.message)) }, [])
+  const handleAddSkill = async (skill: string) => {
+    if (!skill.trim() || skills.some(s => s.name.toLowerCase() === skill.trim().toLowerCase())) return
+    try { const res = await fetch('/api/profile/skills', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: skill }) }); const row = await res.json(); if (!res.ok) throw new Error(row.error || 'Unable to add'); setSkills(prev => [...prev, normalize(row)]); setNewSkill('') } catch (e) { alert(e instanceof Error ? e.message : 'Unable to add') }
   }
-
-  const handleDeleteSkill = (id: string) => {
-    setSkills(skills.filter(s => s.id !== id))
+  const handleDeleteSkill = async (id: string) => {
+    const res = await fetch(`/api/profile/skills/${id}`, { method: 'DELETE' }); if (res.ok) setSkills(prev => prev.filter(s => s.id !== id)); else alert('Unable to delete skill')
   }
-
-  const handlePinSkill = (id: string) => {
-    setSkills(skills.map(s =>
-      s.id === id ? { ...s, isPinned: !s.isPinned } : s
-    ))
+  const handleRenameSkill = async (skill: Skill) => {
+    const name = prompt('Edit skill name', skill.name); if (!name?.trim()) return
+    const res = await fetch(`/api/profile/skills/${skill.id}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name }) }); const row = await res.json(); if (!res.ok) { alert(row.error || 'Unable to edit'); return } setSkills(prev => prev.map(s => s.id === skill.id ? { ...s, name: row.name } : s))
   }
-
-  const handleSave = async () => {
-    setIsSaving(true)
-    await new Promise(resolve => setTimeout(resolve, 1500))
-    setIsSaving(false)
-    alert('Skills saved successfully!')
-  }
+  const handlePinSkill = (_id: string) => { alert('Pinning is not supported by the current database.'); }
+  const handleSave = () => router.push('/profile')
 
   const pinnedSkills = skills.filter(s => s.isPinned)
   const unpinnedSkills = skills.filter(s => !s.isPinned)
   const filteredSuggested = suggestedSkills.filter(
     s => !skills.some(skill => skill.name.toLowerCase() === s.toLowerCase()) &&
-      s.toLowerCase().includes(searchQuery.toLowerCase())
+      s.toLowerCase().includes(newSkill.trim().toLowerCase())
   )
 
   return (
@@ -246,11 +214,11 @@ export default function SkillsEditPage() {
                           </div>
                           <div className="flex gap-2 pt-3 border-t border-gray-200">
                             <button
-                              onClick={() => handlePinSkill(skill.id)}
+                              onClick={() => handleRenameSkill(skill)}
                               className="flex-1 px-3 py-2 text-blue-600 border border-blue-200 rounded-lg hover:bg-blue-50 transition flex items-center justify-center gap-2 text-sm"
                             >
                               <Star size={16} />
-                              Pin to Profile
+                              Edit skill
                             </button>
                             <button
                               onClick={() => handleDeleteSkill(skill.id)}
@@ -281,7 +249,7 @@ export default function SkillsEditPage() {
                 className="px-6 py-3 bg-[#0a66c2] text-white rounded-full hover:bg-[#004182] disabled:opacity-50 flex items-center justify-center gap-2 transition font-medium cursor-pointer"
               >
                 <Save size={20} />
-                {isSaving ? 'Saving...' : 'Save Skills'}
+                Done
               </button>
             </div>
           </div>

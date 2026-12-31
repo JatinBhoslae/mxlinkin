@@ -40,11 +40,12 @@ export default function PeopleYouMayKnowClient() {
   const handleConnect = async (id: string) => {
     try {
       setConnectingId(id)
-      // TODO: Call API to create connection request
-      // await fetch('/api/network/connect', { method: 'POST', body: JSON.stringify({ toUserId: id }) })
+      const res = await fetch('/api/network/connect', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ toUserId: id }) })
+      if (!res.ok) throw new Error((await res.json()).error || 'Connection request failed')
       setSuggestions(suggestions.filter(s => s.id !== id))
     } catch (error) {
       console.error('Failed to connect:', error)
+      alert(error instanceof Error ? error.message : 'Connection request failed')
     } finally {
       setConnectingId(null)
     }

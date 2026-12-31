@@ -1,3 +1,4 @@
+import { validDateRange } from '@/lib/qa-validation'
 // Volunteer Experience API
 import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@/lib/api-auth';
@@ -37,6 +38,7 @@ export async function POST(req: NextRequest) {
         { status: 404 });
     }
 
+    if (!validDateRange(validated.startDate, validated.currentlyVolunteering ? null : validated.endDate)) return NextResponse.json({ error: 'End date cannot be earlier than start date, and dates must be valid.' }, { status: 400 })
     const volunteer = await prisma.profileVolunteer.create({
       data: {
         profileId: profile.id,
@@ -44,7 +46,7 @@ export async function POST(req: NextRequest) {
         organization: validated.organization,
         cause: validated.cause || null,
         startDate: validated.startDate ? new Date(validated.startDate) : null,
-        endDate: validated.endDate ? new Date(validated.endDate) : null,
+        endDate: !validated.currentlyVolunteering && validated.endDate ? new Date(validated.endDate) : null,
         currentlyVolunteering: validated.currentlyVolunteering || false,
         description: validated.description || null
       }

@@ -93,10 +93,12 @@ export default function PrivacySettingsPage() {
 
   const fetchSettings = async () => {
     try {
+      const account = await fetch('/api/settings').then(r => r.ok ? r.json() : null).catch(() => null)
+      if (account) setSettings(current => ({ ...current, twoFactorEnabled: Boolean(account.twoFactorEnabled) }))
       const response = await fetch('/api/settings/privacy')
       if (!response.ok) throw new Error('Unable to load privacy settings')
       const data = await response.json()
-      if (data.settings) setSettings(current => ({ ...current, profileVisibility: data.settings.profileVisibility, showProfileViewers: data.settings.showProfileViewers, allowMessagesFromNonConnections: data.settings.allowMessagesFromAnyone, allowSearchEngineIndexing: data.settings.appearsInSearch }))
+      if (data.settings) setSettings(current => ({ ...current, ...data.settings.extraPreferences, profileVisibility: data.settings.profileVisibility, showProfileViewers: data.settings.showProfileViewers, allowMessagesFromNonConnections: data.settings.allowMessagesFromAnyone, allowSearchEngineIndexing: data.settings.appearsInSearch }))
     } catch { showToast('Privacy settings could not be loaded', 'error') }
     
     setActiveSessions([
@@ -132,13 +134,13 @@ export default function PrivacySettingsPage() {
   }, [])
 
   const handleSaveSettings = async () => {
-    if (activeTab !== 'privacy') { showToast('Saving these settings is not available yet.', 'warning'); return }
+    if (!['privacy', 'advertising'].includes(activeTab)) { showToast('Use the dedicated settings page for this section.', 'warning'); return }
     setSaving(true)
     try {
       const currentResponse = await fetch('/api/settings/privacy')
       if (!currentResponse.ok) throw new Error('Unable to load current settings')
       const current = (await currentResponse.json()).settings || {}
-      const response = await fetch('/api/settings/privacy', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ profileVisibility: settings.profileVisibility, showConnectionsToOthers: current.showConnectionsToOthers ?? true, showLastNameOnly: current.showLastNameOnly ?? false, allowMessagesFromAnyone: settings.allowMessagesFromNonConnections, showProfileViewers: settings.showProfileViewers, appearsInSearch: settings.allowSearchEngineIndexing }) })
+      const response = await fetch('/api/settings/privacy', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ profileVisibility: settings.profileVisibility, showConnectionsToOthers: settings.connectionsVisibility !== 'private', showLastNameOnly: current.showLastNameOnly ?? false, allowMessagesFromAnyone: settings.allowMessagesFromNonConnections, showProfileViewers: settings.showProfileViewers, appearsInSearch: settings.allowSearchEngineIndexing, extraPreferences: { photoVisibility: settings.photoVisibility, emailVisibility: settings.emailVisibility, phoneVisibility: settings.phoneVisibility, birthdayVisibility: settings.birthdayVisibility, locationVisibility: settings.locationVisibility, experienceVisibility: settings.experienceVisibility, connectionsVisibility: settings.connectionsVisibility, activityVisibility: settings.activityVisibility, showActiveStatus: settings.showActiveStatus, shareDataForAds: settings.shareDataForAds, shareDataForResearch: settings.shareDataForResearch } }) })
       if (!response.ok) throw new Error('Privacy settings could not be saved')
       showToast('Settings saved. Privacy enforcement is not yet available.', 'warning')
     } catch (error) { showToast(error instanceof Error ? error.message : 'Privacy save failed', 'error') }
@@ -379,7 +381,7 @@ export default function PrivacySettingsPage() {
                           </p>
                         </div>
                         <button
-                          onClick={() => setSettings({ ...settings, twoFactorEnabled: !settings.twoFactorEnabled })}
+                          onClick={() => router.push('/settings/security/2fa')}
                           className={`px-4 py-2 rounded-lg font-semibold transition ${
                             settings.twoFactorEnabled
                               ? 'border border-gray-300 text-gray-900 hover:bg-gray-100'

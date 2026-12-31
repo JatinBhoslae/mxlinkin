@@ -1,3 +1,4 @@
+import { knownLanguage } from '@/lib/profile-catalog'
 // Profile Languages API
 import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@/lib/api-auth';
@@ -5,7 +6,7 @@ import { prisma } from '@/lib/db';
 import { z } from 'zod';
 
 const languageSchema = z.object({
-  language: z.string().min(1, 'Language is required'),
+  language: z.string().trim().min(1, 'Language is required').max(100).refine(v => Boolean(knownLanguage(v)), 'Choose a recognized language').transform(v => knownLanguage(v)!),
   proficiency: z.enum(['ELEMENTARY', 'LIMITED_WORKING', 'PROFESSIONAL_WORKING', 'FULL_PROFESSIONAL', 'NATIVE_BILINGUAL'])
 });
 
@@ -21,6 +22,8 @@ export async function POST(req: NextRequest) {
     const body = await req.json();
     const validated = languageSchema.parse(body);
 
+    const duplicate = await prisma.profileLanguage.findFirst({ where: { userId: session.user.id, language: { equals: validated.language, mode: 'insensitive' } } })
+    if (duplicate) return NextResponse.json({ error: 'Language already added' }, { status: 409 });
     const language = await prisma.profileLanguage.create({
       data: {
         userId: session.user.id,

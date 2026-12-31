@@ -1,3 +1,4 @@
+import { validDateRange } from '@/lib/qa-validation'
 // Events - Create and List
 import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@/lib/api-auth';
@@ -32,6 +33,7 @@ export async function POST(req: NextRequest) {
         { status: 400 });
   }
 
+  if (!endDate || !validDateRange(startDate, endDate, true) || Date.parse(startDate) <= Date.now()) return NextResponse.json({ error: 'Choose a future start time and a later end time.' }, { status: 400 });
   const startTimeDate = new Date(startDate);
   const trimmedTitle = typeof title === 'string' ? title.trim() : '';
 

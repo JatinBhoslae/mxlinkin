@@ -149,7 +149,7 @@ function getNotificationDetails(notif: NotificationData) {
       actorName = actorName || 'Someone'
       message = data.postPreview ? `reacted to your post: "${data.postPreview}"` : 'reacted to your post.'
       subtext = data.reactionsCount ? `${data.reactionsCount} reactions` : null
-      link = link || (data.postId ? `/posts/${data.postId}` : '/feed')
+      link = link || (data.postId ? `/feed/${data.postId}` : '/feed')
       break
 
     case 'NEW_COMMENT':
@@ -158,7 +158,7 @@ function getNotificationDetails(notif: NotificationData) {
         ? `commented on your post: "${data.commentText}"`
         : 'commented on your post.'
       subtext = data.commentsCount ? `${data.commentsCount} comments` : null
-      link = link || (data.postId ? `/posts/${data.postId}` : '/feed')
+      link = link || (data.postId ? `/feed/${data.postId}` : '/feed')
       break
 
     case 'CONNECTION_REQUEST':
@@ -328,10 +328,11 @@ export default function NotificationsPage() {
       const res = await fetch(`/api/notifications/${id}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ read: true }),
+        body: JSON.stringify({ read: true }), keepalive: true,
       })
 
       if (res.ok) {
+        window.dispatchEvent(new Event('notifications:changed'))
         setNotifications((prev) =>
           prev.map((notif) => (notif.id === id ? { ...notif, read: true } : notif))
         )
@@ -354,6 +355,7 @@ export default function NotificationsPage() {
       })
 
       if (res.ok) {
+        window.dispatchEvent(new Event('notifications:changed'))
         setNotifications((prev) =>
           prev.map((notif) => (notif.id === id ? { ...notif, read: false } : notif))
         )
@@ -374,6 +376,7 @@ export default function NotificationsPage() {
       })
 
       if (res.ok) {
+        window.dispatchEvent(new Event('notifications:changed'))
         setNotifications((prev) => prev.filter((notif) => notif.id !== id))
         const notif = notifications.find((n) => n.id === id)
         if (notif && !notif.read) {
@@ -390,11 +393,12 @@ export default function NotificationsPage() {
   // 6. Mark all as read
   const handleMarkAllRead = async () => {
     try {
-      const res = await fetch('/api/notifications/mark-all-read', {
-        method: 'POST',
+      const res = await fetch('/api/notifications', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'read-all' }),
       })
 
       if (res.ok) {
+        window.dispatchEvent(new Event('notifications:changed'))
         setNotifications((prev) => prev.map((notif) => ({ ...notif, read: true })))
         setUnreadCount(0)
       }
@@ -647,7 +651,7 @@ export default function NotificationsPage() {
             )}
 
             {/* Notification Items List Container */}
-            <div className="rounded-xl border border-slate-200 bg-white shadow-2xs divide-y divide-slate-100 overflow-hidden">
+            <div className="rounded-xl border border-slate-200 bg-white shadow-2xs divide-y divide-slate-100 overflow-visible">
               {loading ? (
                 <div className="p-12 text-center">
                   <Loader2 className="mx-auto h-7 w-7 animate-spin text-[#0A66C2] mb-2" />

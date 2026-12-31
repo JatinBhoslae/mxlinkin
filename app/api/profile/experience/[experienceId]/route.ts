@@ -1,3 +1,4 @@
+import { validDateRange } from '@/lib/qa-validation'
 import { auth } from '@/lib/api-auth'
 import { prisma } from '@/lib/db'
 import { NextRequest, NextResponse } from 'next/server'
@@ -19,7 +20,7 @@ export async function DELETE(
 
     const experience = await prisma.experience.findUnique({
       where: { id: experienceId },
-      select: { profileId: true }
+      select: { profileId: true, startDate: true, endDate: true, isCurrent: true }
     })
 
     if (!experience) {
@@ -69,7 +70,7 @@ export async function PATCH(
 
     const experience = await prisma.experience.findUnique({
       where: { id: experienceId },
-      select: { profileId: true }
+      select: { profileId: true, startDate: true, endDate: true, isCurrent: true }
     })
 
     if (!experience) {
@@ -88,16 +89,18 @@ export async function PATCH(
         { status: 403 })
     }
 
+    if (!validDateRange(body.startDate === undefined ? experience.startDate : body.startDate, (body.isCurrent ?? experience.isCurrent) ? null : (body.endDate === undefined ? experience.endDate : body.endDate))) return NextResponse.json({ error: 'End date cannot be earlier than start date, and dates must be valid.' }, { status: 400 })
     const updated = await prisma.experience.update({
       where: { id: experienceId },
 
       data: {
         ...(body.title && { title: body.title }),
+        ...(body.company && { company: body.company }),
         ...(body.location !== undefined && { location: body.location }),
         ...(body.description !== undefined && { description: body.description }),
         ...(body.employmentType !== undefined && { employmentType: body.employmentType }),
         ...(body.startDate && { startDate: new Date(body.startDate) }),
-        ...(body.endDate && { endDate: new Date(body.endDate) }),
+        ...((body.isCurrent ?? experience.isCurrent) ? { endDate: null } : body.endDate !== undefined ? { endDate: body.endDate ? new Date(body.endDate) : null } : {}),
         ...(body.isCurrent !== undefined && { isCurrent: body.isCurrent })
       }
     })

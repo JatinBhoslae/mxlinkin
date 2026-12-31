@@ -1,3 +1,4 @@
+import { validDateRange } from '@/lib/qa-validation'
 // Projects API
 import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@/lib/api-auth';
@@ -37,6 +38,7 @@ export async function POST(req: NextRequest) {
         { status: 404 });
     }
 
+    if (!validDateRange(validated.startDate, validated.currentlyWorking ? null : validated.endDate)) return NextResponse.json({ error: 'End date cannot be earlier than start date, and dates must be valid.' }, { status: 400 })
     const project = await prisma.profileProject.create({
       data: {
         profileId: profile.id,
@@ -44,7 +46,7 @@ export async function POST(req: NextRequest) {
         description: validated.description || null,
         url: validated.url || null,
         startDate: validated.startDate ? new Date(validated.startDate) : null,
-        endDate: validated.endDate ? new Date(validated.endDate) : null,
+        endDate: !validated.currentlyWorking && validated.endDate ? new Date(validated.endDate) : null,
         currentlyWorking: validated.currentlyWorking || false,
         associatedWith: validated.associatedWith || null
       }

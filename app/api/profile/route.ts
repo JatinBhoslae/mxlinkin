@@ -1,3 +1,4 @@
+import { validPhone, validBirthDate, validWebsite } from '@/lib/qa-validation'
 import { auth } from '@/lib/api-auth'
 import { prisma } from '@/lib/db'
 import { NextRequest, NextResponse } from 'next/server'
@@ -40,6 +41,7 @@ export async function PUT(req: NextRequest) {
       customUrl,
     } = body
 
+    if (!validPhone(contactPhone) || !validBirthDate(birthday) || !validWebsite(website)) return NextResponse.json({ error: 'Invalid phone number, birthday or website URL.' }, { status: 400 })
     // If custom URL was changed, verify uniqueness
     if (customUrl) {
       const existingCustomUrl = await prisma.profile.findFirst({

@@ -1,3 +1,4 @@
+import { validDateRange } from '@/lib/qa-validation'
 // Individual Volunteer Experience API
 import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@/lib/api-auth';
@@ -116,6 +117,7 @@ export async function PATCH(
     }
 
     // Build update data
+    if (!validDateRange(validated.startDate === undefined ? existingVolunteer.startDate : validated.startDate, (validated.currentlyVolunteering ?? existingVolunteer.currentlyVolunteering) ? null : (validated.endDate === undefined ? existingVolunteer.endDate : validated.endDate))) return NextResponse.json({ error: 'End date cannot be earlier than start date, and dates must be valid.' }, { status: 400 })
     const updateData: any = {};
     if (validated.role !== undefined) updateData.role = validated.role;
     if (validated.organization !== undefined) updateData.organization = validated.organization;
@@ -129,6 +131,7 @@ export async function PATCH(
     if (validated.currentlyVolunteering !== undefined) updateData.currentlyVolunteering = validated.currentlyVolunteering;
     if (validated.description !== undefined) updateData.description = validated.description || null;
 
+    if (validated.currentlyVolunteering ?? existingVolunteer.currentlyVolunteering) updateData.endDate = null;
     const updated = await prisma.profileVolunteer.update({
       where: { id: volunteerId },
 

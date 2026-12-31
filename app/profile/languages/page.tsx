@@ -1,4 +1,5 @@
 'use client'
+import { LANGUAGES } from '@/lib/profile-catalog'
 
 export const dynamic = 'force-dynamic'
 
@@ -178,7 +179,7 @@ export default function LanguagesPage() {
                 </label>
                 <input
                   type="text"
-                  value={formData.language}
+                  value={formData.language} list="known-language-options"
                   onChange={(e) => setFormData({ ...formData, language: e.target.value })}
                   placeholder="e.g., English, Spanish, Mandarin"
                   className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
@@ -186,6 +187,7 @@ export default function LanguagesPage() {
                 />
               </div>
 
+              <datalist id="known-language-options">{LANGUAGES.map(language => <option key={language} value={language} />)}</datalist>
               <div>
                 <label className="block text-sm font-medium text-gray-900 mb-2">
                   Proficiency *

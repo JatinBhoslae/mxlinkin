@@ -38,6 +38,7 @@ export async function GET(req: NextRequest) {
         },
 
         orderBy: { savedAt: 'desc' },
+        skip: offset,
         take: limit
       }),
       prisma.savedJob.count({ where: { userId: session.user.id } }),

@@ -1,3 +1,4 @@
+import { validPhone } from '@/lib/qa-validation'
 import { auth } from '@/lib/api-auth';
 import { prisma } from '@/lib/db';
 import { NextRequest, NextResponse } from 'next/server';
@@ -65,6 +66,7 @@ export async function PUT(req: NextRequest) {
 
   const body = await req.json().catch(() => ({}));
 
+  if (!validPhone(body.phone)) return NextResponse.json({ error: 'Enter a valid phone number.' }, { status: 400 });
   if (body.accountPreferences) {
     const { language, timezone, emailFrequency } = body.accountPreferences;
     if (!['en','es','fr','de','zh','ja'].includes(language) || !['America/Los_Angeles','America/Denver','America/Chicago','America/New_York','Europe/London','Europe/Paris','Asia/Tokyo','Asia/Shanghai','Asia/Kolkata'].includes(timezone) || !['realtime','daily','weekly','never'].includes(emailFrequency)) return NextResponse.json({ error: 'Invalid preferences' }, { status: 400 });

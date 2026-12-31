@@ -86,6 +86,12 @@ export async function GET(
         { status: 404 })
     }
 
+    if (post.visibility === 'PRIVATE' && post.authorId !== session?.user?.id) return NextResponse.json({ error: 'Post not found' }, { status: 404 })
+    if (post.visibility === 'CONNECTIONS' && post.authorId !== session?.user?.id) {
+      const viewer = session?.user?.id
+      const connection = viewer && await prisma.connection.findFirst({ where: { status: 'ACCEPTED', OR: [{ fromUserId: viewer, toUserId: post.authorId }, { fromUserId: post.authorId, toUserId: viewer }] }, select: { id: true } })
+      if (!connection) return NextResponse.json({ error: 'Post not found' }, { status: 404 })
+    }
     // Increment view count
     await prisma.post.update({
       where: { id: postId },

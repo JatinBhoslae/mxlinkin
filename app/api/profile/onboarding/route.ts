@@ -1,3 +1,4 @@
+import { knownSkill } from '@/lib/profile-catalog'
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { auth } from '@/lib/api-auth'
@@ -18,8 +19,10 @@ const input = z.object({
   name: label,
   headline: z.string().trim().max(220).optional(),
   location: z.string().trim().max(120).optional(),
-  skills: z.array(label).max(50).default([]),
+  skills: z.array(label.refine(v => Boolean(knownSkill(v)), 'Choose a recognized skill').transform(v => knownSkill(v)!)).max(50).default([]),
   experience: z.array(experience).max(25).default([]),
+  education: z.array(z.object({ school: label, degree: label, field: z.string().trim().max(120), graduationYear: z.string().regex(/^\d{4}$/).refine(y => Number(y) >= 1900 && Number(y) <= new Date().getFullYear() + 15) })).max(25).default([]),
+  interests: z.array(label).max(25).default([]),
 })
 
 export async function PUT(request: Request) {
@@ -31,7 +34,7 @@ export async function PUT(request: Request) {
   if (!parsed.success) {
     return NextResponse.json({ error: 'Check your profile details and experience dates.' }, { status: 400 })
   }
-  const { email, name, headline, location, skills, experience: entries } = parsed.data
+  const { email, name, headline, location, skills, experience: entries, education, interests } = parsed.data
   if (email.toLowerCase() !== session.user.email?.toLowerCase()) {
     return NextResponse.json({ error: 'Sign in with the account you just created.' }, { status: 403 })
   }
@@ -51,6 +54,17 @@ export async function PUT(request: Request) {
         tx.skill.findMany({ where: { profileId }, select: { name: true } }),
         tx.experience.findMany({ where: { profileId } }),
       ])
+      for (const entry of education) {
+        const endDate = new Date(`${entry.graduationYear}-01-01T00:00:00Z`)
+        const existing = await tx.education.findFirst({ where: { profileId, school: entry.school, degree: entry.degree, fieldOfStudy: entry.field, endDate } })
+        if (!existing) await tx.education.create({ data: { profileId, school: entry.school, degree: entry.degree, fieldOfStudy: entry.field, endDate } })
+      }
+      for (const topic of interests) {
+        const name = topic.toLowerCase().replace(/[^a-z0-9]/g, '')
+        if (!name) continue
+        const hashtag = await tx.hashtag.upsert({ where: { name }, create: { name, usageCount: 0 }, update: {} })
+        await tx.hashtagFollow.upsert({ where: { hashtagId_userId: { hashtagId: hashtag.id, userId } }, create: { hashtagId: hashtag.id, userId }, update: {} })
+      }
       const names = new Set(savedSkills.map(skill => skill.name.toLowerCase()))
       for (const name of skills) {
         const key = name.toLowerCase()

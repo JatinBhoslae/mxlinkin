@@ -1,4 +1,5 @@
 'use client'
+import { ProfileSuggestions } from '@/components/ProfileSuggestions'
 
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
@@ -461,12 +462,13 @@ export default function ProfileEditClient() {
                 </label>
                 <input
                   type="text"
-                  name="location"
+                  name="location" list="profile-location"
                   value={formData.location}
                   onChange={handleInputChange}
                   className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-700 focus:border-transparent"
                   placeholder="City, Country"
                 />
+                <ProfileSuggestions kind="location" id="profile-location" query={formData.location} />
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">

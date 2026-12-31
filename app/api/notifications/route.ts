@@ -78,7 +78,7 @@ export async function POST(req: NextRequest) {
     // Mark single notification as read
     if ((action === 'read' || action === 'mark-as-read') && notificationId) {
       const notification = await prisma.notification.update({
-        where: { id: notificationId },
+        where: { id: notificationId, userId: session.user.id },
         data: { read: true }
       })
       
@@ -91,7 +91,7 @@ export async function POST(req: NextRequest) {
     // Mark single notification as unread
     if (action === 'unread' && notificationId) {
       const notification = await prisma.notification.update({
-        where: { id: notificationId },
+        where: { id: notificationId, userId: session.user.id },
         data: { read: false }
       })
       

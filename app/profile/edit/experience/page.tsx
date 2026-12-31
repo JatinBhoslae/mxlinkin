@@ -2,9 +2,10 @@
 
 export const dynamic = 'force-dynamic'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { Header } from '@/components/Header'
+import { ProfileSuggestions } from '@/components/ProfileSuggestions'
 import { Modal } from '@/components/ui/Modal'
 import {
   Plus,
@@ -50,6 +51,11 @@ export default function ExperienceEditPage() {
     skills: []
   })
 
+  const normalize = (row: any): Experience => ({ ...row, startDate: row.startDate?.slice(0, 7) || '', endDate: row.endDate?.slice(0, 7) || '', location: row.location || '', description: row.description || '', isCurrentRole: row.isCurrent, skills: [] })
+  useEffect(() => {
+    fetch('/api/profile/me').then(async res => { if (!res.ok) throw new Error('Could not load profile'); return res.json() }).then(data => setExperiences((data.experiences || []).map(normalize))).catch(e => alert(e.message))
+  }, [])
+
   const handleAddNew = () => {
     setFormData({
       id: Date.now().toString(),
@@ -72,24 +78,18 @@ export default function ExperienceEditPage() {
     setShowForm(true)
   }
 
-  const handleSave = () => {
-    if (!formData.title || !formData.company) {
-      alert('Please fill in all required fields')
-      return
-    }
-
-    if (editingId) {
-      setExperiences(experiences.map(e => e.id === editingId ? formData : e))
-    } else {
-      setExperiences([...experiences, formData])
-    }
-
-    setShowForm(false)
-    setEditingId(null)
+  const handleSave = async () => {
+    if (!formData.title.trim() || !formData.company.trim() || !formData.startDate) { alert('Please fill in all required fields'); return }
+    const payload = { ...formData, startDate: formData.startDate ? `${formData.startDate}-01` : null, endDate: !formData.isCurrentRole && formData.endDate ? `${formData.endDate}-01` : null, isCurrent: formData.isCurrentRole }
+    try {
+      const res = await fetch('/api/profile/experience' + (editingId ? `/${editingId}` : ''), { method: editingId ? 'PATCH' : 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+      const row = await res.json(); if (!res.ok) throw new Error(row.error || 'Unable to save')
+      setExperiences(prev => editingId ? prev.map(e => e.id === editingId ? normalize(row) : e) : [...prev, normalize(row)])
+      setShowForm(false); setEditingId(null)
+    } catch (e) { alert(e instanceof Error ? e.message : 'Unable to save') }
   }
-
-  const handleDelete = (id: string) => {
-    setExperiences(experiences.filter(e => e.id !== id))
+  const handleDelete = async (id: string) => {
+    try { const res = await fetch(`/api/profile/experience/${id}`, { method: 'DELETE' }); if (!res.ok) throw new Error('Unable to delete'); setExperiences(prev => prev.filter(e => e.id !== id)) } catch (e) { alert(e instanceof Error ? e.message : 'Unable to delete') }
   }
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -159,12 +159,13 @@ export default function ExperienceEditPage() {
                       </label>
                       <input
                         type="text"
-                        name="title"
+                        name="title" list="edit-title"
                         value={formData.title}
                         onChange={handleInputChange}
                         placeholder="e.g. Product Manager"
                         className="w-full px-3 py-2 border border-gray-300 rounded-lg bg-white text-gray-900 focus:ring-2 focus:ring-blue-500"
                       />
+                      <ProfileSuggestions kind="title" id="edit-title" query={formData.title} />
                     </div>
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-1">
@@ -172,12 +173,13 @@ export default function ExperienceEditPage() {
                       </label>
                       <input
                         type="text"
-                        name="company"
+                        name="company" list="edit-company"
                         value={formData.company}
                         onChange={handleInputChange}
                         placeholder="e.g. Tech Innovations"
                         className="w-full px-3 py-2 border border-gray-300 rounded-lg bg-white text-gray-900 focus:ring-2 focus:ring-blue-500"
                       />
+                      <ProfileSuggestions kind="company" id="edit-company" query={formData.company} />
                     </div>
                   </div>
 
@@ -187,12 +189,13 @@ export default function ExperienceEditPage() {
                     </label>
                     <input
                       type="text"
-                      name="location"
+                      name="location" list="edit-location"
                       value={formData.location}
                       onChange={handleInputChange}
                       placeholder="City, Country"
                       className="w-full px-3 py-2 border border-gray-300 rounded-lg bg-white text-gray-900 focus:ring-2 focus:ring-blue-500"
                     />
+                      <ProfileSuggestions kind="location" id="edit-location" query={formData.location} />
                   </div>
 
                   <div className="grid grid-cols-2 md:grid-cols-3 gap-4">

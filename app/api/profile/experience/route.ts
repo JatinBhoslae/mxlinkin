@@ -1,3 +1,4 @@
+import { validDateRange } from '@/lib/qa-validation'
 import { auth } from '@/lib/api-auth'
 import { prisma } from '@/lib/db'
 import { NextRequest, NextResponse } from 'next/server'
@@ -31,6 +32,7 @@ export async function POST(req: NextRequest) {
         { status: 404 })
     }
 
+    if (!validDateRange(startDate, isCurrent ? null : endDate)) return NextResponse.json({ error: 'End date cannot be earlier than start date, and dates must be valid.' }, { status: 400 })
     const experience = await prisma.experience.create({
       data: {
         profileId: profile.id,
@@ -40,7 +42,7 @@ export async function POST(req: NextRequest) {
         description,
         employmentType,
         startDate: new Date(startDate),
-        endDate: endDate ? new Date(endDate) : null,
+        endDate: !isCurrent && endDate ? new Date(endDate) : null,
         isCurrent: isCurrent || false
       }
     })

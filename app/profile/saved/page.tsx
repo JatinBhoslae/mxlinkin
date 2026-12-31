@@ -10,6 +10,7 @@ import Link from 'next/link'
 interface SavedItem {
   id: string,
   postId?: string,
+  jobId?: string,
   type: 'post' | 'article' | 'job' | 'event' | 'video' | 'profile',
   title: string
   description?: string
@@ -35,7 +36,7 @@ export default function SavedItemsPage() {
   const fetchSavedItems = async () => {
     try {
       setLoading(true)
-      const response = await fetch('/api/saved-posts')
+      const [response, jobsResponse] = await Promise.all([fetch('/api/saved-posts'), fetch('/api/jobs/saved?limit=100')])
       
       if (!response.ok) {
         console.error('Failed to fetch saved items')
@@ -57,11 +58,13 @@ export default function SavedItemsPage() {
           avatar: saved.post.author.image || 'https://api.dicebear.com/7.x/avataaars/svg?seed=default'
         },
         savedAt: saved.savedAt,
-        url: `/posts/${saved.post.id}`,
+        url: `/feed/${saved.post.id}`,
         thumbnail: saved.post.image
       }))
 
-      setItems(mappedItems)
+      const jobsData = jobsResponse.ok ? await jobsResponse.json() : { jobs: [] }
+      const jobs: SavedItem[] = (jobsData.jobs || []).map((job: any) => ({ id: `job:${job.id}`, jobId: job.id, type: 'job', title: job.title, description: [job.company, job.location].filter(Boolean).join(' · '), savedAt: job.savedAt, url: `/jobs/${job.id}` }))
+      setItems([...mappedItems, ...jobs])
     } catch (error) {
       console.error('Failed to fetch saved items:', error)
     } finally {
@@ -72,7 +75,13 @@ export default function SavedItemsPage() {
   const handleRemove = async (id: string) => {
     try {
       const item = items.find(i => i.id === id)
-      if (!item || !item.postId) return
+      if (!item) return
+      if (item.jobId) {
+        const res = await fetch(`/api/jobs/${item.jobId}/save`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ save: false }) })
+        if (!res.ok) throw new Error('Could not unsave job')
+        setItems(prev => prev.filter(i => i.id !== id)); return
+      }
+      if (!item.postId) return
 
       // Optimistic update
       setItems(items.filter(i => i.id !== id))

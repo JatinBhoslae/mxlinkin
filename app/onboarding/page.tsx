@@ -6,6 +6,7 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { signIn } from 'next-auth/react'
 import Link from 'next/link'
+import { ProfileSuggestions } from '@/components/ProfileSuggestions'
 import {
   Mail, Briefcase, GraduationCap, Camera, Home
 } from 'lucide-react'
@@ -146,6 +147,8 @@ export default function OnboardingPage() {
 
         {step === 'profile-photo' && (
           <ProfilePhotoStep 
+            data={data}
+            updateData={updateData}
             onNext={nextStep}
             onBack={prevStep}
             onSkip={skipStep}
@@ -164,6 +167,8 @@ export default function OnboardingPage() {
 
         {step === 'education' && (
           <EducationStep 
+            data={data}
+            updateData={updateData}
             onNext={nextStep}
             onBack={prevStep}
             onSkip={skipStep}
@@ -182,6 +187,8 @@ export default function OnboardingPage() {
 
         {step === 'interests' && (
           <InterestsStep 
+            data={data}
+            updateData={updateData}
             onNext={nextStep}
             onBack={prevStep}
             onSkip={skipStep}
@@ -555,8 +562,9 @@ function ProfileBasicsStep({
             onChange={(e) => setFormData({ ...formData, location: e.target.value })}
             className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#0a66c2] focus:border-transparent"
             required
-            placeholder="San Francisco, CA"
+            placeholder="San Francisco, CA" list="onboarding-location"
           />
+            <ProfileSuggestions kind="location" id="onboarding-location" query={formData.location} />
         </div>
 
         <div className="flex gap-3 pt-4">
@@ -589,7 +597,20 @@ function ProfileBasicsStep({
   )
 }
 
-function ProfilePhotoStep({ onNext, onBack, onSkip }: NavigationProps) {
+function ProfilePhotoStep({ data, updateData, onNext, onBack, onSkip }: ProfileStepProps) {
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  async function upload(file: File) {
+    setBusy(true); setError('')
+    try {
+      const form = new FormData(); form.append('file', file)
+      const res = await fetch('/api/upload/profile-image', { method: 'POST', body: form })
+      const result = await res.json()
+      if (!res.ok) throw new Error(result.error || 'Upload failed')
+      updateData({ profileImage: result.imageUrl })
+    } catch (e) { setError(e instanceof Error ? e.message : 'Upload failed') }
+    finally { setBusy(false) }
+  }
   return (
     <div className="max-w-[600px] mx-auto">
       <div className="mb-8">
@@ -608,24 +629,24 @@ function ProfilePhotoStep({ onNext, onBack, onSkip }: NavigationProps) {
 
       <div className="flex flex-col items-center">
         <div className="w-48 h-48 rounded-full bg-gray-200 border-4 border-gray-300 flex items-center justify-center mb-6">
-          <Camera className="w-16 h-16 text-gray-400" />
+          {data.profileImage ? <img src={data.profileImage} alt="Profile preview" className="w-full h-full rounded-full object-cover" /> : <Camera className="w-16 h-16 text-gray-400" />}
         </div>
 
-        <button
-          className="bg-[#0a66c2] text-white px-8 py-2.5 rounded-full font-semibold hover:bg-[#004182] transition-colors mb-4"
-        >
-          Upload photo
-        </button>
+        <label className="bg-[#0a66c2] text-white px-8 py-2.5 rounded-full cursor-pointer">
+          {busy ? 'Uploading…' : 'Upload photo'}
+          <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" className="sr-only" disabled={busy} onChange={e => { const file = e.target.files?.[0]; if (file) void upload(file) }} />
+        </label>
+        {error && <p role="alert" className="text-red-700">{error}</p>}
 
         <div className="flex gap-3 w-full mt-8">
           <button
-            onClick={onBack}
+            onClick={onBack} disabled={busy}
             className="flex-1 border border-[#0a66c2] text-[#0a66c2] py-2.5 rounded-full font-semibold hover:bg-blue-50 transition-colors"
           >
             Back
           </button>
           <button
-            onClick={onNext}
+            onClick={onNext} disabled={busy}
             className="flex-1 bg-[#0a66c2] text-white py-2.5 rounded-full font-semibold hover:bg-[#004182] transition-colors"
           >
             Continue
@@ -634,7 +655,7 @@ function ProfilePhotoStep({ onNext, onBack, onSkip }: NavigationProps) {
 
         <div className="text-center mt-4">
           <button
-            onClick={onSkip}
+            onClick={onSkip} disabled={busy}
             className="text-gray-600 hover:text-gray-900 underline"
           >
             Skip for now
@@ -662,8 +683,9 @@ function ExperienceStep({ data, updateData, onNext, onBack, onSkip }: ProfileSte
   })
 
   const addExperience = () => {
+    if (!formData.title.trim() || !formData.company.trim() || !formData.startDate || (!formData.current && (!formData.endDate || formData.endDate < formData.startDate))) { alert('Enter a title, company and valid employment dates.'); return }
     const experience = data.experience || []
-    updateData({ experience: [...experience, formData] })
+    updateData({ experience: [...experience, { ...formData, endDate: formData.current ? '' : formData.endDate }] })
     setFormData({
       title: '',
       company: '',
@@ -696,6 +718,7 @@ function ExperienceStep({ data, updateData, onNext, onBack, onSkip }: ProfileSte
             <div key={idx} className="border border-gray-300 rounded p-4">
               <h3 className="font-semibold">{exp.title}</h3>
               <p className="text-gray-600">{exp.company}</p>
+              <button className="text-red-700 text-sm" onClick={() => updateData({ experience: (data.experience || []).filter((_, i) => i !== idx) })}>Remove</button>
             </div>
           ))}
 
@@ -737,8 +760,9 @@ function ExperienceStep({ data, updateData, onNext, onBack, onSkip }: ProfileSte
               value={formData.title}
               onChange={(e) => setFormData({ ...formData, title: e.target.value })}
               className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-[#0a66c2] focus:border-transparent"
-              placeholder="Ex: Software Engineer"
+              placeholder="Ex: Software Engineer" list="onboarding-title"
             />
+            <ProfileSuggestions kind="title" id="onboarding-title" query={formData.title} />
           </div>
 
           <div>
@@ -748,10 +772,14 @@ function ExperienceStep({ data, updateData, onNext, onBack, onSkip }: ProfileSte
               value={formData.company}
               onChange={(e) => setFormData({ ...formData, company: e.target.value })}
               className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-[#0a66c2] focus:border-transparent"
-              placeholder="Ex: Microsoft"
+              placeholder="Ex: Microsoft" list="onboarding-company"
             />
+            <ProfileSuggestions kind="company" id="onboarding-company" query={formData.company} />
           </div>
 
+          <label className="block">Start date* <input type="date" value={formData.startDate} onChange={e => setFormData({ ...formData, startDate: e.target.value })} className="block border rounded p-2 w-full" /></label>
+          <label className="block"><input type="checkbox" checked={formData.current} onChange={e => setFormData({ ...formData, current: e.target.checked, endDate: '' })} /> Current role</label>
+          {!formData.current && <label className="block">End date* <input type="date" min={formData.startDate} value={formData.endDate} onChange={e => setFormData({ ...formData, endDate: e.target.value })} className="block border rounded p-2 w-full" /></label>}
           <div className="flex gap-3">
             <button
               onClick={() => setShowForm(false)}
@@ -772,7 +800,14 @@ function ExperienceStep({ data, updateData, onNext, onBack, onSkip }: ProfileSte
   )
 }
 
-function EducationStep({ onNext, onBack, onSkip }: NavigationProps) {
+function EducationStep({ data, updateData, onNext, onBack, onSkip }: ProfileStepProps) {
+  const [showForm, setShowForm] = useState(false)
+  const [form, setForm] = useState({ school: '', degree: '', field: '', graduationYear: '' })
+  function add() {
+    if (!form.school.trim() || !form.degree.trim() || !/^\d{4}$/.test(form.graduationYear)) { alert('Enter school, degree and a four-digit graduation year.'); return }
+    updateData({ education: [...(data.education || []), form] })
+    setForm({ school: '', degree: '', field: '', graduationYear: '' }); setShowForm(false)
+  }
   return (
     <div className="max-w-[600px] mx-auto">
       <div className="mb-8">
@@ -789,12 +824,11 @@ function EducationStep({ onNext, onBack, onSkip }: NavigationProps) {
         Show your academic background
       </p>
 
-      <button
-        className="w-full border-2 border-dashed border-gray-300 rounded-lg py-8 text-gray-600 hover:border-[#0a66c2] hover:text-[#0a66c2] transition-colors flex items-center justify-center gap-2"
-      >
-        <GraduationCap className="w-5 h-5" />
-        Add education
-      </button>
+      {(data.education || []).map((entry, index) => <div key={index} className="border rounded p-3 mb-2">{entry.school} — {entry.degree} <button className="text-red-700" onClick={() => updateData({ education: (data.education || []).filter((_, i) => i !== index) })}>Remove</button></div>)}
+      {showForm ? <div className="space-y-3 border rounded p-4">
+        {(['school', 'degree', 'field', 'graduationYear'] as const).map(key => <label key={key} className="block capitalize">{key}<input className="block border rounded p-2 w-full" value={form[key]} maxLength={key === 'graduationYear' ? 4 : 120} onChange={e => setForm({ ...form, [key]: e.target.value })} /></label>)}
+        <button onClick={add} className="bg-[#0a66c2] text-white rounded px-4 py-2">Save education</button> <button onClick={() => setShowForm(false)}>Cancel</button>
+      </div> : <button onClick={() => setShowForm(true)} className="w-full border-2 border-dashed rounded-lg py-8 flex items-center justify-center gap-2"><GraduationCap className="w-5 h-5" /> Add education</button>}
 
       <div className="flex gap-3 mt-6">
         <button
@@ -847,13 +881,12 @@ function SkillsStep({ data, updateData, onNext, onBack, onSkip }: ProfileStepPro
               key={skill}
               onClick={() => {
                 const skills = data.skills || []
-                if (!skills.includes(skill)) {
-                  updateData({ skills: [...skills, skill] })
-                }
+                updateData({ skills: skills.includes(skill) ? skills.filter(s => s !== skill) : [...skills, skill] })
               }}
-              className="px-4 py-2 border border-gray-300 rounded-full hover:border-[#0a66c2] hover:bg-blue-50 transition-colors"
+              aria-pressed={(data.skills || []).includes(skill)}
+              className={`px-4 py-2 border rounded-full ${(data.skills || []).includes(skill) ? 'bg-blue-100 border-blue-700 text-blue-900' : 'border-gray-300'}`}
             >
-              + {skill}
+              {(data.skills || []).includes(skill) ? '✓' : '+'} {skill}
             </button>
           ))}
         </div>
@@ -883,7 +916,9 @@ function SkillsStep({ data, updateData, onNext, onBack, onSkip }: ProfileStepPro
   )
 }
 
-function InterestsStep({ onNext, onBack, onSkip }: NavigationProps) {
+function InterestsStep({ data, updateData, onNext, onBack, onSkip }: ProfileStepProps) {
+  const [query, setQuery] = useState('')
+  const topics = ['Technology', 'Software Development', 'Business', 'Education', 'Marketing', 'Design', 'Finance', 'Healthcare', 'Engineering', 'Career Development']
   return (
     <div className="max-w-[600px] mx-auto">
       <div className="mb-8">
@@ -899,6 +934,8 @@ function InterestsStep({ onNext, onBack, onSkip }: NavigationProps) {
       <p className="text-lg text-gray-600 mb-8">
         We&apos;ll help you discover relevant content
       </p>
+      <input aria-label="Search topics" placeholder="Search topics" className="w-full border rounded p-2 mb-3" value={query} onChange={e => setQuery(e.target.value)} />
+      <div className="flex flex-wrap gap-2">{topics.filter(t => t.toLowerCase().includes(query.toLowerCase())).map(topic => { const selected = (data.interests || []).includes(topic); return <button key={topic} aria-pressed={selected} className={`border rounded-full px-4 py-2 ${selected ? 'bg-blue-100 border-blue-700' : 'border-gray-300'}`} onClick={() => updateData({ interests: selected ? (data.interests || []).filter(t => t !== topic) : [...(data.interests || []), topic] })}>{selected ? '✓' : '+'} {topic}</button> })}</div>
 
       <div className="flex gap-3 mt-8">
         <button
@@ -985,6 +1022,8 @@ function CompleteStep({ data }: { data: Partial<OnboardingData> }) {
           location: data.location,
           skills: data.skills,
           experience: data.experience,
+          education: data.education,
+          interests: data.interests,
         }),
       })
       if (response.status === 401 || response.status === 403) {

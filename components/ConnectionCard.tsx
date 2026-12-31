@@ -14,6 +14,7 @@ interface ConnectionCardProps {
     location?: string
     mutualConnections?: number
     isConnected?: boolean
+    pending?: boolean
   }
   onConnect?: (id: string) => void
   onMessage?: (id: string) => void
@@ -25,6 +26,7 @@ export function ConnectionCard({ connection, onConnect, onMessage, onRemove }: C
   const [isConnected, setIsConnected] = useState(connection.isConnected || false)
 
   const handleConnect = () => {
+    if (connection.pending !== undefined) { onConnect?.(connection.id); return }
     setIsConnected(true)
     onConnect?.(connection.id)
   }
@@ -71,7 +73,7 @@ export function ConnectionCard({ connection, onConnect, onMessage, onRemove }: C
 
         {/* Action Buttons */}
         <div className="w-full space-y-2">
-          {isConnected ? (
+          {(connection.pending !== undefined ? connection.isConnected : isConnected) ? (
             <>
               <button
                 onClick={() => onMessage?.(connection.id)}
@@ -96,7 +98,7 @@ export function ConnectionCard({ connection, onConnect, onMessage, onRemove }: C
                     >
                       View Profile
                     </Link>
-                    <button
+                    {onRemove && <button
                       onClick={() => {
                         setShowMenu(false)
                         onRemove?.(connection.id)
@@ -104,7 +106,7 @@ export function ConnectionCard({ connection, onConnect, onMessage, onRemove }: C
                       className="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50"
                     >
                       Remove Connection
-                    </button>
+                    </button>}
                   </div>
                 )}
               </div>
@@ -112,10 +114,11 @@ export function ConnectionCard({ connection, onConnect, onMessage, onRemove }: C
           ) : (
             <button
               onClick={handleConnect}
+              disabled={connection.pending || !onConnect}
               className="w-full flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-full font-semibold"
             >
               <UserPlus className="h-4 w-4" />
-              Connect
+              {connection.pending ? 'Pending' : 'Connect'}
             </button>
           )}
         </div>

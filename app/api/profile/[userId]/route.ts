@@ -81,6 +81,9 @@ export async function GET(
 
     const isOwnProfile = Boolean(currentUserId) && userId === currentUserId
 
+    const privacy = await prisma.privacySettings.findUnique({ where: { userId }, select: { showConnectionsToOthers: true } })
+    const connectionCount = isOwnProfile || privacy?.showConnectionsToOthers !== false ? await prisma.connection.count({ where: { status: 'ACCEPTED', OR: [{ fromUserId: userId }, { toUserId: userId }] } }) : null
+
     if (!profile) {
       // Return basic user info if profile doesn't exist yet
       const user = await prisma.user.findUnique({
@@ -123,6 +126,7 @@ export async function GET(
         causes: [],
         sectionOrder: null,
         connectionStatus: connectionStatus?.status || null,
+      connectionCount,
         isOwnProfile,
       }, {
         headers: { 'Cache-Control': 'private, no-store' },
@@ -247,6 +251,7 @@ export async function GET(
       causes,
       sectionOrder: profileSettings?.sectionOrder || null,
       connectionStatus: connectionStatus?.status || null,
+      connectionCount,
       isOwnProfile,
     }, {
       headers: { 'Cache-Control': 'private, no-store' },

@@ -1,0 +1,66 @@
+warning: in the working copy of '.runtime/generated-resumes.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '.runtime/newsletter-subs.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/api/network/newsletters/route.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/api/newsletters/[newsletterId]/subscribe/route.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/auth/signin/page.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/calls/layout.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/events/[eventId]/page.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/events/page.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/feed/FeedClient.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/media-library/layout.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/network/newsletters/NewslettersClient.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/profile/edit/page.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/profile/sections/add/page.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/streams/layout.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'components/CreatePostTrigger.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'components/Sidebar.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/newsletter-subs.ts', LF will be replaced by CRLF the next time Git touches it
+ .runtime/generated-resumes.json                    |  27 [32m+[m
+ .runtime/newsletter-subs.json                      |   2 [32m+[m[31m-[m
+ app/api/articles/route.ts                          |   3 [32m+[m
+ app/api/events/route.ts                            |  26 [32m+[m[31m-[m
+ app/api/learning/paths/route.ts                    |  34 [32m+[m[31m-[m
+ app/api/network/newsletters/route.ts               |  14 [32m+[m[31m-[m
+ .../newsletters/[newsletterId]/subscribe/route.ts  |  41 [32m+[m[31m-[m
+ app/api/sales/leads/route.ts                       | 334 [32m++++++++++[m[31m---[m
+ app/articles/ArticlesClient.tsx                    | 510 [32m++++++++++++++++++[m[31m-[m
+ app/auth/signin/page.tsx                           | 108 [32m++[m[31m--[m
+ app/calls/layout.tsx                               |   8 [31m-[m
+ app/components/CertificationsSection.tsx           |  22 [32m+[m[31m-[m
+ app/components/ProfileContent.tsx                  |  14 [32m+[m[31m-[m
+ app/components/ProfileHeader.tsx                   |  39 [32m+[m[31m-[m
+ app/components/SkillsSection.tsx                   |  18 [32m+[m[31m-[m
+ app/components/VolunteerSection.tsx                |  12 [32m+[m[31m-[m
+ app/events/[eventId]/page.tsx                      | 547 [32m+++++++++++++[m[31m--------[m
+ app/events/create/page.tsx                         |  15 [32m+[m[31m-[m
+ app/events/page.tsx                                |  21 [32m+[m
+ app/feed/FeedClient.tsx                            | 106 [32m++[m[31m--[m
+ app/games/[slug]/page.tsx                          |   2 [32m+[m[31m-[m
+ app/games/layout.tsx                               |  13 [32m+[m[31m-[m
+ app/games/page.tsx                                 |   4 [32m+[m[31m-[m
+ app/groups/create/page.tsx                         |   2 [32m+[m[31m-[m
+ app/jobs/post/PostJobClient.tsx                    |  25 [31m-[m
+ app/media-library/layout.tsx                       |   9 [31m-[m
+ app/network/newsletters/NewslettersClient.tsx      | 136 [32m+++[m[31m--[m
+ app/profile/ProfileEditClient.tsx                  |  35 [32m+[m[31m-[m
+ app/profile/edit/about/page.tsx                    |  59 [32m+[m[31m--[m
+ app/profile/edit/education/page.tsx                |  44 [32m+[m[31m-[m
+ app/profile/edit/experience/page.tsx               |  48 [32m+[m[31m-[m
+ app/profile/edit/page.tsx                          |  10 [32m+[m[31m-[m
+ app/profile/edit/skills/page.tsx                   |  62 [32m++[m[31m-[m
+ app/profile/endorsements/page.tsx                  |  29 [32m+[m[31m-[m
+ app/profile/honors/page.tsx                        |   2 [32m+[m[31m-[m
+ app/profile/patents/page.tsx                       |   8 [32m+[m[31m-[m
+ app/profile/projects/page.tsx                      |   6 [32m+[m[31m-[m
+ app/profile/publications/page.tsx                  |   2 [32m+[m[31m-[m
+ app/profile/saved/page.tsx                         |  69 [32m++[m[31m-[m
+ app/profile/sections/add/page.tsx                  |  57 [32m+[m[31m--[m
+ app/profile/volunteer/page.tsx                     |  12 [32m+[m[31m-[m
+ app/sales/SalesNavigatorClient.tsx                 |   7 [32m+[m[31m-[m
+ app/settings/language/page.tsx                     |  11 [32m+[m[31m-[m
+ app/streams/layout.tsx                             |   9 [31m-[m
+ components/CreatePostTrigger.tsx                   |  47 [32m+[m[31m-[m
+ components/LearningPathsUI.tsx                     | 134 [32m+++[m[31m--[m
+ components/Sidebar.tsx                             | 106 [32m+[m[31m---[m
+ lib/newsletter-subs.ts                             |  25 [32m+[m
+ 48 files changed, 1918 insertions(+), 956 deletions(-)

@@ -2,7 +2,7 @@
 
 export const dynamic = 'force-dynamic'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { Header } from '@/components/Header'
 import { Modal } from '@/components/ui/Modal'
@@ -50,6 +50,11 @@ export default function EducationEditPage() {
     activities: []
   })
 
+  const normalize = (row: any): Education => ({ ...row, startDate: row.startDate?.slice(0, 7) || '', endDate: row.endDate?.slice(0, 7) || '', degree: row.degree || '', fieldOfStudy: row.fieldOfStudy || '', grade: row.grade || '', description: row.activities || '', activities: [] })
+  useEffect(() => {
+    fetch('/api/profile/me').then(async res => { if (!res.ok) throw new Error('Could not load profile'); return res.json() }).then(data => setEducations((data.educations || []).map(normalize))).catch(e => alert(e.message))
+  }, [])
+
   const handleAddNew = () => {
     setFormData({
       id: Date.now().toString(),
@@ -72,24 +77,18 @@ export default function EducationEditPage() {
     setShowForm(true)
   }
 
-  const handleSave = () => {
-    if (!formData.school || !formData.degree) {
-      alert('Please fill in all required fields')
-      return
-    }
-
-    if (editingId) {
-      setEducations(educations.map(e => e.id === editingId ? formData : e))
-    } else {
-      setEducations([...educations, formData])
-    }
-
-    setShowForm(false)
-    setEditingId(null)
+  const handleSave = async () => {
+    if (!formData.school.trim() || !formData.degree.trim()) { alert('Please fill in all required fields'); return }
+    const payload = { ...formData, startDate: formData.startDate ? `${formData.startDate}-01` : null, endDate: formData.endDate ? `${formData.endDate}-01` : null, activities: formData.description }
+    try {
+      const res = await fetch('/api/profile/education' + (editingId ? `/${editingId}` : ''), { method: editingId ? 'PATCH' : 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+      const row = await res.json(); if (!res.ok) throw new Error(row.error || 'Unable to save')
+      setEducations(prev => editingId ? prev.map(e => e.id === editingId ? normalize(row) : e) : [...prev, normalize(row)])
+      setShowForm(false); setEditingId(null)
+    } catch (e) { alert(e instanceof Error ? e.message : 'Unable to save') }
   }
-
-  const handleDelete = (id: string) => {
-    setEducations(educations.filter(e => e.id !== id))
+  const handleDelete = async (id: string) => {
+    try { const res = await fetch(`/api/profile/education/${id}`, { method: 'DELETE' }); if (!res.ok) throw new Error('Unable to delete'); setEducations(prev => prev.filter(e => e.id !== id)) } catch (e) { alert(e instanceof Error ? e.message : 'Unable to delete') }
   }
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {

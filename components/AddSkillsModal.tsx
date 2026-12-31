@@ -2,6 +2,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
 import { useState } from 'react';
+import { SKILLS } from '@/lib/profile-catalog';
 import { Modal } from '@/components/ui/Modal';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
@@ -43,7 +44,7 @@ export default function AddSkillsModal({
 
       if (!res.ok) {
         const error = await res.json();
-        throw new Error(error.message || 'Failed to save');
+        throw new Error(error.error || error.message || 'Failed to save');
       }
 
       showToast('Skill added!', 'success');
@@ -65,7 +66,7 @@ export default function AddSkillsModal({
     >
       <div className="space-y-4">
         <Input
-          label="Skill Name *"
+          label="Skill Name *" list="profile-skill-suggestions"
           value={skillName}
           onChange={(e) => setSkillName(e.target.value)}
           placeholder="e.g., React, Python, Project Management"
@@ -76,6 +77,7 @@ export default function AddSkillsModal({
           }}
         />
 
+        <datalist id="profile-skill-suggestions">{SKILLS.map(skill => <option key={skill} value={skill} />)}</datalist>
         <div className="flex justify-end gap-2 pt-4 border-t">
           <Button variant="outline" onClick={onClose}>
             Cancel

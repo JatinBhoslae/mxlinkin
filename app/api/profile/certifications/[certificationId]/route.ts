@@ -1,3 +1,4 @@
+import { validDateRange } from '@/lib/qa-validation'
 // Delete/Update Certification
 import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@/lib/api-auth';
@@ -41,7 +42,7 @@ export async function DELETE(
 
     const certification = await prisma.profileCertification.findUnique({
       where: { id: certificationId },
-      select: { profileId: true }
+      select: { profileId: true, issueDate: true, expirationDate: true, doesNotExpire: true }
     });
 
     if (!certification) {
@@ -101,7 +102,7 @@ export async function PATCH(
 
     const certification = await prisma.profileCertification.findUnique({
       where: { id: certificationId },
-      select: { profileId: true }
+      select: { profileId: true, issueDate: true, expirationDate: true, doesNotExpire: true }
     });
 
     if (!certification) {
@@ -116,6 +117,7 @@ export async function PATCH(
         { status: 403 });
     }
 
+    if (!validDateRange(validated.issueDate === undefined ? certification.issueDate : validated.issueDate, (validated.doesNotExpire ?? certification.doesNotExpire) ? null : (validated.expirationDate === undefined ? certification.expirationDate : validated.expirationDate))) return NextResponse.json({ error: 'End date cannot be earlier than start date, and dates must be valid.' }, { status: 400 })
     const updateData: any = {};
     if (validated.name) updateData.name = validated.name;
     if (validated.issuingOrganization) updateData.issuingOrganization = validated.issuingOrganization;
@@ -125,6 +127,7 @@ export async function PATCH(
     if (validated.credentialUrl !== undefined) updateData.credentialUrl = validated.credentialUrl || null;
     if (validated.doesNotExpire !== undefined) updateData.doesNotExpire = validated.doesNotExpire;
 
+    if (validated.doesNotExpire ?? certification.doesNotExpire) updateData.expirationDate = null;
     const updated = await prisma.profileCertification.update({
       where: { id: certificationId },
       data: updateData

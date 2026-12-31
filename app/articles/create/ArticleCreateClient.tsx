@@ -46,7 +46,7 @@ export default function ArticleCreateClient() {
   }
 
   const handleSave = async (workflowState: WorkflowState, publishNow = false) => {
-    if (!session?.user?.id || !title.trim() || !content.trim()) {
+    if (!title.trim() || !content.trim()) {
       alert('Please fill in all fields before saving')
       return
     }
@@ -68,10 +68,11 @@ export default function ArticleCreateClient() {
 
       if (response.ok) {
         const article = await response.json()
-        alert('Article published successfully!')
+        alert(publishNow ? 'Article published successfully!' : 'Article saved successfully!')
         router.push(`/articles/${article.id}`)
       } else {
-        alert('Failed to publish article')
+        const result = await response.json().catch(() => null)
+        alert(response.status === 401 ? 'Please sign in again before saving.' : result?.error || 'Failed to save article')
       }
     } catch (error) {
       console.error(error)

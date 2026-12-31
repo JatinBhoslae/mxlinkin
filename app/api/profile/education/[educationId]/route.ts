@@ -1,3 +1,4 @@
+import { validDateRange } from '@/lib/qa-validation'
 import { auth } from '@/lib/api-auth'
 import { prisma } from '@/lib/db'
 import { NextRequest, NextResponse } from 'next/server'
@@ -19,7 +20,7 @@ export async function DELETE(
 
     const education = await prisma.education.findUnique({
       where: { id: educationId },
-      select: { profileId: true }
+      select: { profileId: true, startDate: true, endDate: true }
     })
 
     if (!education) {
@@ -69,7 +70,7 @@ export async function PATCH(
 
     const education = await prisma.education.findUnique({
       where: { id: educationId },
-      select: { profileId: true }
+      select: { profileId: true, startDate: true, endDate: true }
     })
 
     if (!education) {
@@ -88,14 +89,16 @@ export async function PATCH(
         { status: 403 })
     }
 
+    if (!validDateRange(body.startDate === undefined ? education.startDate : body.startDate, (body.endDate === undefined ? education.endDate : body.endDate))) return NextResponse.json({ error: 'End date cannot be earlier than start date, and dates must be valid.' }, { status: 400 })
     const updated = await prisma.education.update({
       where: { id: educationId },
 
       data: {
         ...(body.school && { school: body.school }),
+        ...(body.degree !== undefined && { degree: body.degree }),
         ...(body.fieldOfStudy !== undefined && { fieldOfStudy: body.fieldOfStudy }),
-        ...(body.startDate && { startDate: new Date(body.startDate) }),
-        ...(body.endDate && { endDate: new Date(body.endDate) }),
+        ...(body.startDate !== undefined && { startDate: body.startDate ? new Date(body.startDate) : null }),
+        ...(body.endDate !== undefined && { endDate: body.endDate ? new Date(body.endDate) : null }),
         ...(body.grade !== undefined && { grade: body.grade }),
         ...(body.activities !== undefined && { activities: body.activities })
       }

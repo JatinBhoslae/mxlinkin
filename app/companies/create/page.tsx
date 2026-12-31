@@ -1,5 +1,7 @@
 'use client'
 
+import { uploadCompanyImage } from '@/lib/company-image-upload'
+
 export const dynamic = 'force-dynamic'
 
 import { useState } from 'react'
@@ -242,12 +244,13 @@ export default function CreateCompanyPage() {
                     </label>
                     <input
                       id="company-logo"
-                      type="url"
+                      type="text"
                       value={formData.logoUrl}
                       onChange={(e) => setFormData({ ...formData, logoUrl: e.target.value })}
                       className={inputClassName}
                       placeholder="https://example.com/logo.png"
                     />
+                    <input type="file" accept="image/jpeg,image/png,image/gif,image/webp" aria-label="Upload logo" className="mt-2 text-sm" onChange={async e => { const file = e.target.files?.[0]; if (!file) return; try { const url = await uploadCompanyImage(file); setFormData(prev => ({ ...prev, logoUrl: url })) } catch (error) { setError(error instanceof Error ? error.message : 'Upload failed') } } } />
                   </div>
                   <div>
                     <label htmlFor="company-banner" className={labelClassName}>
@@ -255,12 +258,13 @@ export default function CreateCompanyPage() {
                     </label>
                     <input
                       id="company-banner"
-                      type="url"
+                      type="text"
                       value={formData.bannerUrl}
                       onChange={(e) => setFormData({ ...formData, bannerUrl: e.target.value })}
                       className={inputClassName}
                       placeholder="https://example.com/cover.jpg"
                     />
+                    <input type="file" accept="image/jpeg,image/png,image/gif,image/webp" aria-label="Upload banner" className="mt-2 text-sm" onChange={async e => { const file = e.target.files?.[0]; if (!file) return; try { const url = await uploadCompanyImage(file); setFormData(prev => ({ ...prev, bannerUrl: url })) } catch (error) { setError(error instanceof Error ? error.message : 'Upload failed') } } } />
                   </div>
                 </div>
               </div>

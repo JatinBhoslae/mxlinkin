@@ -171,7 +171,7 @@ export async function POST(req: NextRequest) {
     // Generate secure unique filename using crypto.randomUUID()
     const timestamp = Date.now();
     const secureRandom = crypto.randomUUID();
-    const fileExtension = (file.name.split(".").pop() || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    const fileExtension = ({ 'image/jpeg': 'jpg', 'image/png': 'png', 'image/gif': 'gif', 'image/webp': 'webp' } as Record<string, string>)[file.type] || (file.name.split(".").pop() || '').toLowerCase().replace(/[^a-z0-9]/g, '');
     const filename = `${timestamp}-${secureRandom}.${fileExtension}`;
 
     // Determine upload directory based on type

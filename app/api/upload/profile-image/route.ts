@@ -4,6 +4,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { writeFile, mkdir } from 'fs/promises'
 import { join } from 'path'
 import { existsSync } from 'fs'
+import { randomUUID } from 'crypto'
 
 const UPLOAD_DIR = join(process.cwd(), 'public', 'uploads')
 const MAX_FILE_SIZE = 5 * 1024 * 1024 // 5MB
@@ -28,7 +29,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Validate file type
-    if (!file.type.startsWith('image/')) {
+    if (!(file instanceof File) || !['image/jpeg', 'image/png', 'image/gif', 'image/webp'].includes(file.type)) {
       return NextResponse.json(
         { error: 'File must be an image' },
         { status: 400 }
@@ -49,13 +50,14 @@ export async function POST(request: NextRequest) {
     }
 
     // Generate unique filename
-    const timestamp = Date.now()
-    const ext = file.name.split('.').pop()
-    const filename = `${session.user.id}-${timestamp}.${ext}`
+    const ext = ({ 'image/jpeg': 'jpg', 'image/png': 'png', 'image/gif': 'gif', 'image/webp': 'webp' } as Record<string, string>)[file.type]
+    const filename = `${randomUUID()}.${ext}`
     const filepath = join(UPLOAD_DIR, filename)
 
     // Convert file to buffer and write
     const buffer = Buffer.from(await file.arrayBuffer())
+    const valid = file.type === 'image/jpeg' ? buffer.subarray(0, 3).equals(Buffer.from([255,216,255])) : file.type === 'image/png' ? buffer.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])) : file.type === 'image/gif' ? ['GIF87a','GIF89a'].includes(buffer.subarray(0,6).toString()) : buffer.subarray(0,4).toString() === 'RIFF' && buffer.subarray(8,12).toString() === 'WEBP'
+    if (!valid) return NextResponse.json({ error: 'Invalid image file' }, { status: 400 })
     await writeFile(filepath, buffer)
 
     const imageUrl = `/uploads/${filename}`

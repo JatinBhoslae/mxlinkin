@@ -1,3 +1,4 @@
+import { knownSkill } from '@/lib/profile-catalog'
 /**
  * GET  /api/skills/me  — list all skills for the current user
  * POST /api/skills/me  — add a skill for the current user
@@ -48,10 +49,10 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    const { name } = await req.json()
+    const name = knownSkill((await req.json()).name)
 
-    if (!name?.trim()) {
-      return NextResponse.json({ error: 'Skill name is required' }, { status: 400 })
+    if (!name) {
+      return NextResponse.json({ error: 'Choose a recognized skill' }, { status: 400 })
     }
 
     const profile = await prisma.profile.findUnique({
