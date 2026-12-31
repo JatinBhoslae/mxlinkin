@@ -6,6 +6,8 @@ import { useEffect, useRef, useState } from 'react'
 import { signOut, useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
+import { PhoneNumberInput } from '@/components/PhoneNumberInput'
+import { validPhone } from '@/lib/qa-validation'
 import { Modal } from '@/components/ui/Modal'
 import SettingsOverview from '../page'
 import SubscriptionStatus from '@/components/subscription-status'
@@ -101,7 +103,9 @@ export default function AccountSettingsPage() {
     return () => controller.abort()
   }, [activeView])
 
+  // QA: reject incomplete phone numbers before account settings submission.
   const handleSave = async () => {
+    if (!validPhone(accountData.phoneNumber)) { alert("Choose a country code and enter a valid phone number."); return }
     setLoading(true)
     try {
       const response = await fetch('/api/settings', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ phone: accountData.phoneNumber || null, accountPreferences: { language: accountData.language, timezone: accountData.timezone, emailFrequency: accountData.emailFrequency } }) })
@@ -398,13 +402,7 @@ export default function AccountSettingsPage() {
               <label className="block text-sm font-semibold text-gray-900 mb-1">
                 Phone Number
               </label>
-              <input
-                type="tel"
-                value={accountData.phoneNumber}
-                onChange={(e) => setAccountData({ ...accountData, phoneNumber: e.target.value })}
-                className="w-full px-3 py-1.5 border border-gray-300 rounded-lg bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                placeholder="+1 (555) 123-4567"
-              />
+              <PhoneNumberInput name="phoneNumber" value={accountData.phoneNumber} onChange={phoneNumber=>setAccountData(prev=>({...prev,phoneNumber}))}/>
               <p className="text-xs text-gray-500 mt-1">
                 Used for account recovery and two-factor authentication
               </p>

@@ -57,7 +57,7 @@ export function CreatePostModal({ isOpen, onClose, userImage, userName, companyI
   const [collabResults,setCollabResults]=useState<Array<{id:string;name:string|null}>>([])
   const [collabOpen,setCollabOpen]=useState(false)
   // QA: suggest accepted connections for consent-based public post collaboration.
-  useEffect(()=>{if(!isOpen||!collabOpen||companyId)return;const c=new AbortController();const timer=setTimeout(()=>{fetch(`/api/posts/collaborations?mode=connections&q=${encodeURIComponent(collabQuery)}`,{signal:c.signal}).then(r=>r.ok?r.json():{users:[]}).then(d=>{if(!c.signal.aborted)setCollabResults(d.users||[])}).catch(()=>{})},250);return()=>{clearTimeout(timer);c.abort()}},[isOpen,collabOpen,companyId,collabQuery])
+  useEffect(()=>{if(!isOpen||!collabOpen||companyId||!collabQuery.trim()){setCollabResults([]);return;}const c=new AbortController();const timer=setTimeout(()=>{fetch(`/api/posts/collaborations?mode=connections&q=${encodeURIComponent(collabQuery)}`,{signal:c.signal}).then(r=>r.ok?r.json():{users:[]}).then(d=>{if(!c.signal.aborted)setCollabResults(d.users||[])}).catch(()=>{})},250);return()=>{clearTimeout(timer);c.abort()}},[isOpen,collabOpen,companyId,collabQuery])
   const [draftAvailable, setDraftAvailable] = useState(false)
   const [draftError, setDraftError] = useState('')
   const [draftBusy, setDraftBusy] = useState(false)
@@ -305,21 +305,20 @@ export function CreatePostModal({ isOpen, onClose, userImage, userName, companyI
   async function saveDraft() {
     setDraftError(''); setDraftBusy(true)
     try {
-      if (collaborators.length && !window.confirm('Collaborator invitations are sent only on publication and are not saved in drafts. Save without collaborators?')) return
       if (draftAvailable && !loadedDraft && !window.confirm('Replace the existing saved draft?')) return
-      const res = await fetch('/api/posts/draft', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content, visibility, media: uploadedMedia.map(item=>item.id), scheduledFor: isScheduling ? scheduledFor : null }) })
+      const res = await fetch('/api/posts/draft', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content, visibility, media: uploadedMedia.map(item=>item.id), collaboratorIds:collaborators.map(c=>c.id), scheduledFor: isScheduling ? scheduledFor : null }) })
       const result = await res.json().catch(()=>null)
       if (!res.ok) throw new Error(result?.error || 'Unable to save draft')
-      setDraftAvailable(true); resetAndClose()
+      setDraftAvailable(true); resetAndClose(); window.dispatchEvent(new Event('post-draft:changed'))
     } catch (e) { setDraftError(e instanceof Error ? e.message : 'Unable to save draft') } finally { setDraftBusy(false) }
   }
   async function loadDraft() {
-    if ((content.trim() || uploadedMedia.length) && !confirm('Replace current work with the saved draft?')) return
+    if ((content.trim() || uploadedMedia.length || collaborators.length) && !confirm('Replace current work with the saved draft?')) return
     try {
       const res = await fetch('/api/posts/draft', { cache: 'no-store' }); const data = await res.json()
       if (!res.ok || !data.draft) throw new Error('Unable to load draft')
       setContent(data.draft.content); setVisibility(data.draft.visibility as Visibility)
-      setUploadedMedia(data.draft.media || []); setScheduledFor(data.draft.scheduledFor || ''); setIsScheduling(Boolean(data.draft.scheduledFor)); setLoadedDraft(true)
+      setUploadedMedia(data.draft.media || []); setCollaborators(data.draft.collaborators||[]); setScheduledFor(data.draft.scheduledFor || ''); setIsScheduling(Boolean(data.draft.scheduledFor)); setLoadedDraft(true)
       setDraftError('')
     } catch(e) {setDraftError(e instanceof Error ? e.message : 'Unable to load draft')}
   }
@@ -499,8 +498,7 @@ export function CreatePostModal({ isOpen, onClose, userImage, userName, companyI
             </button>
           </div>
 
-          {!companyId && <div className="px-4 pb-2 flex gap-3 text-sm text-blue-700">{draftAvailable && <><button type="button" onClick={() => void loadDraft()}>Resume saved draft</button><button type="button" onClick={() => void deleteDraft()}>Delete draft</button></>}{draftError && <p role="alert" className="text-red-700">{draftError}</p>}</div>}
-          {!companyId && <div className="px-4 pb-3 text-sm"><div className="flex gap-4"><button type="button" className="text-blue-700" onClick={()=>setCollabOpen(v=>!v)}>Add collaborators</button><a href="/feed/collaborations" target="_blank" rel="noopener noreferrer" className="text-blue-700">Collaboration invitations</a></div>{collabOpen&&<div className="mt-2 border rounded p-2"><p className="text-xs text-gray-600">Invite up to five connections for a public personal post. Attribution appears only after acceptance.</p><input aria-label="Search connections" placeholder="Search connections" value={collabQuery} onChange={e=>setCollabQuery(e.target.value)} className="border rounded p-2 w-full my-2"/>{collabResults.filter(u=>!collaborators.some(c=>c.id===u.id)).map(u=><button type="button" key={u.id} disabled={collaborators.length>=5} onClick={()=>setCollaborators(old=>[...old,u])} className="block text-blue-700 py-1">+ {u.name||'Member'}</button>)}</div>}{collaborators.map(u=><button key={u.id} type="button" className="border rounded-full px-2 py-1 mr-1 mt-2" onClick={()=>setCollaborators(old=>old.filter(c=>c.id!==u.id))}>{u.name||'Member'} ×</button>)}</div>}
+          {draftError && <p role="alert" className="px-4 pb-2 text-sm text-red-700">{draftError}</p>}
           {/* Scrollable body */}
           <div ref={scrollRef} className="max-h-[calc(100vh-220px)] overflow-y-auto">
             {/* Author row + visibility dropdown */}
@@ -533,6 +531,9 @@ export function CreatePostModal({ isOpen, onClose, userImage, userName, companyI
                     Post to {visibilityLabel}
                     <ChevronDown size={12} />
                   </button>
+                  {/* QA: collaborator and saved draft controls sit next to the audience, not in a separate post inbox. */}
+                  {!companyId && <button type="button" onClick={()=>setCollabOpen(v=>!v)} aria-expanded={collabOpen} className="ml-1 mt-1 inline-flex items-center rounded-full bg-gray-100 px-3 py-1 text-xs font-semibold hover:bg-gray-200">Add collaborators{collaborators.length?` (${collaborators.length})`:''}</button>}
+                  {!companyId && draftAvailable && <button type="button" onClick={()=>void loadDraft()} className="ml-1 mt-1 rounded-full bg-gray-100 px-3 py-1 text-xs font-semibold text-blue-700">Draft</button>}
                 </div>
               </div>
 
@@ -563,6 +564,8 @@ export function CreatePostModal({ isOpen, onClose, userImage, userName, companyI
               )}
             </div>
 
+            {!companyId && collabOpen && <section className="mx-4 mb-3 rounded-lg border border-gray-200 bg-white p-4 shadow-sm"><div className="flex justify-between"><h3 className="font-semibold">Add collaborators</h3><button type="button" onClick={()=>setCollabOpen(false)} className="text-gray-600">Done</button></div><p className="text-xs text-gray-600 mt-1">Invite up to five connections. They will receive a notification after you publish.</p><input aria-label="Search connections" placeholder="Search by name" value={collabQuery} onChange={e=>setCollabQuery(e.target.value)} className="border border-gray-300 rounded-lg p-2 w-full my-3"/><div className="max-h-44 overflow-y-auto">{collabQuery.trim() && collabResults.filter(u=>!collaborators.some(c=>c.id===u.id)).map(u=><button key={u.id} type="button" disabled={collaborators.length>=5} onClick={()=>{setCollaborators(old=>[...old,u]);setCollabQuery('')}} className="flex items-center gap-2 w-full text-left p-2 rounded hover:bg-gray-100"><span className="bg-blue-100 rounded-full w-8 h-8 grid place-items-center">{u.name?.[0]||'M'}</span>{u.name||'Member'}<span className="ml-auto text-blue-700">Add</span></button>)}</div></section>}
+            {!companyId && collaborators.length>0 && <div className="px-4 pb-2 flex flex-wrap gap-2">{collaborators.map(u=><button key={u.id} type="button" className="rounded-full bg-blue-50 border border-blue-200 px-3 py-1 text-sm" onClick={()=>setCollaborators(old=>old.filter(c=>c.id!==u.id))}>{u.name||'Member'} ×</button>)}</div>}
             {/* Content editor */}
             <form id="create-post-form" onSubmit={handleSubmit}>
               <div className="px-4">

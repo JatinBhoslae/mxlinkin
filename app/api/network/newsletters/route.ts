@@ -34,10 +34,13 @@ export async function GET() {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
+    // QA: combine database-backed newsletter subscriptions with legacy subscriptions.
+    const newRows=await prisma.qaNewsletter.findMany({where:{subscribers:{some:{userId}}},include:{owner:{select:{name:true}},_count:{select:{subscribers:true}}}});
+    const persisted=newRows.map(n=>({id:n.id,title:n.title,description:n.description,publisher:n.owner.name||'Member',topic:'General',frequency:n.frequency,subscribers:n._count.subscribers,coverImage:n.coverImage}));
     const subscribedIds = getNewsletterSubscriptions(userId)
 
     if (subscribedIds.length === 0) {
-      return NextResponse.json({ newsletters: [] })
+      return NextResponse.json({ newsletters: persisted })
     }
 
     // 1. Fetch matching articles from Prisma
@@ -179,7 +182,7 @@ export async function GET() {
       }
     })
 
-    return NextResponse.json({ newsletters: myNewsletters })
+    return NextResponse.json({ newsletters: [...persisted,...myNewsletters.filter(n=>!persisted.some(p=>p.id===n.id))] })
   } catch (error) {
     console.error('Network newsletters error:', error)
     return NextResponse.json({ error: 'Failed to load newsletters' }, { status: 500 })

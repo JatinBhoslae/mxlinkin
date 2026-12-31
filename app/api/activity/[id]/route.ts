@@ -9,6 +9,7 @@ function mapPostActivity(post: {
   content: string;
   createdAt: Date;
   viewCount: number;
+  media?: Array<{id:string;url:string|null;contentType:string|null;size:number|null}>;
   author?: {
     id: string;
     name: string | null;
@@ -46,6 +47,7 @@ function mapPostActivity(post: {
       content: post.content,
       createdAt: post.createdAt,
       author: post.author || null,
+      media: post.media || [],
       _count: {
         reactions: post._count.reactions,
         comments: post._count.comments,
@@ -122,7 +124,8 @@ export async function GET(
   }
 
   const posts = await prisma.post.findMany({
-    where: { authorId: id, OR:[{visibility:"PUBLIC"}, ...(access.own ? [{authorId:id}] : access.connected ? [{visibility:"CONNECTIONS" as const}] : [])] },
+    // QA: accepted collaborators see a public personal post in their activity, never pending invitations.
+    where: { OR:[{authorId:id, OR:[{visibility:"PUBLIC"}, ...(access.own ? [{authorId:id}] : access.connected ? [{visibility:"CONNECTIONS" as const}] : [])]}, {visibility:"PUBLIC",groupId:null,collaborations:{some:{userId:id,status:"ACCEPTED"}}}] },
     orderBy: { createdAt: 'desc' },
     take: 50,
     select: {
@@ -130,6 +133,7 @@ export async function GET(
       content: true,
       createdAt: true,
       viewCount: true,
+      media: {select:{id:true,url:true,contentType:true,size:true}},
       author: {
         select: {
           id: true,

@@ -523,7 +523,7 @@ export default function ConnectionsClient() {
   }
 
   return (
-    <div className="overflow-hidden rounded-xl border border-slate-200/90 bg-white shadow-2xs">
+    <div className="overflow-visible rounded-xl border border-slate-200/90 bg-white shadow-2xs">
       {/* 1. Header Section */}
       <div className="p-4 sm:p-5 pb-3 sm:pb-4">
         {/* Total connections title */}
@@ -962,7 +962,7 @@ export default function ConnectionsClient() {
                 <div className="flex items-start gap-3 sm:gap-4 min-w-0 flex-1">
                   {/* Profile Photo */}
                   <Link
-                    href={`/profiles/${connection.userId}`}
+                    href={`/profile/${connection.userId}`}
                     className="relative shrink-0 block"
                     aria-label={`View ${connection.name}'s profile`}
                   >
@@ -997,7 +997,7 @@ export default function ConnectionsClient() {
                   {/* Name, Headline, Connected Date */}
                   <div className="min-w-0 flex-1 pr-1">
                     <Link
-                      href={`/profiles/${connection.userId}`}
+                      href={`/profile/${connection.userId}`}
                       className="block text-base font-bold text-slate-900 hover:text-[#0A66C2] hover:underline transition truncate"
                     >
                       {connection.name}
@@ -1043,7 +1043,7 @@ export default function ConnectionsClient() {
                         className="absolute right-0 top-full z-20 mt-1 w-48 rounded-xl border border-slate-200 bg-white py-1 shadow-xl"
                       >
                         <Link
-                          href={`/profiles/${connection.userId}`}
+                          href={`/profile/${connection.userId}`}
                           onClick={() => setActiveMenuId(null)}
                           className="flex w-full items-center gap-2 px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors"
                         >

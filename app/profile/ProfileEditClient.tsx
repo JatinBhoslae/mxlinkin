@@ -1,5 +1,6 @@
 'use client'
 // QA remediation: profile validation feedback and suggestions.
+import { PhoneNumberInput } from '@/components/PhoneNumberInput'
 import { profileFieldErrors } from '@/lib/qa-validation'
 import { ProfileSuggestions } from '@/components/ProfileSuggestions'
 
@@ -566,16 +567,8 @@ export default function ProfileEditClient() {
                   <label className="block text-sm font-semibold text-gray-900 mb-2">
                     Contact Phone
                   </label>
-                  <input
-                    type="tel"
-                    name="contactPhone"
-                    aria-invalid={Boolean(fieldErrors.contactPhone)}
-                    aria-describedby="contactPhone-error"
-                    value={formData.contactPhone}
-                    onChange={handleInputChange}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-700 focus:border-transparent"
-                    placeholder="+1 (555) 123-4567"
-                  />
+                  {/* QA: separate country code and national phone digits. */}
+                  <PhoneNumberInput value={formData.contactPhone} invalid={Boolean(fieldErrors.contactPhone)} onChange={contactPhone=>setFormData(prev=>({...prev,contactPhone}))}/>
                   {fieldErrors.contactPhone && <p id="contactPhone-error" role="alert" className="text-red-700 text-sm mt-1">{fieldErrors.contactPhone}</p>}
                 </div>
               </div>

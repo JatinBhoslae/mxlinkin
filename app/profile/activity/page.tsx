@@ -603,6 +603,7 @@ export default function ProfileActivityPage() {
                               shares: activity.postData._count?.shares ?? activity.engagement.shares ?? 0,
                             },
                             reactions: activity.postData.reactions || [],
+                            media: activity.postData.media || [],
                           }}
                           currentUserId={sidebarProfile?.user?.id || ''}
                           formatTimeAgo={(date: Date | string) => {

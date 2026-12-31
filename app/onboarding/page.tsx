@@ -956,7 +956,11 @@ function InterestsStep({ data, updateData, onNext, onBack, onSkip }: ProfileStep
         We&apos;ll help you discover relevant content
       </p>
       <input aria-label="Search topics" placeholder="Search topics" className="w-full border rounded p-2 mb-3" value={query} onChange={e => setQuery(e.target.value)} />
-      <p className="text-sm mb-2">Selected: {(data.interests || []).join(", ") || "None"} (max 25)</p><div className="flex flex-wrap gap-2">{topics.filter(t => t.toLowerCase().includes(query.toLowerCase())).map(topic => { const selected = (data.interests || []).includes(topic); return <button key={topic} aria-pressed={selected} className={`border rounded-full px-4 py-2 ${selected ? 'bg-blue-100 border-blue-700' : 'border-gray-300'}`} disabled={!selected && (data.interests || []).length >= 25} onClick={() => updateData({ interests: selected ? (data.interests || []).filter(t => t !== topic) : [...(data.interests || []), topic] })}>{selected ? '✓' : '+'} {topic}</button> })}</div>
+      {/* QA: keep selected topics visible, but suggest only matching topics after typing. */}
+      <p className="text-sm mb-2">Selected {(data.interests || []).length}/25</p>
+      <div className="flex flex-wrap gap-2 mb-3">{(data.interests || []).map(topic => <button key={topic} type="button" className="rounded-full border border-blue-700 bg-blue-50 px-3 py-2" onClick={()=>updateData({interests:(data.interests || []).filter(t=>t!==topic)})}>{topic} ×</button>)}</div>
+      {query.trim() && <div className="max-h-52 overflow-y-auto rounded-lg border border-gray-200 bg-white p-2 space-y-1">{topics.filter(t=>t.toLowerCase().includes(query.trim().toLowerCase()) && !(data.interests || []).includes(t)).slice(0,12).map(topic=><button key={topic} type="button" className="block w-full text-left p-2 rounded hover:bg-blue-50 disabled:opacity-50" disabled={(data.interests || []).length>=25} onClick={()=>{updateData({interests:[...(data.interests || []),topic]});setQuery('')}}>+ {topic}</button>)}{!topics.some(t=>t.toLowerCase().includes(query.trim().toLowerCase()) && !(data.interests || []).includes(t))&&<p className="p-2 text-sm text-gray-500">No matching topics.</p>}</div>}
+
 
       <div className="flex gap-3 mt-8">
         <button

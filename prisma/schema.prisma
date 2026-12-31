@@ -10,6 +10,8 @@ datasource db {
 model User {
   // QA: invited collaborators can accept, decline or withdraw attribution.
   postCollaborations PostCollaboration[]
+  qaNewsletters QaNewsletter[]
+  qaNewsletterSubscriptions QaNewsletterSubscription[]
   privacySettings PrivacySettings?
   personalPostDraft PersonalPostDraft?
   id                        String                      @id @default(uuid(7)) @db.Uuid
@@ -3529,6 +3531,8 @@ model PersonalPostDraft {
   visibility String @default("PUBLIC")
   // QA: owned upload IDs and optional local schedule input for resumed drafts.
   mediaIds String[] @default([])
+  // QA: candidate collaborators are saved but invitations are only sent on publication.
+  collaboratorIds String[] @default([])
   scheduledFor String?
   updatedAt DateTime @default(now()) @updatedAt
 }
@@ -3543,4 +3547,27 @@ model PostCollaboration {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
   @@id([postId,userId])
   @@index([userId,status])
+}
+
+// QA: persistent newsletter metadata and subscriptions for the new creation workflow.
+model QaNewsletter {
+ id String @id @default(uuid(7)) @db.Uuid
+ ownerId String @db.Uuid
+ owner User @relation(fields:[ownerId],references:[id],onDelete:Cascade)
+ title String
+ description String
+ frequency String
+ coverImage String?
+ createdAt DateTime @default(now())
+ subscribers QaNewsletterSubscription[]
+ @@index([ownerId])
+}
+model QaNewsletterSubscription {
+ newsletterId String @db.Uuid
+ userId String @db.Uuid
+ newsletter QaNewsletter @relation(fields:[newsletterId],references:[id],onDelete:Cascade)
+ user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+ createdAt DateTime @default(now())
+ @@id([newsletterId,userId])
+ @@index([userId])
 }

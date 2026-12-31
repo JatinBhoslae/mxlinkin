@@ -8,7 +8,7 @@ export const TITLES = ['Software Developer','Software Engineer','Frontend Develo
 export function ProfileSuggestions({ kind, id, query = '' }: { kind: 'location' | 'title' | 'company' | 'school' | 'degree' | 'field' | 'year'; id: string; query?: string }) {
   const [companies, setCompanies] = useState<string[]>([])
   useEffect(() => {
-    if (kind !== 'company') return
+    if (kind !== 'company' || !query.trim()) {setCompanies([]);return}
     const controller = new AbortController()
     const timer = setTimeout(() => {
       fetch(`/api/companies?q=${encodeURIComponent(query)}&limit=15`, { signal: controller.signal }).then(r => r.ok ? r.json() : { companies: [] }).then(data => { if (!controller.signal.aborted) setCompanies((data.companies || []).map((v: { name: string }) => v.name)) }).catch(() => {})
@@ -16,5 +16,5 @@ export function ProfileSuggestions({ kind, id, query = '' }: { kind: 'location' 
     return () => { clearTimeout(timer); controller.abort() }
   }, [kind, query])
   const options = kind === 'location' ? LOCATIONS : kind === 'title' ? TITLES : kind === 'school' ? SCHOOLS : kind === 'degree' ? DEGREES : kind === 'field' ? STUDY_FIELDS : kind === 'year' ? Array.from({length: 100}, (_, i) => String(new Date().getFullYear() + 15 - i)) : [...new Set([...companies, ...['Microsoft','Google','Amazon','Apple','IBM','Tata Consultancy Services','Infosys','Wipro','Accenture','Capgemini','Miracuves Solutions','Deloitte','Oracle','Meta','Adobe']])];
-  return <datalist id={id}>{options.filter(v => !query || v.toLowerCase().includes(query.toLowerCase())).slice(0, 100).map(v => <option key={v} value={v} />)}</datalist>
+  return <datalist id={id}>{options.filter(v => query.trim() !== '' && v.toLowerCase().includes(query.trim().toLowerCase())).slice(0, 100).map(v => <option key={v} value={v} />)}</datalist>
 }

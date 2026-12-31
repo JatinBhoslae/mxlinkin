@@ -3,7 +3,7 @@
 
 import { useState, useEffect, useMemo, useCallback, useRef } from 'react'
 import { useRouter } from 'next/navigation'
-import Link from 'next/link'
+import { CreateNewsletterModal } from '@/components/CreateNewsletterModal'
 import { Footer } from '@/components/Footer'
 import {
   Mail,
@@ -45,6 +45,7 @@ const DEFAULT_TRENDING_COUNT = 2
 
 export default function NewslettersClient() {
   const router = useRouter()
+  const [createOpen,setCreateOpen]=useState(false)
 
   // State
   const [newsletters, setNewsletters] = useState<SubscribedNewsletter[]>([])
@@ -163,6 +164,8 @@ export default function NewslettersClient() {
         console.error('Error fetching newsletters for trending:', err)
       }
 
+      // QA: new persistent newsletter entries take precedence over the legacy article catalogue.
+      const catalogue=await fetch('/api/newsletters/catalog',{cache:'no-store'});if(catalogue.ok){const data=await catalogue.json();trendingList.unshift(...(data.newsletters||[]).filter((n:TrendingNewsletter)=>!seenIds.has(n.id)))}
       setTrendingNewsletters(trendingList)
     } catch (err) {
       console.error('Error loading trending newsletters:', err)
@@ -312,7 +315,7 @@ export default function NewslettersClient() {
     if (typeof window === 'undefined') return
     const shareUrl = `${window.location.origin}/network/newsletters#${newsletter.id}`
     const text = `Check out this newsletter: ${newsletter.title} - ${shareUrl}`
-    router.push(`/messaging?text=${encodeURIComponent(text)}`)
+    router.push(`/messaging?newMessage=true&text=${encodeURIComponent(text)}`)
   }
 
   // Subscriber count summary text
@@ -329,12 +332,13 @@ export default function NewslettersClient() {
 
   return (
     <div className="space-y-6 sm:space-y-8">
+      {createOpen&&<CreateNewsletterModal onClose={()=>setCreateOpen(false)} onCreated={()=>{void loadSubscriptions();void loadTrending()}}/>}
       <div className="grid grid-cols-1 lg:grid-cols-10 gap-6 items-start">
       {/* ============================================================== */}
       {/* LEFT COLUMN: YOUR SUBSCRIPTIONS (~70%)                         */}
       {/* ============================================================== */}
       <section className="lg:col-span-7 min-w-0">
-        <div className="rounded-xl border border-gray-200 bg-white shadow-2xs overflow-hidden">
+        <div className="rounded-xl border border-gray-200 bg-white shadow-2xs overflow-visible">
           {/* Card Header */}
           <div className="px-5 py-4 border-b border-gray-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div>
@@ -347,13 +351,12 @@ export default function NewslettersClient() {
             </div>
 
             {/* Create Newsletter Button */}
-            <Link
-              href="/articles/create"
+            <button type="button" onClick={()=>setCreateOpen(true)}
               className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#0a66c2] px-4 py-1.5 text-xs sm:text-sm font-semibold text-[#0a66c2] hover:bg-blue-50 transition shrink-0 self-start sm:self-auto"
             >
               <Plus className="h-4 w-4" />
               <span>Create newsletter</span>
-            </Link>
+            </button>
           </div>
 
           {/* Loading State */}

@@ -91,7 +91,7 @@ export async function POST(req: NextRequest) {
     // Get the user ID from the session email
     const user = await prisma.user.findUnique({
       where: { email: session.user.email },
-      select: { id: true }
+      select: { id: true, name:true, image:true }
     })
 
     if (!user) {
@@ -130,7 +130,9 @@ export async function POST(req: NextRequest) {
       })
     }
 
-    const post = await prisma.post.create({
+    // QA: commit post, invitations and recipient notifications together.
+    const post = await prisma.$transaction(async tx => {
+    const created = await tx.post.create({
       data: {
         authorId: user.id,
         content: content.trim(),
@@ -173,6 +175,9 @@ export async function POST(req: NextRequest) {
       }
     });
 
+    if(inviteIds.length) await tx.notification.createMany({data:inviteIds.map(userId=>({userId,type:'ADMIN_MESSAGE' as const,data:{type:'post_collaboration_invite',actorId:user.id,actorName:user.name||'Member',actorImage:user.image,postId:created.id,message:'invited you to collaborate on a post.',link:'/feed/collaborations'}}))});
+    return created;
+    });
     return NextResponse.json(post, { status: 201 })
   } catch (error) {
     console.error('Create post error:', error)

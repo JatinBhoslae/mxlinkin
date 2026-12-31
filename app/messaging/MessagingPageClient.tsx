@@ -223,6 +223,7 @@ export default function MessagingPageClient() {
 
   // Composer state
   const [messageContent, setMessageContent] = useState('')
+  const pendingShareText=useRef('')
   const [sending, setSending] = useState(false)
   const [showEmojiPicker, setShowEmojiPicker] = useState(false)
   const [attachments, setAttachments] = useState<Attachment[]>([])
@@ -322,6 +323,7 @@ export default function MessagingPageClient() {
       if (res.ok && data?.id) {
         setShowNewMessageModal(false)
         setSelectedId(data.id)
+        if(pendingShareText.current){setMessageContent(pendingShareText.current);pendingShareText.current=""}
       }
     } catch (err) {
       console.error('Failed to start conversation:', err)
@@ -494,9 +496,11 @@ export default function MessagingPageClient() {
   useEffect(() => {
     if (!shouldStartNewMessage) return
     setShowNewMessageModal(true)
+    // QA: prefill shared profile/newsletter text for review; never send automatically.
+    const text=searchParams?.get('text'); pendingShareText.current=text?.slice(0,2000)||''
     void fetchConnections()
     router.replace('/messaging')
-  }, [shouldStartNewMessage, fetchConnections, router])
+  }, [shouldStartNewMessage, fetchConnections, router, searchParams])
 
   // Toggle star persistence
   const handleToggleStar = (convId: string) => {
@@ -1629,7 +1633,7 @@ export default function MessagingPageClient() {
               <h3 className="text-sm font-bold text-slate-900">New message</h3>
               <button
                 type="button"
-                onClick={() => setShowNewMessageModal(false)}
+                onClick={() => {pendingShareText.current="";setShowNewMessageModal(false)}}
                 className="rounded-full p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
               >
                 <X className="h-4 w-4" />

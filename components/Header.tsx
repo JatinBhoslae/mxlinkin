@@ -608,6 +608,8 @@ export function Header() {
                     </div>
 
                     <div className="mt-3 border-t border-[#E5E5E5] pt-3">
+                      {/* QA: directory navigation, not just company creation. */}
+                      <Link href="/companies" onClick={()=>setShowBusinessMenu(false)} className="block rounded-md px-2 py-2 text-sm font-semibold hover:bg-[#F3F6F8]">Browse company pages</Link>
                       <Link
                         href="/companies/create"
                         onClick={() => setShowBusinessMenu(false)}

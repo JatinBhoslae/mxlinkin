@@ -1,5 +1,6 @@
 'use client'
 // QA remediation: profile connection count, Resources, editing and Activity composer.
+import { ProfileResources } from '@/components/ProfileResources'
 import { CreatePostModal } from '@/components/CreatePostModal'
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -696,7 +697,7 @@ export default function ProfileClient({ userId, currentUser }: ProfileClientProp
                   )}
                 </div>
 
-                {typeof profile.connectionCount === 'number' && <div className="mt-2 text-sm font-semibold text-[#0a66c2]">{isOwnProfile ? <Link href="/network">{profile.connectionCount >= 500 ? '500+' : profile.connectionCount} connections</Link> : <span>{profile.connectionCount >= 500 ? '500+' : profile.connectionCount} connections</span>}</div>}
+                {typeof profile.connectionCount === 'number' && <div className="mt-2 text-sm font-semibold text-[#0a66c2]">{isOwnProfile ? <Link href="/network/connections">{profile.connectionCount >= 500 ? '500+' : profile.connectionCount} connections</Link> : <span>{profile.connectionCount >= 500 ? '500+' : profile.connectionCount} connections</span>}</div>}
                 {/* Open to Work Badge */}
                 {profileData?.openToWork && (
                   <div className="mt-4 rounded-xl bg-blue-50/70 border border-blue-200/60 p-3 sm:p-4">
@@ -731,7 +732,8 @@ export default function ProfileClient({ userId, currentUser }: ProfileClientProp
                       >
                         Add section
                       </Link>
-                      <details className="relative"><summary className="cursor-pointer list-none inline-flex h-9 items-center rounded-full border border-gray-400 px-4 text-sm font-semibold">Resources</summary><div className="absolute z-30 mt-1 w-48 rounded-lg bg-white border shadow p-2 space-y-2"><Link className="block p-1" href="/profile/saved">Saved items</Link><Link className="block p-1" href="/profile/activity">Activity</Link><button className="block p-1" onClick={() => window.print()}>Print / Save as PDF</button><button className="block p-1" onClick={() => void navigator.clipboard.writeText(window.location.href)}>Copy profile link</button></div></details>
+                      {/* QA: accessible profile resource actions with a canonical member URL. */}
+                      <ProfileResources userId={userId} name={displayName} createdAt={user.createdAt}/>
                     </>
                   ) : (
                     <>
@@ -998,6 +1000,7 @@ export default function ProfileClient({ userId, currentUser }: ProfileClientProp
                               shares: item.postData._count?.shares ?? 0,
                             },
                             reactions: item.postData.reactions || [],
+                            media: item.postData.media || [],
                           }}
                           currentUserId={currentUser?.id || ''}
                           formatTimeAgo={(date: Date) => formatDate(date.toISOString()) || 'Recently'}

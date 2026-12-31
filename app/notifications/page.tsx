@@ -26,6 +26,7 @@ import {
   Sparkles,
 } from 'lucide-react'
 import { NotificationType } from '@prisma/client'
+import { CollaborationNotificationActions } from '@/components/CollaborationNotificationActions'
 
 interface NotificationData {
   id: string
@@ -140,7 +141,7 @@ function formatNotificationTime(dateString: string): string {
 function getNotificationDetails(notif: NotificationData) {
   const data = notif.data || {}
   let actorName = notif.actor?.name || data.actorName || ''
-  const actorImage = (notif.actor?.image || data.actorImage || notif.user?.image || null) as string | null
+  const actorImage = (notif.actor?.image || data.actorImage || (data.type === 'post_collaboration_invite' ? null : notif.user?.image) || null) as string | null
   let message = notif.message || ''
   let subtext: string | null = null
   let link = notif.link || data.link || ''
@@ -749,6 +750,8 @@ export default function NotificationsPage() {
                           </span>
                         </Link>
 
+                        {/* QA: respond to collaboration invitations directly from notifications. */}
+                        {notification.data?.type === 'post_collaboration_invite' && notification.data.postId && session.user?.id && <CollaborationNotificationActions postId={notification.data.postId} userId={session.user.id} onHandled={()=>void handleMarkRead(notification.id)}/>}
                         {/* Subtext info */}
                         {details.subtext && (
                           <p className="mt-1 text-[11px] text-slate-500 flex items-center gap-1">

@@ -49,12 +49,14 @@ export interface EnhancedActivityFeed {
   relatedCount?: number;
 }
 
+// QA: include accepted public personal collaborations in the member’s own full activity.
 async function getPostActivity(userId: string, limit: number = 50, offset: number = 0) {
   return await prisma.post.findMany({
     where: {
-      authorId: userId
+      OR:[{authorId:userId},{visibility:"PUBLIC",groupId:null,collaborations:{some:{userId,status:"ACCEPTED"}}}]
     },
     include: {
+      media: true,
       author: {
         select: {
           id: true,
@@ -267,6 +269,7 @@ export async function getUserActivityFeed(userId: string, limit: number = 50, of
         content: post.content,
         createdAt: post.createdAt,
         author: post.author,
+        media: post.media,
         _count: {
           reactions: post.reactions.length,
           comments: post.comments.length,

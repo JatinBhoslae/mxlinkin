@@ -6,6 +6,9 @@ import { NextRequest, NextResponse } from 'next/server'
 export async function GET(req: NextRequest) {
   const session=await auth(); const id=session?.user?.id
   if(!id) return NextResponse.json({error:'Unauthorized'},{status:401})
+  // QA: return invitation status only to its recipient, for notification action buttons.
+  const postId=req.nextUrl.searchParams.get('postId');
+  if(postId){if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(postId))return NextResponse.json({error:'Invalid post'},{status:400}); const invite=await prisma.postCollaboration.findUnique({where:{postId_userId:{postId,userId:id}},select:{status:true,post:{select:{visibility:true}}}});return NextResponse.json({status:invite?.post.visibility==='PUBLIC'?invite.status:'UNAVAILABLE'},{headers:{'Cache-Control':'private, no-store'}})}
   if(req.nextUrl.searchParams.get('mode')==='connections') {
     const q=(req.nextUrl.searchParams.get('q')||'').trim().slice(0,80)
     const edges=await prisma.connection.findMany({where:{status:'ACCEPTED',OR:[{fromUserId:id},{toUserId:id}]},select:{fromUserId:true,toUserId:true}})

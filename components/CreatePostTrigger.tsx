@@ -2,7 +2,6 @@
 
 // QA remediation: saved draft and collaboration inbox entry points.
 import { useEffect, useState } from 'react'
-import Link from 'next/link'
 import Image from 'next/image'
 import {
   Image as ImageIcon,
@@ -64,7 +63,7 @@ export function CreatePostTrigger({ userImage, userName, companyId, onPostCreate
           </button>
         </div>
 
-        {!companyId && <div className="px-4 pt-2 flex gap-4 text-sm text-blue-700">{hasDraft&&<button type="button" onClick={openModal}>Saved draft — open composer</button>}<Link href="/feed/collaborations">Collaboration invitations</Link></div>}
+        {!companyId && <div className="px-4 pt-2 flex gap-4 text-sm text-blue-700">{hasDraft&&<button type="button" onClick={openModal}>Saved draft — open composer</button>}</div>}
         {/* Bottom row: action buttons */}
         <div className="flex items-center justify-between border-t border-[#f0f0f0] px-2 py-1.5">
           {actions.map(({ icon: Icon, label, color }) => (

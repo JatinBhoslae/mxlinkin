@@ -159,7 +159,7 @@ export async function GET(
         orderBy: { createdAt: 'desc' },
       }),
       prisma.post.findMany({
-        where: { authorId: userId },
+        where: { authorId: userId, ...(access.own?{}:access.connected?{visibility:{in:["PUBLIC","CONNECTIONS"]}}:{visibility:"PUBLIC"}),groupId:null },
         orderBy: { createdAt: 'desc' },
         take: 3,
         select: {

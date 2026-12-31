@@ -275,6 +275,8 @@ export function JobsClient({ initialData }: JobsClientProps) {
 
   return (
     <div className="space-y-3">
+      {/* QA: expose the existing job posting and company directory routes on all signed-in viewport sizes. */}
+      <div className="flex flex-wrap gap-2 rounded-lg border bg-white p-3"><Link href="/jobs/post" className="rounded-full bg-[#0a66c2] px-4 py-2 text-sm font-semibold text-white">Post a free job</Link><Link href="/companies" className="rounded-full border border-[#0a66c2] px-4 py-2 text-sm font-semibold text-[#0a66c2]">Company pages</Link></div>
       {/* SECTION A: Jobs Based on Your Preferences */}
       <section className="rounded-lg border border-[#E5E7EB] bg-white p-3 sm:p-4 shadow-xs">
         <div className="flex items-center justify-between pb-3 border-b border-slate-100">

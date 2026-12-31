@@ -282,7 +282,7 @@ export default function PagesClient() {
                   : "You haven't followed any company or organization pages yet. Discover companies across your industry."}
               </p>
               <Link
-                href="/companies/discover"
+                href="/companies"
                 className="inline-flex items-center gap-1.5 rounded-full bg-[#0a66c2] px-5 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-[#004182] transition shadow-xs"
               >
                 <span>Discover pages</span>
